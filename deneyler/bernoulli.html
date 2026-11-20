@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Fizik · Bernoulli İlkesi ve Venturi Borusu</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;background:radial-gradient(1100px 650px at 50% 42%,#f6f3ec 0%,#e7e2d8 65%,#dad3c6 100%)}
+#stage canvas{display:block}
+.float{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:320px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:
+    3px 3px 0 #efe9d8,
+    6px 6px 0 #dfd7c2,
+    0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.4deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#dc2626;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#78350f;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(120,53,15,.18);padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.78);border:1px dashed #cbbba0;border-radius:8px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10.5px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917}
+.tile b em{font-size:11px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#44403c;text-align:center;padding:7px 8px;border-radius:6px;background:#fef9c3;border:1px solid #fde047;border-left:3.5px solid #eab308;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.eq b{color:#1c1917}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+#dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 15px;display:flex;flex-direction:column;gap:10px;max-width:calc(100% - 32px);min-width:680px}
+#dock .row{display:flex;gap:16px;align-items:flex-end}
+.grp{flex:1}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.grp label b{font-family:'JetBrains Mono';color:var(--acc);font-size:12px;text-transform:none}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:10px 16px;border-radius:9px;font-weight:600;font-size:13px;color:#fff;cursor:pointer;background:var(--txt);white-space:nowrap}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100% 🔋";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.6px;line-height:1.62;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--acc)}
+h2{font-size:20px;letter-spacing:-.4px;margin:3px 0 12px;font-weight:700}
+h3{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11.5px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#eff6ff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea{width:100%;margin-top:7px;padding:9px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;min-height:66px;resize:vertical}
+.btn{border:0;padding:9px 15px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter;font-weight:600;color:var(--mut);font-size:11px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.7px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0} .ctx .card div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="MaarifLab Logosu">
+    <div class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>MAARİF<em>LAB</em></b></div>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="bernoulli.html" selected>Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: Osmoz (9. Sınıf)</option>
+    <option value="egik-atis.html">🔭 Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">🔭 Kimya · Modern Atom & Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">🔭 Biyoloji · Sinir Sistemi & İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <nav class="steps" id="steps">
+    <button data-t="p1" class="active"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Tasarım</button>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="readout" class="float">
+      <div class="ro-title">Venturi Manometre Ölçümü</div>
+      <div class="tiles">
+        <div class="tile"><small>Geniş Kesit Hızı (v₁)</small><b id="tV1">1.00<em>m/s</em></b></div>
+        <div class="tile"><small>Dar Kesit Hızı (v₂)</small><b id="tV2">2.25<em>m/s</em></b></div>
+        <div class="tile"><small>Geniş Basınç (h₁)</small><b id="tH1">85.0<em>mm</em></b></div>
+        <div class="tile"><small>Dar Basınç (h₂)</small><b id="tH2">64.5<em>mm</em></b></div>
+      </div>
+      <div class="eq" id="eq">A₁·v₁ = A₂·v₂ &nbsp;|&nbsp; P₁ + ½ρv₁² = P₂ + ½ρv₂²</div>
+    </div>
+
+    <div id="toast" class="float">Pompa debisini ve dar boğaz çapını değiştirerek manometre sütunlarındaki basınç farkını gözlemle.</div>
+    <div id="hint" class="float">Sürükle: döndür · Tekerlek: yakınlaştır</div>
+
+    <div id="dock" class="float">
+      <div class="row">
+        <div class="grp">
+          <label><span>Giriş Akış Hızı (v₁)</span><b id="vFlow">1.0 m/s</b></label>
+          <input type="range" id="sFlow" min="0" max="2.2" step="0.2" value="1.0">
+        </div>
+        <div class="grp">
+          <label><span>Dar Boğaz Yarıçap Oranı (r₂ / r₁)</span><b id="vThroat">0.65</b></label>
+          <input type="range" id="sThroat" min="0.50" max="0.90" step="0.05" value="0.65">
+        </div>
+        <button class="rec" onclick="record()">+ Ölçümü Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam (Ünite 3: Akışkanlar)</div>
+      <h2>Fırtınada çatılar neden yukarı doğru uçar?</h2>
+      <div class="card hl">Şiddetli fırtınalarda rüzgâr çatıyı aşağı bastırmak yerine yukarı doğru vakumlayıp uçurur. Aynı ilke sayesinde tonlarca ağırlıktaki uçaklar kanat üstündeki hızlanan hava sayesinde havalanır; hızlı geçen bir trenin yanındaki kişi raylara doğru çekilir.</div>
+      <h3>Araştırma sorusu</h3>
+      <div class="card">Kesiti daralan bir boruda akan akışkanın hızı ile boru çeperine uyguladığı statik basınç arasında nasıl bir ilişki vardır?</div>
+      <h3>Öğrenme çıktıları (Maarif Modeli · 9. Sınıf Fizik)</h3>
+      <div class="card"><ul>
+        <li>Süreklilik denklemini (kesit alanı ile akış hızı ilişkisini) Venturi tüpünde gözlemler.</li>
+        <li>Akışkanın hızının arttığı yerde statik basıncın düştüğünü (Bernoulli İlkesi) manometre verileriyle çıkarır.</li>
+        <li>Uçak kanadı, şemsiye ters dönmesi ve yüksek hızlı tren güvenliğini Bernoulli ilkesiyle açıklar.</li></ul></div>
+      <button class="btn" style="margin-top:16px" onclick="go('p2')">Hipotezini kur →</button>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez</div>
+      <h2>Tahminin nedir?</h2>
+      <div class="card"><b>H1.</b> Borunun ortasındaki dar boğazdan (A₂) geçen suyun hızı (v₂), geniş kısımdaki hıza (v₁) göre nasıldır?
+        <span class="opt" data-h="h1" data-v="fast">Daha büyüktür (v₂ &gt; v₁)</span>
+        <span class="opt" data-h="h1" data-v="slow">Daha küçüktür (v₂ &lt; v₁)</span>
+        <span class="opt" data-h="h1" data-v="eq">Eşittir</span>
+      </div>
+      <div class="card"><b>H2.</b> Suyun hızlandığı dar boğazın üzerindeki dikey manometre borusunda sıvı yüksekliği (h₂), geniş kısımdakine (h₁) göre nasıl olur?
+        <span class="opt" data-h="h2" data-v="low">Daha düşük olur (hız artınca basınç düşer)</span>
+        <span class="opt" data-h="h2" data-v="high">Daha yüksek olur (sıkışan su daha çok basınç yapar)</span>
+        <textarea placeholder="Gerekçeni yaz…"></textarea>
+      </div>
+      <h3>Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#dbeafe;color:#1d4ed8">BAĞIMSIZ</span>Kesit daralma oranı (r₂/r₁) ve giriş hızı (v₁)</div>
+        <div class="var"><span style="background:#dcfce7;color:#15803d">BAĞIMLI</span>Dar kesitteki hız (v₂) ve manometre basınç sütunu (h₂)</div>
+        <div class="var"><span style="background:#fef3c7;color:#b45309">KONTROL</span>Akışkanın yoğunluğu (su) ve yatay boru ekseni</div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('p3')">Deneye başla →</button>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Deney</div>
+      <h2>Venturi tüpü ölçümleri</h2>
+      <div class="card hl">
+        <b>Deney Görevleri</b>
+        <ul id="tasks" style="list-style:none;padding:0;margin-top:6px">
+          <li data-k="zero">⬜ Durgun sıvıda (v₁ = 0 m/s) manometre seviyelerini kaydet</li>
+          <li data-k="flow">⬜ Akış varken (v₁ > 1 m/s) iki farklı hızda ölçüm kaydet</li>
+          <li data-k="nar">⬜ Boğazı daraltarak (r₂/r₁ = 0.50) basınç düşüşünü gözlemle</li>
+        </ul>
+      </div>
+      <h3>Veri Tablosu</h3>
+      <div id="tblwrap"><div class="empty">Henüz kayıt yok.</div></div>
+      <button class="btn ghost" onclick="clearData()" style="margin-top:10px">Tabloyu temizle</button>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz</div>
+      <h2>Veriler ne söylüyor?</h2>
+      <div class="card hl" id="analysis">Analiz için en az 3 ölçüm kaydet.</div>
+      <div class="card"><b>S1.</b> Akış durdurulduğunda (v₁ = 0) üç manometre borusundaki sıvı yükseklikleri nasıldır?
+        <span class="opt q" data-ok="1">Üçü de birbirine eşittir (bileşik kaplar / hidrostatik denge)</span>
+        <span class="opt q" data-ok="0">Ortadaki boruda daha yüksektir</span>
+      </div>
+      <div class="card"><b>S2.</b> Kesit yarıçapı yarıya indirilirse (r₂ = r₁/2), kesit alanı 4 kat küçülür. Bu durumda dar kesitteki akış hızı (v₂) kaç katına çıkar?
+        <span class="opt q" data-ok="0">2 katına</span>
+        <span class="opt q" data-ok="1">4 katına (A₁·v₁ = A₂·v₂)</span>
+      </div>
+      <h3>Hipotez kontrolü</h3>
+      <div class="card" id="hyp"><span class="muted">Hipotez seçip ölçüm yaptıkça burada değerlendirilir.</span></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Tasarım & Güvenlik</div>
+      <h2>Bernoulli ilkesi gerçek hayatta nerede?</h2>
+      <div class="ctx">
+        <div class="card"><div>✈️</div><b>Uçak Kanadı</b><br><span class="muted">Üst yüzey bombelidir; hızlanan hava üstteki basıncı düşürür ve kaldırma oluşur.</span></div>
+        <div class="card"><div>🚄</div><b>Hızlı Tren</b><br><span class="muted">Trenin yanındaki hava hızla akar, düşen basınç perondaki yolcuyu trene çeker.</span></div>
+        <div class="card"><div>💨</div><b>Nebülizatör / Parfüm</b><br><span class="muted">Hızla üflenen hava borudaki basıncı düşürerek sıvıyı yukarı çeker.</span></div>
+        <div class="card"><div>🏠</div><b>Çatı Uçması</b><br><span class="muted">Çatı üstünden hızlı esen rüzgâr basıncı düşürür; evin iç basıncı çatıyı iter.</span></div>
+      </div>
+      <h3>Güvenlik Tasarımı</h3>
+      <div class="card hl">Yüksek Hızlı Tren (YHT) istasyonlarında sarı güvenlik çizgisinin neden hayati olduğunu ve fırtınalı bölgelerde çatıların uçmaması için yapılabilecek bir mühendislik çözümünü yaz:
+        <textarea placeholder="Sarı çizgi mesafesi ve çatı aerodinamiği önerin…"></textarea>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  setup25DStage,
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawCylinder25D,
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+let v1=1.0, ratio=0.65, data=[], hyp={};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+// Akış çizgisi izleyici parçacıklar (Venturi borusu içinde hızlanan kürecikler)
+const tracers = Array.from({ length: 48 }, (_, i) => ({
+  x: -220 + (i / 48) * 440,
+  rFrac: (Math.random() - 0.5) * 1.48,
+  size: 2.5 + (i % 3) * 0.7
+}));
+
+// Venturi tüpü yarıçap profili (x: -220 .. +220 px)
+const R1 = 36;
+function radiusAtPx(x, rRatio) {
+  if (Math.abs(x) >= 110) return R1;
+  const k = 0.5 * (1 + Math.cos((Math.PI * x) / 110));
+  return R1 * (1 - k * (1 - rRatio));
+}
+
+function calc(){
+  const v2 = v1 / (ratio*ratio);
+  const h1 = 85 - v1*v1*2.2;
+  const dh = Math.max(0, (v2*v2 - v1*v1)*4.8);
+  const h2 = Math.max(12, h1 - dh);
+  return {v1,v2,h1,h2,dh};
+}
+
+function syncUI(){
+  $('vFlow').textContent=v1.toFixed(1)+' m/s';
+  $('vThroat').textContent=ratio.toFixed(2);
+  const s=calc();
+  $('tV1').innerHTML=`${s.v1.toFixed(2)}<em>m/s</em>`;
+  $('tV2').innerHTML=`${s.v2.toFixed(2)}<em>m/s</em>`;
+  $('tH1').innerHTML=`${s.h1.toFixed(1)}<em>mm</em>`;
+  $('tH2').innerHTML=`${s.h2.toFixed(1)}<em>mm</em>`;
+}
+$('sFlow').oninput=e=>{v1=+e.target.value;syncUI();};
+$('sThroat').oninput=e=>{ratio=+e.target.value;syncUI();};
+syncUI();
+
+window.record=()=>{
+  const s=calc();
+  data.push({v1:s.v1,ratio,v2:s.v2,h1:s.h1,h2:s.h2,dh:s.dh});
+  renderTable(); go('p3');
+};
+window.clearData=()=>{data=[];renderTable();};
+
+function renderTable(){
+  $('tblwrap').innerHTML=data.length?`<table><thead><tr><th>#</th><th>r₂/r₁</th><th>v₁ (m/s)</th><th>v₂ (m/s)</th><th>h₁ (mm)</th><th>h₂ (mm)</th><th>Δh</th></tr></thead><tbody>${
+    data.map((d,i)=>`<tr><td>${i+1}</td><td>${d.ratio.toFixed(2)}</td><td>${d.v1.toFixed(1)}</td><td><b>${d.v2.toFixed(2)}</b></td><td>${d.h1.toFixed(1)}</td><td style="color:var(--acc);font-weight:600">${d.h2.toFixed(1)}</td><td>${d.dh.toFixed(1)}</td></tr>`).join('')
+  }</tbody></table>`:`<div class="empty">Henüz kayıt yok.</div>`;
+  const done={
+    zero:data.some(d=>d.v1===0),
+    flow:new Set(data.filter(d=>d.v1>0).map(d=>d.v1)).size>=2,
+    nar:data.some(d=>d.ratio<=0.55&&d.v1>0)
+  };
+  document.querySelectorAll('#tasks li').forEach(li=>{const k=li.dataset.k;li.textContent=(done[k]?'✅ ':'⬜ ')+li.textContent.slice(2);li.style.color=done[k]?'#15803d':'';});
+  try{localStorage.setItem('ml_prog_bernoulli',JSON.stringify({done:Object.values(done).filter(Boolean).length,total:3,samples:data.length}));}catch(e){}
+  analyze();
+}
+
+function analyze(){
+  if(data.length>=2){
+    $('analysis').innerHTML='✔️ Kesit daraldığında akış hızı artar (<b>v₂ > v₁</b>).<br>📉 Akışkanın hızlandığı dar kesitte statik basınç düşer (<b>h₂ < h₁</b>) → <b>Bernoulli İlkesi</b>.';
+  }
+  let r='';
+  if(hyp.h1) r+=hyp.h1==='fast'?'✅ <b>H1 doğrulandı:</b> Süreklilik denklemine (A₁v₁ = A₂v₂) göre dar kesitte hız artar.<br>':'❌ <b>H1:</b> Dar kesitte birim zamanda aynı hacmin geçmesi için hız artar.<br>';
+  if(hyp.h2) r+=hyp.h2==='low'?'✅ <b>H2 doğrulandı:</b> Hızın arttığı yerde statik basınç düşer, h₂ sütunu daha alçak kalır.':'❌ <b>H2:</b> Sezgiye ters görünse de hızlanan akışkanın çepere yaptığı statik basınç düşer!';
+  if(r) $('hyp').innerHTML=r;
+}
+
+function go(id){const ids=['p1','p2','p3','p4','p5'];const i=ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.classList.toggle('active',b.dataset.t===id);b.classList.toggle('done',j<i);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+window.go=go; document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.opt[data-h]').forEach(o=>o.onclick=()=>{document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x=>x.classList.toggle('sel',x===o));hyp[o.dataset.h]=o.dataset.v;analyze();});
+document.querySelectorAll('.opt.q').forEach(o=>o.onclick=()=>o.classList.add(o.dataset.ok==='1'?'ok':'no'));
+
+/* ---------- 2.5D DERİNLİKLİ SAHNE ---------- */
+let impAngle = 0;
+const smoothH = [82, 72, 80];
+
+setup25DStage(stage, (ctx, layout) => {
+  const { dt, now, sx, sy, zoom } = layout;
+  drawLabEnvironment25D(ctx, layout);
+
+  const s = calc();
+  const targetH = [s.h1, s.h2, Math.max(12, s.h1 - 1.5 * v1)];
+  for (let i = 0; i < 3; i++) {
+    smoothH[i] += (targetH[i] - smoothH[i]) * Math.min(1, dt * 6);
+  }
+  impAngle += v1 * dt * 5.2;
+
+  const cx = layout.cx + sx * 12;
+  const benchY = layout.benchY + sy * 6;
+
+  ctx.save();
+  ctx.translate(cx, benchY);
+  ctx.scale(zoom, zoom);
+
+  const OX = 28;     // Venturi tüpü merkez X ofseti
+  const Y0 = -76;    // Venturi borusu eksen Y koordinatı
+  const MX = [-136, 0, 136]; // P1, P2, P3 manometre X ofsetleri (OX'e göre)
+
+  // 1) Döküm Demir Ana Şasi Plakası + Destek Ayakları
+  drawShadow25D(ctx, OX - 12, 10, 290, 22, 0.42);
+  const chGrd = ctx.createLinearGradient(-260, -14, 270, 8);
+  chGrd.addColorStop(0, '#475569');
+  chGrd.addColorStop(0.5, '#334155');
+  chGrd.addColorStop(1, '#0f172a');
+  ctx.fillStyle = chGrd;
+  ctx.beginPath();
+  ctx.roundRect(-265, -14, 535, 16, 5);
+  ctx.fill();
+  ctx.fillStyle = '#090d16';
+  ctx.beginPath();
+  ctx.roundRect(-265, -1, 535, 8, 4);
+  ctx.fill();
+
+  // Sol ve sağ Venturi taşıyıcı dikmeler
+  [-165 + OX, 165 + OX].forEach(px => {
+    drawCylinder25D(ctx, px, -22, 16, 10, { c1: '#64748b', c2: '#334155', c3: '#0f172a', top: '#475569' });
+    drawCylinder25D(ctx, px, Y0 + 18, 6, Math.abs(Y0 + 18) - 18, { c1: '#f8fafc', c2: '#94a3b8', c3: '#334155', top: '#e2e8f0' });
+  });
+
+  // 2) 3 Manometre Arkasında Milimetrik Ölçek Panosu (0 .. 100 mm)
+  const bW = 336, bTop = -286, bBot = Y0 - R1 - 6, bH = bBot - bTop;
+  ctx.save();
+  ctx.fillStyle = '#f8f5ec';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(OX - bW / 2, bTop, bW, bH, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  // Yatay ölçek çizgileri
+  ctx.font = '700 9.5px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  for (let m = 0; m <= 100; m += 10) {
+    const my = bBot - 10 - (m / 100) * (bH - 36);
+    const maj = m % 20 === 0;
+    ctx.strokeStyle = maj ? '#94a3b8' : '#e2e8f0';
+    ctx.lineWidth = maj ? 1.4 : 1;
+    ctx.beginPath();
+    ctx.moveTo(OX - bW / 2 + 34, my);
+    ctx.lineTo(OX + bW / 2 - 12, my);
+    ctx.stroke();
+    if (maj) {
+      ctx.fillStyle = '#334155';
+      ctx.fillText(`${m}`, OX - bW / 2 + 8, my + 3);
+    }
+  }
+
+  // Sütun başlıkları (P1, P2, P3)
+  const titles = ['P₁ · Giriş (A₁)', 'P₂ · Dar Boğaz (A₂)', 'P₃ · Çıkış (A₃)'];
+  titles.forEach((lbl, idx) => {
+    ctx.fillStyle = idx === 1 ? '#0369a1' : '#1e293b';
+    ctx.font = '700 10.5px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(lbl, OX + MX[idx], bTop + 15);
+  });
+  ctx.restore();
+
+  // 3) Sol Uçta 2.5D Santrifüj Sirkülasyon Pompası + Dönen Çark (Impeller)
+  const pumpX = OX - 262, pumpY = Y0;
+  // Motor kaidesi
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(pumpX - 42, pumpY + 26, 84, 38, 4);
+  ctx.fill();
+  // Kanatçıklı elektrik motoru gövdesi
+  const mGrd = ctx.createLinearGradient(pumpX - 48, pumpY - 34, pumpX - 48, pumpY + 34);
+  mGrd.addColorStop(0, '#475569');
+  mGrd.addColorStop(0.4, '#1e293b');
+  mGrd.addColorStop(1, '#090d16');
+  ctx.fillStyle = mGrd;
+  ctx.beginPath();
+  ctx.roundRect(pumpX - 48, pumpY - 32, 54, 64, 8);
+  ctx.fill();
+  // Soğutma kanatçıkları
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+  ctx.lineWidth = 1.5;
+  for (let fy = -22; fy <= 22; fy += 7) {
+    ctx.beginPath();
+    ctx.moveTo(pumpX - 42, pumpY + fy);
+    ctx.lineTo(pumpX - 2, pumpY + fy);
+    ctx.stroke();
+  }
+  // Salyangoz pompa gövdesi (volute casing) + cam gözlem penceresinde dönen çark
+  const vGrd = ctx.createRadialGradient(pumpX + 14, pumpY - 8, 4, pumpX + 18, pumpY, 42);
+  vGrd.addColorStop(0, '#64748b');
+  vGrd.addColorStop(0.7, '#334155');
+  vGrd.addColorStop(1, '#0f172a');
+  ctx.fillStyle = vGrd;
+  ctx.beginPath();
+  ctx.arc(pumpX + 18, pumpY, 40, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Dönen pirinç pompa çarkı (impeller)
+  ctx.save();
+  ctx.translate(pumpX + 18, pumpY);
+  ctx.fillStyle = '#0c4a6e';
+  ctx.beginPath();
+  ctx.arc(0, 0, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.rotate(impAngle);
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 3;
+  for (let b = 0; b < 6; b++) {
+    ctx.rotate(Math.PI / 3);
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.quadraticCurveTo(12, 8, 19, 4);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Sağ uçta çıkış dirseği borusu
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 24;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(OX + 220, Y0);
+  ctx.quadraticCurveTo(OX + 258, Y0, OX + 258, -14);
+  ctx.stroke();
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(OX + 220, Y0 - 5);
+  ctx.quadraticCurveTo(OX + 253, Y0 - 5, OX + 253, -14);
+  ctx.stroke();
+
+  // 4) Yatay Konturlu 2.5D Borosilikat Venturi Tüpü + İç Akışkan
+  function traceVenturiPath(ctx, pad = 0) {
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const x = -220 + (i / 64) * 440;
+      const r = radiusAtPx(x, ratio) - pad;
+      const px = OX + x, py = Y0 - r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    for (let i = 64; i >= 0; i--) {
+      const x = -220 + (i / 64) * 440;
+      const r = radiusAtPx(x, ratio) - pad;
+      ctx.lineTo(OX + x, Y0 + r);
+    }
+    ctx.closePath();
+  }
+
+  // Venturi cam arka gövde
+  ctx.save();
+  traceVenturiPath(ctx, 0);
+  ctx.fillStyle = 'rgba(224, 242, 254, 0.18)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Venturi iç akışkan dolgusu + hızlanan akış çizgileri ve parçacıklar
+  ctx.save();
+  traceVenturiPath(ctx, 3);
+  ctx.clip();
+
+  const vGrdLiq = ctx.createLinearGradient(OX, Y0 - R1, OX, Y0 + R1);
+  vGrdLiq.addColorStop(0, 'rgba(125, 211, 252, 0.52)');
+  vGrdLiq.addColorStop(0.5, 'rgba(14, 165, 233, 0.68)');
+  vGrdLiq.addColorStop(1, 'rgba(3, 105, 161, 0.76)');
+  ctx.fillStyle = vGrdLiq;
+  ctx.fillRect(OX - 225, Y0 - R1, 450, R1 * 2);
+
+  // Sürekli akış çizgileri (streamlines)
+  ctx.strokeStyle = 'rgba(224, 242, 254, 0.35)';
+  ctx.lineWidth = 1.3;
+  [-0.58, -0.28, 0, 0.28, 0.58].forEach(frac => {
+    ctx.beginPath();
+    for (let i = 0; i <= 56; i++) {
+      const x = -220 + (i / 56) * 440;
+      const r = (radiusAtPx(x, ratio) - 5) * frac;
+      if (i === 0) ctx.moveTo(OX + x, Y0 + r);
+      else ctx.lineTo(OX + x, Y0 + r);
+    }
+    ctx.stroke();
+  });
+
+  // Hızlanan izleyici parçacıklar (Süreklilik denklemi: v(x) = v1 * (R1 / r(x))^2)
+  tracers.forEach(p => {
+    const rHere = radiusAtPx(p.x, ratio);
+    const localV = v1 * (R1 * R1) / (rHere * rHere);
+    p.x += localV * dt * 68;
+    if (p.x > 218) p.x = -218 + (p.x - 218);
+
+    const rNow = radiusAtPx(p.x, ratio);
+    const py = Y0 + p.rFrac * (rNow - 7) * 0.5;
+    const px = OX + p.x;
+
+    // Hız kuyruğu (streak)
+    const streak = Math.min(18, localV * 3.2);
+    ctx.strokeStyle = 'rgba(224, 242, 254, 0.78)';
+    ctx.lineWidth = p.size * 0.9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(px - streak, py);
+    ctx.lineTo(px, py);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(px, py, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.restore();
+
+  // Venturi üzerinde 2.5D derinlik veren eliptik kesit halkaları ve ön cam yansıması
+  [-136, -68, 0, 68, 136].forEach(x => {
+    const r = radiusAtPx(x, ratio);
+    ctx.strokeStyle = x === 0 ? 'rgba(56, 189, 248, 0.65)' : 'rgba(255, 255, 255, 0.42)';
+    ctx.lineWidth = x === 0 ? 2 : 1.3;
+    ctx.beginPath();
+    ctx.ellipse(OX + x, Y0, 7, r, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Üst ön cam parlama şeridi
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 3.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 2; i <= 62; i++) {
+    const x = -220 + (i / 64) * 440;
+    const r = radiusAtPx(x, ratio) - 6;
+    if (i === 2) ctx.moveTo(OX + x, Y0 - r);
+    else ctx.lineTo(OX + x, Y0 - r);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Sol ve sağ cıvatalı pirinç bağlantı flanşları
+  [-220, 220].forEach(fx => {
+    const fg = ctx.createLinearGradient(OX + fx - 5, Y0 - R1 - 10, OX + fx + 5, Y0 + R1 + 10);
+    fg.addColorStop(0, '#fef08a');
+    fg.addColorStop(0.5, '#ca8a04');
+    fg.addColorStop(1, '#713f12');
+    ctx.fillStyle = fg;
+    ctx.strokeStyle = '#713f12';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(OX + fx - 5, Y0 - R1 - 9, 10, (R1 + 9) * 2, 3);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // 5) 3 Dikey Piyezometre / Manometre Borusu (P1, P2, P3) + Sıvı Sütunları
+  const MR = 12.5;
+  const scaleZeroY = bBot - 10;
+  const scaleFullH = bH - 36;
+  const menY = [];
+
+  MX.forEach((dx, idx) => {
+    const tx = OX + dx;
+    const rPipe = radiusAtPx(dx, ratio);
+    const tubeBotY = Y0 - rPipe + 2;
+    const tubeTopY = bTop + 24;
+    const mm = smoothH[idx];
+    const liqTopY = scaleZeroY - (mm / 100) * scaleFullH;
+    menY.push({ x: tx, y: liqTopY, mm });
+
+    // Arka cam tüp
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.fillRect(tx - MR, tubeTopY, MR * 2, tubeBotY - tubeTopY);
+    ctx.strokeRect(tx - MR, tubeTopY, MR * 2, tubeBotY - tubeTopY);
+
+    // Manometre sıvı sütunu
+    const colGrd = ctx.createLinearGradient(tx - MR, liqTopY, tx + MR, liqTopY);
+    colGrd.addColorStop(0, 'rgba(125, 211, 252, 0.78)');
+    colGrd.addColorStop(0.5, 'rgba(14, 165, 233, 0.86)');
+    colGrd.addColorStop(1, 'rgba(2, 132, 199, 0.92)');
+    ctx.fillStyle = colGrd;
+    ctx.fillRect(tx - MR + 2, liqTopY, (MR - 2) * 2, tubeBotY - liqTopY);
+
+    // Üst sıvı menisküs elipsi
+    ctx.fillStyle = '#bae6fd';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(tx, liqTopY, MR - 2, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Ön cam parlama çizgisi + üst ağız elipsi
+    ctx.fillStyle = 'rgba(255,255,255,0.62)';
+    ctx.fillRect(tx - MR + 3, tubeTopY + 3, 3.5, tubeBotY - tubeTopY - 6);
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(tx, tubeTopY, MR, 4, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Alt pirinç rekor bileziği
+    drawCylinder25D(ctx, tx, tubeBotY - 8, MR + 4, 9, { c1: '#fef08a', c2: '#ca8a04', c3: '#713f12', top: '#fde047', knurled: true });
+
+    // Sütun üstü milimetre rozeti
+    drawBadge25D(
+      ctx,
+      tx,
+      liqTopY - 16,
+      `h${idx + 1} = ${mm.toFixed(1)} mm`,
+      idx === 1 ? 'rgba(3,105,161,0.92)' : 'rgba(15,23,42,0.84)',
+      '#ffffff'
+    );
+  });
+
+  // Basınç düşüşü (Δh) eğrisi (P1 -> P2 -> P3 menisküslerini birleştiren kesikli piezometrik çizgi)
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(menY[0].x, menY[0].y);
+  ctx.quadraticCurveTo(menY[1].x, menY[1].y + (menY[1].y - menY[0].y) * 0.25, menY[1].x, menY[1].y);
+  ctx.quadraticCurveTo(menY[1].x, menY[1].y + (menY[1].y - menY[2].y) * 0.25, menY[2].x, menY[2].y);
+  ctx.stroke();
+  ctx.restore();
+
+  // 6) Giriş (v1) ve Dar Boğaz (v2) Hız Vektörü Okları (Boru altında)
+  if (v1 > 0) {
+    const v1Len = Math.min(54, 18 + s.v1 * 12);
+    const v2Len = Math.min(88, 18 + s.v2 * 12);
+    drawArrow25D(ctx, OX - 136 - v1Len / 2, Y0 + R1 + 26, OX - 136 + v1Len / 2, Y0 + R1 + 26, '#0284c7', `v₁ = ${s.v1.toFixed(2)} m/s`);
+    drawArrow25D(ctx, OX - v2Len / 2, Y0 + R1 + 26, OX + v2Len / 2, Y0 + R1 + 26, '#dc2626', `v₂ = ${s.v2.toFixed(2)} m/s`);
+  }
+
+  ctx.restore();
+});
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>

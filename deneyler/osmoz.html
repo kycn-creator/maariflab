@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Hücre Zarından Geçiş: Osmoz</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;background:radial-gradient(1100px 650px at 50% 42%,#f6f3ec 0%,#e7e2d8 65%,#dad3c6 100%)}
+#stage canvas{display:block}
+.float{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:310px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:
+    3px 3px 0 #efe9d8,
+    6px 6px 0 #dfd7c2,
+    0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.4deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#dc2626;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#78350f;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(120,53,15,.18);padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.78);border:1px dashed #cbbba0;border-radius:8px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10.5px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917}
+.tile b em{font-size:11px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#44403c;text-align:center;padding:7px 8px;border-radius:6px;background:#fef9c3;border:1px solid #fde047;border-left:3.5px solid #eab308;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.eq b{color:#1c1917}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+#dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 15px;display:flex;flex-direction:column;gap:10px;max-width:calc(100% - 32px);min-width:660px}
+#dock .row{display:flex;gap:14px;align-items:flex-end}
+.grp{flex:1}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.grp label b{font-family:'JetBrains Mono';color:var(--acc);font-size:12px;text-transform:none}
+.chips{display:flex;gap:5px}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:var(--txt);background:#fff;font-weight:600}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:10px 16px;border-radius:9px;font-weight:600;font-size:13px;color:#fff;cursor:pointer;background:var(--txt);white-space:nowrap}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100% 🔋";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.6px;line-height:1.62;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--acc)}
+h2{font-size:20px;letter-spacing:-.4px;margin:3px 0 12px;font-weight:700}
+h3{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11.5px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#eff6ff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea{width:100%;margin-top:7px;padding:9px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;min-height:66px;resize:vertical}
+.btn{border:0;padding:9px 15px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter;font-weight:600;color:var(--mut);font-size:11px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.7px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0} .ctx .card div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="MaarifLab Logosu">
+    <div class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>MAARİF<em>LAB</em></b></div>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html" selected>Biyoloji · Hücre Zarından Geçiş: Osmoz (9. Sınıf)</option>
+    <option value="egik-atis.html">🔭 Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">🔭 Kimya · Modern Atom & Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">🔭 Biyoloji · Sinir Sistemi & İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <nav class="steps" id="steps">
+    <button data-t="p1" class="active"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Tasarım</button>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="readout" class="float">
+      <div class="ro-title">U-Borusu Osmoz Ölçümü</div>
+      <div class="tiles">
+        <div class="tile"><small>Sol Kol (A) Seviyesi</small><b id="tLA">50.0<em>mm</em></b></div>
+        <div class="tile"><small>Sağ Kol (B) Seviyesi</small><b id="tLB">50.0<em>mm</em></b></div>
+        <div class="tile"><small>Seviye Farkı (Δh)</small><b id="tDh">0.0<em>mm</em></b></div>
+        <div class="tile"><small>Ortam Durumu (B'ye göre)</small><b id="tSt">İzotonik</b></div>
+      </div>
+      <div class="eq" id="eq">Net su geçişi: <b>Dengede (İzotonik)</b></div>
+    </div>
+
+    <div id="toast" class="float">Yarı geçirgen zarla ayrılmış U-borusunda kolların sükroz derişimini değiştir ve su geçişini gözlemle.</div>
+    <div id="hint" class="float">Sürükle: döndür · Tekerlek: yakınlaştır</div>
+
+    <div id="dock" class="float">
+      <div class="row">
+        <div class="grp">
+          <label><span>Sol Kol (A) · Sükroz Derişimi</span><b id="vA">%0 (Saf Su)</b></label>
+          <input type="range" id="sA" min="0" max="30" step="5" value="0">
+        </div>
+        <div class="grp">
+          <label><span>Sağ Kol (B) · Sükroz Derişimi</span><b id="vB">%0 (Saf Su)</b></label>
+          <input type="range" id="sB" min="0" max="30" step="5" value="0">
+        </div>
+      </div>
+      <div class="row">
+        <div class="chips">
+          <button class="chip" onclick="preset(0,0)">İzotonik (%0 - %0)</button>
+          <button class="chip" onclick="preset(0,20)">B Hipertonik (%0 - %20)</button>
+          <button class="chip" onclick="preset(25,5)">A Hipertonik (%25 - %5)</button>
+          <button class="chip" onclick="preset(15,15)">Eşit Derişim (%15 - %15)</button>
+        </div>
+        <button class="rec" style="margin-left:auto" onclick="record()">+ Ölçümü Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam (Tema 2: Organizasyon)</div>
+      <h2>Salataya tuz dökünce neden sulanır?</h2>
+      <div class="card hl">Salatalık dilimlerine tuz serptiğimizde birkaç dakika içinde kapta su birikir. Hastanede damar yoluyla asla saf su verilmez; mutlaka <b>%0,9 NaCl (izotonik serum)</b> verilir. Bitkiler ise suyu kökleriyle topraktan enerji harcamadan çeker.</div>
+      <h3>Araştırma sorusu</h3>
+      <div class="card">Yarı geçirgen zarla ayrılmış iki ortam arasındaki çözünen madde derişimi farkı, suyun net geçiş yönünü ve osmotik basıncı nasıl etkiler?</div>
+      <h3>Öğrenme çıktıları (Maarif Modeli · 9. Sınıf Biyoloji)</h3>
+      <div class="card"><ul>
+        <li>Hücre zarının seçici geçirgen yapısını ve pasif taşıma (osmoz) mekanizmasını model üzerinde inceler.</li>
+        <li>Hipotonik, izotonik ve hipertonik ortamlarda suyun net hareket yönünü deney verileriyle belirler.</li>
+        <li>Osmoz olayını plazmoliz, deplazmoliz ve turgor basıncı kavramlarıyla günlük yaşamla ilişkilendirir.</li></ul></div>
+      <h3>Beceriler & değerler</h3>
+      <div class="pills"><span class="pill">Modelleme</span><span class="pill">Karşılaştırma</span><span class="pill">Veri analizi</span><span class="pill">Sağob / Öz bakım</span></div>
+      <button class="btn" style="margin-top:16px" onclick="go('p2')">Hipotezini kur →</button>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez</div>
+      <h2>Tahminin nedir?</h2>
+      <div class="card"><b>H1.</b> Yarı geçirgen zar sükroz (çay şekeri) disakkaritini geçiremezken su moleküllerini geçirir. Sol kolda %0 (saf su), sağ kolda %20 sükroz varsa sıvı seviyeleri nasıl değişir?
+        <span class="opt" data-h="h1" data-v="toB">Su A'dan B'ye geçer; sağ kol (B) yükselir</span>
+        <span class="opt" data-h="h1" data-v="toA">Sükroz B'den A'ya geçer; seviyeler eşit kalır</span>
+        <span class="opt" data-h="h1" data-v="same">Hiçbir geçiş olmaz</span>
+      </div>
+      <div class="card"><b>H2.</b> İki kol arasındaki derişim farkı (|C<sub>B</sub> − C<sub>A</sub>|) artırılırsa denge anındaki sıvı seviyesi farkı (Δh) nasıl değişir?
+        <span class="opt" data-h="h2" data-v="inc">Artar (osmotik emme kuvveti büyür)</span>
+        <span class="opt" data-h="h2" data-v="dec">Azalır</span>
+        <textarea placeholder="Gerekçeni yaz…"></textarea>
+      </div>
+      <h3>Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#dbeafe;color:#1d4ed8">BAĞIMSIZ</span>Kollar arasındaki sükroz derişimi farkı (%A ve %B)</div>
+        <div class="var"><span style="background:#dcfce7;color:#15803d">BAĞIMLI</span>Su geçiş yönü ve kollar arası seviye farkı (Δh)</div>
+        <div class="var"><span style="background:#fef3c7;color:#b45309">KONTROL</span>Sıcaklık, yarı geçirgen zarın gözenek çapı, başlangıç hacmi</div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('p3')">Deneye başla →</button>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Deney</div>
+      <h2>Osmoz verilerini kaydet</h2>
+      <div class="card hl">
+        <b>Deney Görevleri</b>
+        <ul id="tasks" style="list-style:none;padding:0;margin-top:6px">
+          <li data-k="iso">⬜ İzotonik durumda (A = B) bir ölçüm kaydet</li>
+          <li data-k="bhi">⬜ Sağ kolun hipertonik olduğu (B > A) bir ölçüm kaydet</li>
+          <li data-k="ahi">⬜ Sol kolun hipertonik olduğu (A > B) bir ölçüm kaydet</li>
+        </ul>
+      </div>
+      <h3>Veri Tablosu</h3>
+      <div id="tblwrap"><div class="empty">Henüz kayıt yok. Derişimleri ayarlayıp <b>+ Ölçümü Kaydet</b>'e bas.</div></div>
+      <button class="btn ghost" onclick="clearData()" style="margin-top:10px">Tabloyu temizle</button>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz</div>
+      <h2>Verilerini yorumla</h2>
+      <div class="card hl" id="analysis">Analiz için izotonik ve hipertonik durumları test edip kaydet.</div>
+      <div class="card"><b>S1.</b> Suyun yarı geçirgen zardan net geçiş yönü her zaman nasıldır?
+        <span class="opt q" data-ok="1">Hipotonik (az yoğun) ortamdan hipertonik (çok yoğun) ortama doğru</span>
+        <span class="opt q" data-ok="0">Hipertonik ortamdan hipotonik ortama doğru</span>
+      </div>
+      <div class="card"><b>S2.</b> Kırmızı kan hücresi (alyuvar) saf suya konulursa ne gerçekleşir?
+        <span class="opt q" data-ok="1">Su alarak şişer ve patlar (hemoliz)</span>
+        <span class="opt q" data-ok="0">Su kaybederek büzülür (plazmoliz)</span>
+      </div>
+      <h3>Hipotez kontrolü</h3>
+      <div class="card" id="hyp"><span class="muted">Hipotez seçip ölçüm yaptıkça burada değerlendirilir.</span></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Tasarım & Yaşam</div>
+      <h2>Osmoz gerçek hayatta nerede?</h2>
+      <div class="ctx">
+        <div class="card"><div>🏥</div><b>Tıbbi Serum (%0,9 NaCl)</b><br><span class="muted">Kan plazmasıyla izotoniktir; kan hücrelerinin hemoliz/plazmoliz olmasını önler.</span></div>
+        <div class="card"><div>🌱</div><b>Bitkilerde Turgor</b><br><span class="muted">Otsu bitkilerin dik durmasını ve stomaların açılıp kapanmasını sağlar.</span></div>
+        <div class="card"><div>🥒</div><b>Gıda Saklama</b><br><span class="muted">Reçel ve tuzlama hipertonik ortam oluşturarak bakterileri plazmolize uğratır.</span></div>
+        <div class="card"><div>🚰</div><b>Ters Osmoz Arıtma</b><br><span class="muted">Deniz suyuna osmotik basınçtan büyük basınç uygulanarak tatlı su elde edilir.</span></div>
+      </div>
+      <h3>Tasarım Görevi</h3>
+      <div class="card hl">Kurak bir bölgede tarım yapan çiftçiler, aşırı gübreleme yaptıklarında bitkilerin sulanmasına rağmen <b>kuruyup solduğunu</b> fark ediyor. Osmoz bilginle bunun nedenini ve çözüm önerini açıkla:
+        <textarea placeholder="Toprak hipertonikleştiğinde kök hücrelerinde ne olur?"></textarea>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  setup25DStage,
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawCylinder25D,
+  drawReagentBottle25D,
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+let cA=0, cB=0, hDiff=0, data=[], hyp={};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+// Her iki kolda 30'ar adet sükroz (turuncu-kehribar) ve su (mavi) molekülü
+const suA = Array.from({ length: 30 }, () => ({
+  ph: Math.random() * Math.PI * 2,
+  rx: (Math.random() - 0.5) * 0.72,
+  hy: 0.08 + Math.random() * 0.84
+}));
+const suB = Array.from({ length: 30 }, () => ({
+  ph: Math.random() * Math.PI * 2,
+  rx: (Math.random() - 0.5) * 0.72,
+  hy: 0.08 + Math.random() * 0.84
+}));
+// Yarı geçirgen zardan geçen su molekülleri animasyonu
+const waterFlow = Array.from({ length: 14 }, (_, i) => ({
+  prog: i / 14,
+  oy: (Math.random() - 0.5) * 28
+}));
+
+/* ---------- UI ---------- */
+function syncUI(){
+  $('vA').textContent=`%${cA}`+(cA===0?' (Saf Su)':'');
+  $('vB').textContent=`%${cB}`+(cB===0?' (Saf Su)':'');
+}
+$('sA').oninput=e=>{cA=+e.target.value;syncUI();};
+$('sB').oninput=e=>{cB=+e.target.value;syncUI();};
+window.preset=(a,b)=>{cA=a;cB=b;$('sA').value=a;$('sB').value=b;syncUI();};
+syncUI();
+
+window.record=()=>{
+  const hA=50-hDiff*25, hB=50+hDiff*25, dh=hB-hA;
+  const st = cB>cA ? 'B Hipertonik' : cB<cA ? 'B Hipotonik' : 'İzotonik';
+  data.push({cA,cB,hA,hB,dh,st});
+  renderTable(); go('p3');
+};
+window.clearData=()=>{data=[];renderTable();};
+
+function renderTable(){
+  $('tblwrap').innerHTML=data.length?`<table><thead><tr><th>#</th><th>%A</th><th>%B</th><th>h<sub>A</sub> (mm)</th><th>h<sub>B</sub> (mm)</th><th>Δh (mm)</th><th>Durum</th></tr></thead><tbody>${
+    data.map((d,i)=>`<tr><td>${i+1}</td><td>%${d.cA}</td><td>%${d.cB}</td><td>${d.hA.toFixed(1)}</td><td>${d.hB.toFixed(1)}</td><td><b>${d.dh>0?'+':''}${d.dh.toFixed(1)}</b></td><td>${d.st}</td></tr>`).join('')
+  }</tbody></table>`:`<div class="empty">Henüz kayıt yok.</div>`;
+  const done={iso:data.some(d=>d.cA===d.cB), bhi:data.some(d=>d.cB>d.cA), ahi:data.some(d=>d.cA>d.cB)};
+  document.querySelectorAll('#tasks li').forEach(li=>{const k=li.dataset.k;li.textContent=(done[k]?'✅ ':'⬜ ')+li.textContent.slice(2);li.style.color=done[k]?'#15803d':'';});
+  try{localStorage.setItem('ml_prog_osmoz',JSON.stringify({done:Object.values(done).filter(Boolean).length,total:3,samples:data.length}));}catch(e){}
+  analyze();
+}
+
+function analyze(){
+  if(data.length>=2){
+    $('analysis').innerHTML='✔️ Su molekülleri her zaman <b>su yoğunluğunun çok olduğu (hipotonik)</b> koldan <b>çözünen derişiminin yüksek olduğu (hipertonik)</b> kola doğru yarı geçirgen zardan geçer.<br>📈 Derişim farkı büyüdükçe osmotik basınç ve seviye farkı (Δh) doğru orantılı olarak artar.';
+  }
+  let r='';
+  if(hyp.h1) r+=hyp.h1==='toB'?'✅ <b>H1 doğrulandı:</b> Sükroz zardan geçemez; su A kolundan B koluna geçerek B kolunu yükseltir.<br>':'❌ <b>H1:</b> Yarı geçirgen zar sükrozu geçirmez, yalnızca su A\'dan B\'ye geçer.<br>';
+  if(hyp.h2) r+=hyp.h2==='inc'?'✅ <b>H2 doğrulandı:</b> Derişim farkı arttıkça osmotik basınç ve Δh artar.':'❌ <b>H2:</b> Derişim farkı arttıkça Δh artar.';
+  if(r) $('hyp').innerHTML=r;
+}
+
+function go(id){const ids=['p1','p2','p3','p4','p5'];const i=ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.classList.toggle('active',b.dataset.t===id);b.classList.toggle('done',j<i);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+window.go=go; document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.opt[data-h]').forEach(o=>o.onclick=()=>{document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x=>x.classList.toggle('sel',x===o));hyp[o.dataset.h]=o.dataset.v;analyze();});
+document.querySelectorAll('.opt.q').forEach(o=>o.onclick=()=>o.classList.add(o.dataset.ok==='1'?'ok':'no'));
+
+/* ---------- 2.5D DERİNLİKLİ SAHNE ---------- */
+setup25DStage(stage, (ctx, layout) => {
+  const { dt, now, sx, sy, zoom } = layout;
+  drawLabEnvironment25D(ctx, layout);
+
+  const targetDiff = (cB - cA) / 30 * 0.65; // -0.65 .. +0.65
+  hDiff += (targetDiff - hDiff) * Math.min(1, dt * 3.8);
+
+  const mmA = 50 - hDiff * 25, mmB = 50 + hDiff * 25, dh = mmB - mmA;
+  $('tLA').innerHTML = `${mmA.toFixed(1)}<em>mm</em>`;
+  $('tLB').innerHTML = `${mmB.toFixed(1)}<em>mm</em>`;
+  $('tDh').innerHTML = `${dh > 0 ? '+' : ''}${dh.toFixed(1)}<em>mm</em>`;
+  $('tSt').textContent = cB > cA ? 'B Hipertonik' : cB < cA ? 'B Hipotonik' : 'İzotonik';
+  $('eq').innerHTML = cB > cA ? 'Net su geçişi: <b>Sol (A) → Sağ (B)</b> (B kolu yükseliyor)'
+    : cB < cA ? 'Net su geçişi: <b>Sağ (B) → Sol (A)</b> (A kolu yükseliyor)'
+    : 'Net su geçişi: <b>Dengede (İzotonik ortam)</b>';
+
+  const cx = layout.cx + sx * 12;
+  const benchY = layout.benchY + sy * 6;
+
+  ctx.save();
+  ctx.translate(cx, benchY);
+  ctx.scale(zoom, zoom);
+
+  // 1) Sol tarafta 2.5D Damlalıklı Reaktif Şişeleri (Saf Su & Sükroz Çözeltisi)
+  drawShadow25D(ctx, -255, 6, 26, 8, 0.28);
+  drawReagentBottle25D(ctx, -255, 4, 21, 64, '#1d4ed8', 'H₂O');
+  drawShadow25D(ctx, -198, 10, 26, 8, 0.28);
+  drawReagentBottle25D(ctx, -198, 8, 21, 64, '#b45309', 'Sükroz');
+
+  // 2) Döküm Demir U-Borusu Standı + Çelik Dikmeler
+  const standW = 300, standH = 26;
+  drawShadow25D(ctx, 18, 10, 165, 22, 0.42);
+  const stGrd = ctx.createLinearGradient(-132, -16, 168, 8);
+  stGrd.addColorStop(0, '#475569');
+  stGrd.addColorStop(0.5, '#334155');
+  stGrd.addColorStop(1, '#0f172a');
+  ctx.fillStyle = stGrd;
+  ctx.beginPath();
+  ctx.roundRect(-132, -14, standW, 18, 5);
+  ctx.fill();
+  ctx.fillStyle = '#090d16';
+  ctx.beginPath();
+  ctx.roundRect(-132, 0, standW, 8, 4);
+  ctx.fill();
+
+  const AX = 76;     // U-borusu kollarının merkez X mesafesi (-58 ve +94 yerine simetrik +18 ofsetli)
+  const OX = 18;     // U-borusu merkez X
+  const R = 27;      // Boru yarıçapı (px)
+  const BOT_Y = -92; // U-dirseği merkez Y
+  const ARM_H = 186; // Dikey kol yüksekliği (px)
+  const topY = BOT_Y - ARM_H;
+
+  // Sol ve Sağ Çelik Dikmeler
+  [-118 + OX, 118 + OX].forEach(px => {
+    drawCylinder25D(ctx, px, -24, 11, 12, { c1: '#64748b', c2: '#334155', c3: '#0f172a', top: '#475569' });
+    drawCylinder25D(ctx, px, -275, 5, 255, { c1: '#f8fafc', c2: '#94a3b8', c3: '#334155', top: '#e2e8f0' });
+  });
+
+  // 3) İki Kol Arasında Milimetrik Ölçek Cetveli (0 .. 100 mm)
+  const rW = 46, rTop = topY + 6, rBot = BOT_Y + 6, rH = rBot - rTop;
+  ctx.save();
+  ctx.fillStyle = '#f8f5ec';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(OX - rW / 2, rTop, rW, rH, 5);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '700 10px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('mm', OX, rTop + 14);
+  for (let m = 0; m <= 100; m += 5) {
+    const my = rBot - 10 - (m / 100) * (rH - 32);
+    const maj = m % 20 === 0;
+    ctx.strokeStyle = maj ? '#334155' : '#94a3b8';
+    ctx.lineWidth = maj ? 1.5 : 1;
+    ctx.beginPath();
+    ctx.moveTo(OX - rW / 2 + 3, my);
+    ctx.lineTo(OX - rW / 2 + (maj ? 10 : 6), my);
+    ctx.moveTo(OX + rW / 2 - 3, my);
+    ctx.lineTo(OX + rW / 2 - (maj ? 10 : 6), my);
+    ctx.stroke();
+    if (maj) {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText(String(m), OX, my + 3.5);
+    }
+  }
+  ctx.restore();
+
+  // 4) U-Borusu Arka Cam Duvarı + İç Sıvı Kolları
+  const leftX = OX - AX, rightX = OX + AX;
+  const scaleBottom = rBot - 10;
+  const scaleSpan = rH - 32;
+  const ySurfA = scaleBottom - (mmA / 100) * scaleSpan;
+  const ySurfB = scaleBottom - (mmB / 100) * scaleSpan;
+
+  // U-Borusu dış/iç kontur yolu yardımcı fonksiyonu
+  function traceUTubePath(ctx, rTube) {
+    ctx.beginPath();
+    ctx.moveTo(leftX - rTube, topY);
+    ctx.lineTo(leftX - rTube, BOT_Y);
+    ctx.arc(OX, BOT_Y, AX + rTube, Math.PI, 0, true);
+    ctx.lineTo(rightX + rTube, topY);
+    ctx.lineTo(rightX - rTube, topY);
+    ctx.lineTo(rightX - rTube, BOT_Y);
+    ctx.arc(OX, BOT_Y, AX - rTube, 0, Math.PI, false);
+    ctx.lineTo(leftX + rTube, topY);
+    ctx.closePath();
+  }
+
+  // Cam arka gövde dolgusu
+  ctx.save();
+  traceUTubePath(ctx, R);
+  ctx.fillStyle = 'rgba(226, 242, 254, 0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Sol Koldaki Sıvı (A) ve Sağ Koldaki Sıvı (B) — klip içinde
+  const rIn = R - 3;
+  ctx.save();
+  traceUTubePath(ctx, rIn);
+  ctx.clip();
+
+  // Sol yarı sıvı (A kolu + sol alt dirsek)
+  const alphaA = 0.42 + (cA / 30) * 0.22;
+  const colA1 = cA > 0 ? `rgba(253, 230, 138, ${alphaA * 0.45})` : `rgba(125, 211, 252, 0.42)`;
+  const colA2 = cA > 0 ? `rgba(56, 189, 248, ${alphaA})` : `rgba(14, 165, 233, 0.48)`;
+  const grdA = ctx.createLinearGradient(leftX - rIn, ySurfA, leftX + rIn, BOT_Y + AX + rIn);
+  grdA.addColorStop(0, colA1);
+  grdA.addColorStop(1, colA2);
+  ctx.fillStyle = grdA;
+  ctx.fillRect(leftX - rIn - 4, ySurfA, AX + rIn + 4, (BOT_Y + AX + rIn + 10) - ySurfA);
+
+  // Sağ yarı sıvı (B kolu + sağ alt dirsek)
+  const alphaB = 0.42 + (cB / 30) * 0.22;
+  const colB1 = cB > 0 ? `rgba(253, 230, 138, ${alphaB * 0.45})` : `rgba(125, 211, 252, 0.42)`;
+  const colB2 = cB > 0 ? `rgba(56, 189, 248, ${alphaB})` : `rgba(14, 165, 233, 0.48)`;
+  const grdB = ctx.createLinearGradient(rightX - rIn, ySurfB, rightX + rIn, BOT_Y + AX + rIn);
+  grdB.addColorStop(0, colB1);
+  grdB.addColorStop(1, colB2);
+  ctx.fillStyle = grdB;
+  ctx.fillRect(OX, ySurfB, AX + rIn + 4, (BOT_Y + AX + rIn + 10) - ySurfB);
+
+  // Zardan geçen su molekülleri (mavi küçük kürecikler)
+  const netDir = cB > cA ? 1 : cB < cA ? -1 : 0;
+  waterFlow.forEach(w => {
+    w.prog = (w.prog + dt * (netDir !== 0 ? 0.55 * netDir : 0.15)) % 1;
+    if (w.prog < 0) w.prog += 1;
+    const wx = OX + (w.prog - 0.5) * 76;
+    const wy = BOT_Y + AX + w.oy * 0.65;
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
+    ctx.beginPath();
+    ctx.arc(wx, wy, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Sol ve Sağ Koldaki Sükroz Molekülleri (3B gölgeli kehribar küreler)
+  suA.forEach((p, idx) => {
+    if (idx >= cA) return;
+    const ang = now * 1.6 + p.ph;
+    const px = leftX + Math.sin(ang) * (rIn - 7) * 0.75;
+    const py = ySurfA + 10 + p.hy * (BOT_Y - ySurfA + 25) + Math.cos(ang * 1.3) * 4;
+    const sg = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, 5.5);
+    sg.addColorStop(0, '#fef08a');
+    sg.addColorStop(0.55, '#f59e0b');
+    sg.addColorStop(1, '#b45309');
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  suB.forEach((p, idx) => {
+    if (idx >= cB) return;
+    const ang = now * 1.6 + p.ph;
+    const px = rightX + Math.sin(ang) * (rIn - 7) * 0.75;
+    const py = ySurfB + 10 + p.hy * (BOT_Y - ySurfB + 25) + Math.cos(ang * 1.3) * 4;
+    const sg = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, 5.5);
+    sg.addColorStop(0, '#fef08a');
+    sg.addColorStop(0.55, '#f59e0b');
+    sg.addColorStop(1, '#b45309');
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.restore();
+
+  // 5) Sol ve Sağ Sıvı Üst Menisküs Elipsleri (2.5D Derinlik Halkaları)
+  [[leftX, ySurfA], [rightX, ySurfB]].forEach(([mx, my]) => {
+    ctx.fillStyle = 'rgba(186, 230, 253, 0.78)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.ellipse(mx, my, rIn, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Seviye farkı (Δh) kesikli kılavuz çizgileri
+  ctx.save();
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(leftX + rIn, ySurfA);
+  ctx.lineTo(OX - rW / 2, ySurfA);
+  ctx.moveTo(rightX - rIn, ySurfB);
+  ctx.lineTo(OX + rW / 2, ySurfB);
+  ctx.stroke();
+  ctx.restore();
+
+  // 6) Alt Merkezde Cıvatalı Pirinç Flanş ve Seçici Geçirgen Zar (x = OX, y = BOT_Y + AX)
+  const memY = BOT_Y + AX;
+  // Pirinç flanş plakaları
+  [-6, 6].forEach(fx => {
+    const fg = ctx.createLinearGradient(OX + fx - 4, memY - R - 8, OX + fx + 4, memY + R + 8);
+    fg.addColorStop(0, '#fef08a');
+    fg.addColorStop(0.5, '#ca8a04');
+    fg.addColorStop(1, '#713f12');
+    ctx.fillStyle = fg;
+    ctx.strokeStyle = '#713f12';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(OX + fx - 3.5, memY - R - 8, 7, (R + 8) * 2, 2.5);
+    ctx.fill();
+    ctx.stroke();
+  });
+  // Gözenekli kehribar yarı geçirgen zar şeridi
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(OX - 2.5, memY - R - 4, 5, (R + 4) * 2);
+  ctx.fillStyle = '#fef3c7';
+  for (let py = -R + 3; py <= R - 3; py += 6) {
+    ctx.beginPath();
+    ctx.arc(OX, memY + py, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Cıvatalar
+  [-R - 4, 0, R + 4].forEach(by => {
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(OX - 9, memY + by - 2.5, 18, 5, 1.5);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Net su geçiş yönü oku (alt dirsekte)
+  if (cB !== cA) {
+    const dir = cB > cA ? 1 : -1;
+    drawArrow25D(ctx, OX - dir * 32, memY, OX + dir * 32, memY, '#0284c7', 'H₂O Geçişi');
+  }
+
+  // 7) U-Borusu Ön Cam Parlama Şeritleri, Üst Ağız Elipsleri ve Tutucu Kelepçeler
+  ctx.save();
+  const hlGrd = ctx.createLinearGradient(0, topY, 0, BOT_Y);
+  hlGrd.addColorStop(0, 'rgba(255,255,255,0.68)');
+  hlGrd.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+  hlGrd.addColorStop(1, 'rgba(255,255,255,0.52)');
+  ctx.fillStyle = hlGrd;
+  ctx.fillRect(leftX - R + 5, topY + 4, 5, ARM_H - 8);
+  ctx.fillRect(rightX - R + 5, topY + 4, 5, ARM_H - 8);
+  ctx.restore();
+
+  // Üst cam ağız halkaları
+  [leftX, rightX].forEach(ax => {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(ax, topY, R, 7.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Kauçuk kaplı kelepçe kolları
+  [-128, -218].forEach(cy => {
+    // Sol kelepçe
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-118 + OX, cy);
+    ctx.lineTo(leftX, cy);
+    ctx.moveTo(118 + OX, cy);
+    ctx.lineTo(rightX, cy);
+    ctx.stroke();
+
+    [leftX, rightX].forEach(ax => {
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(ax, cy, R + 2, 7.5, 0, 0, Math.PI);
+      ctx.stroke();
+    });
+  });
+
+  // 8) Bilgi Rozetleri
+  drawBadge25D(ctx, leftX, topY - 22, `Sol Kol (A) · %${cA}`, 'rgba(15,23,42,0.86)', '#ffffff');
+  drawBadge25D(ctx, rightX, topY - 22, `Sağ Kol (B) · %${cB}`, 'rgba(15,23,42,0.86)', '#ffffff');
+  drawBadge25D(ctx, OX, memY + R + 22, 'Yarı Geçirgen Zar', 'rgba(180,83,9,0.92)', '#fef3c7');
+
+  ctx.restore();
+});
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>
+

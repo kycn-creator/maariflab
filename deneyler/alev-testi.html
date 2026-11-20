@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Kimya · Alev Testi ve Atom Spektrumu</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;background:radial-gradient(1100px 650px at 50% 42%,#f4f1ea 0%,#e5dfd3 65%,#d6cfc1 100%)}
+#stage canvas{display:block}
+.float{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:
+    3px 3px 0 #efe9d8,
+    6px 6px 0 #dfd7c2,
+    0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.4deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#dc2626;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#78350f;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(120,53,15,.18);padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.78);border:1px dashed #cbbba0;border-radius:8px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10.5px;color:#57534e;display:flex;align-items:center;gap:6px;font-weight:600}
+.tile small i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:17.5px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917}
+.tile b em{font-size:11px;color:#78716c;font-style:normal;margin-left:2px}
+.spec-box{margin-top:11px}
+.spec-box small{font-size:10.5px;color:#57534e;font-weight:600;display:flex;justify-content:space-between;margin-bottom:5px}
+#specBar{width:100%;height:34px;border-radius:7px;background:#111;border:1px solid #cbbba0;display:block}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#44403c;text-align:center;padding:7px 8px;border-radius:6px;background:#fef9c3;border:1px solid #fde047;border-left:3.5px solid #eab308;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.eq b{color:#1c1917}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+#dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 15px;display:flex;flex-direction:column;gap:10px;max-width:calc(100% - 32px)}
+#dock .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.grp label{display:block;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.12s;white-space:nowrap}
+.chip:hover{background:#eceae4}
+.chip i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.chip small{color:var(--mut);font-size:11px;font-family:'JetBrains Mono',monospace}
+.chip.on{border-color:var(--txt);background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sep{width:1px;align-self:stretch;background:var(--line)}
+.act{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:9px 13px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.act:hover{background:#eceae4}
+.act.on{background:#18181b;color:#fff;border-color:#18181b}
+.rec{border:0;padding:10px 16px;border-radius:9px;font-weight:600;font-size:13px;color:#fff;cursor:pointer;background:var(--acc);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.rec:hover{background:#1d4ed8}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100% 🔋";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.6px;line-height:1.62;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--acc)}
+h2{font-size:20px;letter-spacing:-.4px;margin:3px 0 12px;font-weight:700}
+h3{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11.5px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#eff6ff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea{width:100%;margin-top:7px;padding:9px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;min-height:66px;resize:vertical}
+.btn{border:0;padding:9px 15px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter;font-weight:600;color:var(--mut);font-size:11px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.7px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0} .ctx .card div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="MaarifLab Logosu">
+    <div class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>MAARİF<em>LAB</em></b></div>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="alev-testi.html" selected>Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: Osmoz (9. Sınıf)</option>
+    <option value="egik-atis.html">🔭 Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">🔭 Kimya · Modern Atom & Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">🔭 Biyoloji · Sinir Sistemi & İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <nav class="steps" id="steps">
+    <button data-t="p1" class="active"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Tasarım</button>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="readout" class="float">
+      <div class="ro-title">Spektrometre Ölçümü</div>
+      <div class="tiles">
+        <div class="tile"><small><i id="swDot" style="background:#3b82f6"></i>Alev Rengi</small><b id="tCol">Mavi (Hava)</b></div>
+        <div class="tile"><small>Baskın Dalga Boyu</small><b id="tWl">—<em>nm</em></b></div>
+        <div class="tile"><small>Foton Enerjisi</small><b id="tEn">—<em>eV</em></b></div>
+        <div class="tile"><small>Katyon / Numune</small><b id="tIon">Temiz tel</b></div>
+      </div>
+      <div class="spec-box">
+        <small><span>Emisyon Spektrumu (400–700 nm)</span><span id="spLbl">Bekleniyor</span></small>
+        <canvas id="specBar" width="520" height="60"></canvas>
+      </div>
+      <div class="eq" id="eq">E = h·c / λ &nbsp;(Bohr enerji düzeyi geçişi)</div>
+    </div>
+
+    <div id="toast" class="float">Önce bir metal tuzu seç, platin teli numuneye batır ve Bunsen alevine tut.</div>
+    <div id="hint" class="float">Sürükle: döndür · Tekerlek: yakınlaştır</div>
+
+    <div id="dock" class="float">
+      <div class="row">
+        <div class="grp"><label>Metal Tuzu Numuneleri (Saat Camları)</label><div class="chips" id="saltChips"></div></div>
+      </div>
+      <div class="row">
+        <button class="act" id="btnHcl" onclick="cleanWire()">1. HCl ile Teli Temizle</button>
+        <button class="act" id="btnDip" onclick="dipSample()">2. Numuneye Batır</button>
+        <button class="act" id="btnFlame" onclick="holdInFlame()">3. Aleve Tut / Çek</button>
+        <div class="sep"></div>
+        <button class="rec" onclick="record()">+ Spektrumu Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam (Tema 1: Etkileşim)</div>
+      <h2>Havai fişekler nasıl farklı renklerde parlar?</h2>
+      <div class="card hl">Gökyüzünde patlayan havai fişeklerin kimi yakut kırmızısı, kimi zümrüt yeşili, kimi altın sarısı ışık saçar. Sokak lambalarının sarı parlaması ya da yıldızların hangi elementlerden oluştuğunu milyonlarca kilometre uzaktan anlamamız aynı kuantum ilkesine dayanır.</div>
+      <h3>Araştırma sorusu</h3>
+      <div class="card">Isıtılan farklı metal tuzları neden kendine özgü (karakteristik) renkte ışık yayar ve bu rengi kullanarak bilinmeyen bir tuzu nasıl teşhis ederiz?</div>
+      <h3>Öğrenme çıktıları (Maarif Modeli · 9. Sınıf Kimya)</h3>
+      <div class="card"><ul>
+        <li>Bohr atom modelinde elektronların uyarılması (absorpsiyon) ve temel hâle dönerken foton yaymasını (emisyon) açıklar.</li>
+        <li>Alev testi deneyinde metal katyonlarının karakteristik emisyon spektrumlarını gözlemler ve kaydeder.</li>
+        <li>Spektrum verilerini kullanarak bilinmeyen bir tuz numunesinin içerdiği metal iyonunu belirler.</li></ul></div>
+      <h3>Beceriler & değerler</h3>
+      <div class="pills"><span class="pill">Bilimsel gözlem</span><span class="pill">Kanıt kullanma</span><span class="pill">Veri analizi</span><span class="pill">Laboratuvar güvenliği</span><span class="pill">Merak</span></div>
+      <button class="btn" style="margin-top:16px" onclick="go('p2')">Hipotezini kur →</button>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez</div>
+      <h2>Tahminin nedir?</h2>
+      <div class="card"><b>H1.</b> Farklı metal tuzlarının (ör. NaCl ve CuCl₂) alevde farklı renk vermesinin temel nedeni nedir?
+        <span class="opt" data-h="h1" data-v="cl">Klorür (Cl⁻) iyonunun yanması</span>
+        <span class="opt" data-h="h1" data-v="bohr">Her metal atomunun enerji düzeyleri arasındaki farkın kendine özgü olması</span>
+        <span class="opt" data-h="h1" data-v="temp">Tuzların alevin sıcaklığını farklı değiştirmesi</span>
+      </div>
+      <div class="card"><b>H2.</b> Mavi-yeşil (≈ 515 nm) ışık yayan bir iyonun foton enerjisi, kırmızı (≈ 670 nm) ışık yayana göre nasıldır?
+        <span class="opt" data-h="h2" data-v="high">Daha yüksektir (dalga boyu küçüldükçe enerji artar)</span>
+        <span class="opt" data-h="h2" data-v="low">Daha düşüktür</span>
+        <span class="opt" data-h="h2" data-v="eq">İkisi de eşittir</span>
+        <textarea placeholder="Gerekçeni yaz…"></textarea>
+      </div>
+      <h3>Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#dbeafe;color:#1d4ed8">BAĞIMSIZ</span>Metal katyonunun cinsi (Li⁺, Na⁺, K⁺, Ca²⁺, Cu²⁺)</div>
+        <div class="var"><span style="background:#dcfce7;color:#15803d">BAĞIMLI</span>Alev rengi ve yayılan ışığın dalga boyu (λ)</div>
+        <div class="var"><span style="background:#fef3c7;color:#b45309">KONTROL</span>Anyon cinsi (Cl⁻), Bunsen alevi sıcaklığı, temiz platin tel</div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('p3')">Deneye başla →</button>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Deney</div>
+      <h2>Alev testi ve bilinmeyen numune</h2>
+      <div class="card hl">
+        <b>Deney Görevleri</b>
+        <ul id="tasks" style="list-style:none;padding:0;margin-top:6px">
+          <li data-k="clean">⬜ Platin teli HCl çözeltisiyle temizle</li>
+          <li data-k="three">⬜ En az 3 bilinen metal tuzunun spektrumunu kaydet</li>
+          <li data-k="all">⬜ 5 bilinen metal tuzunun tamamını test et</li>
+          <li data-k="unk">⬜ "Numune X (Bilinmeyen)" tuzunu alevde test edip kaydet</li>
+        </ul>
+      </div>
+      <h3>Kayıtlı Spektrum Tablosu</h3>
+      <div id="tblwrap"><div class="empty">Henüz kayıt yok. Teli numuneye batırıp aleve tut ve <b>+ Spektrumu Kaydet</b>'e bas.</div></div>
+      <button class="btn ghost" onclick="clearData()" style="margin-top:10px">Tabloyu temizle</button>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz</div>
+      <h2>Numune X hangi metal iyonunu içeriyor?</h2>
+      <div class="card hl" id="analysis">Analiz için önce bilinen tuzları ve <b>Numune X</b>'i alevde test edip kaydet.</div>
+      <div class="card"><b>S1.</b> Yaptığın deney ölçümlerine göre <b>Numune X</b> içinde hangi metal katyonu bulunuyor? (λ = 670 nm, yakut kırmızısı)
+        <span class="opt q" data-ok="1">Lityum (Li⁺)</span>
+        <span class="opt q" data-ok="0">Sodyum (Na⁺)</span>
+        <span class="opt q" data-ok="0">Bakır (Cu²⁺)</span>
+      </div>
+      <div class="card"><b>S2.</b> Her yeni numuneden önce platin teli neden HCl asidine batırıp aleve tutarız?
+        <span class="opt q" data-ok="1">Önceki tuz kalıntılarını uçucu klorürlere dönüştürüp telden uzaklaştırmak için</span>
+        <span class="opt q" data-ok="0">Telin erimesini önlemek için</span>
+        <span class="opt q" data-ok="0">HCl alevin rengini parlak sarı yaptığı için</span>
+      </div>
+      <h3>Hipotez kontrolü</h3>
+      <div class="card" id="hyp"><span class="muted">Hipotez seçip ölçüm yaptıkça burada değerlendirilir.</span></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Tasarım & Sürdürülebilirlik</div>
+      <h2>Atom spektrumları gerçek hayatta nerede?</h2>
+      <div class="ctx">
+        <div class="card"><div>🔭</div><b>Astrofizik</b><br><span class="muted">Yıldızların ışığındaki spektrum çizgilerinden hangi elementlerden oluştukları bulunur.</span></div>
+        <div class="card"><div>💧</div><b>Su Analizi</b><br><span class="muted">İçme suyundaki ağır metaller Atomik Absorpsiyon/Emisyon cihazlarıyla ölçülür.</span></div>
+        <div class="card"><div>🎆</div><b>Piroteknik</b><br><span class="muted">Stronsiyum/lityum kırmızı, bakır mavi-yeşil, sodyum sarı ışık üretir.</span></div>
+        <div class="card"><div>💡</div><b>Aydınlatma</b><br><span class="muted">Sodyum buharlı lambalar karakteristik 589 nm sarı ışık yayar.</span></div>
+      </div>
+      <h3>Yeşil Kimya Görevi</h3>
+      <div class="card hl">Belediye bir kutlama için çevreye ağır metal (baryum ve kurşun) saçmayan <b>çevre dostu bir ışık gösterisi</b> yada LED/lazer alternatifi istiyor. Alev testi bilgini ve 9. sınıf <i>Sürdürülebilirlik</i> temasını kullanarak önerini yaz:
+        <textarea placeholder="Çözüm ve yeşil kimya önerini yaz…"></textarea>
+        <p class="muted" style="margin-top:6px">Değer: Çevreye duyarlılık & Sorumluluk.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import {
+  setup25DStage,
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawCylinder25D,
+  drawGlassVesselBack25D,
+  drawLiquidBack25D,
+  drawLiquidFront25D,
+  drawGlassVesselFront25D,
+  drawBadge25D
+} from '../src/lab/canvas25d.js';
+
+const SALTS={
+  li:{f:'LiCl',ion:'Li⁺ (Lityum)',colName:'Yakut Kırmızısı',hex:'#ef1d3b',rgb:[239,29,59],wl:670,ev:1.85,powder:'#f5f5f4',lines:[670,610]},
+  na:{f:'NaCl',ion:'Na⁺ (Sodyum)',colName:'Parlak Altın Sarısı',hex:'#f59e0b',rgb:[255,174,0],wl:589,ev:2.11,powder:'#ffffff',lines:[589,589.6]},
+  k: {f:'KCl', ion:'K⁺ (Potasyum)',colName:'Leylak / Açık Mor',hex:'#c084fc',rgb:[192,132,252],wl:405,ev:3.06,powder:'#f4f4f5',lines:[404.4,766]},
+  ca:{f:'CaCl₂',ion:'Ca²⁺ (Kalsiyum)',colName:'Kiremit Turuncusu',hex:'#f97316',rgb:[249,115,22],wl:622,ev:1.99,powder:'#fafaf9',lines:[622,553]},
+  cu:{f:'CuCl₂',ion:'Cu²⁺ (Bakır)',colName:'Zümrüt Yeşili-Mavi',hex:'#10b981',rgb:[16,185,129],wl:515,ev:2.41,powder:'#67e8f9',lines:[515,521,465]},
+  x: {f:'Numune X',ion:'? (Bilinmeyen)',colName:'Yakut Kırmızısı',hex:'#ef1d3b',rgb:[239,29,59],wl:670,ev:1.85,powder:'#f5f5f4',lines:[670,610]}
+};
+let cur='na', coated=null, inFlame=false, cleaned=false, data=[], hyp={};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+// 2.5D koordinat hedefleri (sahne merkezine göre piksel ofsetleri)
+const rodPos = { x: 40, y: -155 };
+const rodGoal = { x: 40, y: -155 };
+let flameRgb = [59, 130, 246];
+const sparks = [];
+let spTimer = 0;
+let dishHitBoxes = {};
+let hclHitBox = null;
+let flameHitBox = null;
+
+function spawnSpark(rgb, bx, fy) {
+  sparks.push({
+    x: bx + (Math.random() - 0.5) * 20,
+    y: fy - 35 - Math.random() * 25,
+    vx: (Math.random() - 0.5) * 42,
+    vy: -(75 + Math.random() * 65),
+    r: 2 + Math.random() * 2.2,
+    rgb,
+    t: 0,
+    life: 0.45 + Math.random() * 0.35
+  });
+}
+
+/* ---------- UI & CONTROLS ---------- */
+function renderChips(){
+  $('saltChips').innerHTML=Object.entries(SALTS).map(([k,v])=>`<button class="chip ${k===cur?'on':''}" data-k="${k}"><i style="background:${v.hex}"></i>${v.f}<small>${v.ion.split(' ')[0]}</small></button>`).join('');
+  $('saltChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cur=b.dataset.k;renderChips();});
+}
+renderChips();
+
+function drawSpectrum(salt){
+  const cv=$('specBar'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  x.fillStyle='#090d16'; x.fillRect(0,0,W,H);
+  const gr=x.createLinearGradient(0,0,W,0);
+  gr.addColorStop(0,'rgba(147,51,234,.18)'); gr.addColorStop(0.25,'rgba(59,130,246,.18)');
+  gr.addColorStop(0.5,'rgba(16,185,129,.18)'); gr.addColorStop(0.75,'rgba(245,158,11,.18)'); gr.addColorStop(1,'rgba(239,68,68,.18)');
+  x.fillStyle=gr; x.fillRect(0,0,W,H);
+  if(!salt){$('spLbl').textContent='Bazal mavi alev'; return;}
+  $('spLbl').textContent=salt.lines.map(l=>l+' nm').join(' · ');
+  salt.lines.forEach(wl=>{
+    const px=Math.max(8,Math.min(W-8,(wl-400)/320*W));
+    x.strokeStyle=salt.hex; x.shadowColor=salt.hex; x.shadowBlur=10; x.lineWidth=4;
+    x.beginPath(); x.moveTo(px,4); x.lineTo(px,H-4); x.stroke();
+  });
+  x.shadowBlur=0;
+}
+drawSpectrum(null);
+
+function updateReadout(){
+  const active = inFlame && coated ? SALTS[coated] : null;
+  $('swDot').style.background = active ? active.hex : '#3b82f6';
+  $('tCol').textContent = active ? active.colName : 'Mavi (Hava)';
+  $('tWl').innerHTML = active ? `${active.wl}<em>nm</em>` : `—<em>nm</em>`;
+  $('tEn').innerHTML = active ? `${active.ev.toFixed(2)}<em>eV</em>` : `—<em>eV</em>`;
+  $('tIon').textContent = coated ? SALTS[coated].f : 'Temiz tel';
+  drawSpectrum(active);
+}
+
+window.cleanWire=()=>{
+  inFlame=false; coated=null; cleaned=true;
+  rodGoal.x = -235; rodGoal.y = -32;
+  setTimeout(()=>{ rodGoal.x = 35; rodGoal.y = -155; }, 580);
+  $('toast').innerHTML='Platin tel <b>HCl çözeltisine</b> batırıldı ve safsızlıklardan arındırıldı.';
+  $('btnFlame').classList.remove('on'); updateReadout(); updateTasks();
+};
+window.dipSample=()=>{
+  inFlame=false; coated=cur;
+  const p = dishHitBoxes[cur] || { ox: 150, oy: -12 };
+  rodGoal.x = p.ox; rodGoal.y = p.oy - 6;
+  setTimeout(()=>{ rodGoal.x = 28; rodGoal.y = -158; }, 550);
+  $('toast').innerHTML=`Platin tel <b>${SALTS[cur].f}</b> kristallerine batırıldı. Şimdi <b>3. Aleve Tut</b>'a bas.`;
+  $('btnFlame').classList.remove('on'); updateReadout();
+};
+window.holdInFlame=()=>{
+  if(!inFlame){
+    inFlame=true; rodGoal.x = -80; rodGoal.y = -168; $('btnFlame').classList.add('on');
+    if(coated){
+      const s=SALTS[coated];
+      $('toast').innerHTML=`<b>${s.f}</b> alevde uyarıldı → <b>${s.colName}</b> (${s.wl} nm, ${s.ev} eV). Kaydedebilirsin!`;
+    } else {
+      $('toast').innerHTML='Temiz tel alevde: yalnızca mavi Bunsen alevi görünüyor. Önce numuneye batır.';
+    }
+  } else {
+    inFlame=false; rodGoal.x = 35; rodGoal.y = -155; $('btnFlame').classList.remove('on');
+    $('toast').innerHTML='Tel alevden çekildi.';
+  }
+  updateReadout();
+};
+
+window.record=()=>{
+  if(!inFlame || !coated){$('toast').innerHTML='Önce teli bir numuneye batırıp <b>3. Aleve Tut</b> ile alev rengini gözlemle!'; return;}
+  const s=SALTS[coated];
+  if(!data.some(d=>d.k===coated)) data.push({k:coated,...s});
+  renderTable(); go('p3');
+};
+window.clearData=()=>{data=[];renderTable();};
+
+function renderTable(){
+  $('tblwrap').innerHTML=data.length?`<table><thead><tr><th>Numune</th><th>Katyon</th><th>Alev Rengi</th><th>λ (nm)</th><th>E (eV)</th></tr></thead><tbody>${
+    data.map(d=>`<tr><td><b>${d.f}</b></td><td>${d.ion}</td><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${d.hex};margin-right:6px"></span>${d.colName}</td><td>${d.wl}</td><td>${d.ev.toFixed(2)}</td></tr>`).join('')
+  }</tbody></table>`:`<div class="empty">Henüz kayıt yok.</div>`;
+  updateTasks(); analyze();
+}
+function updateTasks(){
+  const known=data.filter(d=>d.k!=='x').length;
+  const done={clean:cleaned, three:known>=3, all:known>=5, unk:data.some(d=>d.k==='x')};
+  document.querySelectorAll('#tasks li').forEach(li=>{const k=li.dataset.k;li.textContent=(done[k]?'✅ ':'⬜ ')+li.textContent.slice(2);li.style.color=done[k]?'#15803d':'';});
+  try{localStorage.setItem('ml_prog_alev',JSON.stringify({done:Object.values(done).filter(Boolean).length,total:4,samples:data.length}));}catch(e){}
+}
+function analyze(){
+  if(data.length>=2){
+    let h='✔️ Her metal katyonu alevde <b>kendine özgü (karakteristik)</b> dalga boyunda foton yayar.<br>';
+    if(data.some(d=>d.k==='x')) h+='🔍 <b>Numune X</b>, 670 nm dalga boyunda yakut kırmızısı ışık yaydı → <b>LiCl (Lityum klorür)</b> ile birebir örtüşüyor!';
+    $('analysis').innerHTML=h;
+  }
+  let r='';
+  if(hyp.h1) r+=hyp.h1==='bohr'?'✅ <b>H1 doğrulandı:</b> Renk farkı her metalin elektron enerji düzeyleri arasındaki farktan kaynaklanır.<br>':'❌ <b>H1:</b> Tüm numunelerde Cl⁻ ortaktır; renk farkı metal katyonunun Bohr enerji düzeylerinden kaynaklanır.<br>';
+  if(hyp.h2) r+=hyp.h2==='high'?'✅ <b>H2 doğrulandı:</b> E = h·c/λ bağıntısına göre dalga boyu küçüldükçe foton enerjisi artar.':'❌ <b>H2:</b> E = h·c/λ uyarınca kısa dalga boylu (mavi-yeşil) fotonun enerjisi kırmızıdan büyüktür.';
+  if(r) $('hyp').innerHTML=r;
+}
+
+function go(id){const ids=['p1','p2','p3','p4','p5'];const i=ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.classList.toggle('active',b.dataset.t===id);b.classList.toggle('done',j<i);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+window.go=go; document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.opt[data-h]').forEach(o=>o.onclick=()=>{document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x=>x.classList.toggle('sel',x===o));hyp[o.dataset.h]=o.dataset.v;analyze();});
+document.querySelectorAll('.opt.q').forEach(o=>o.onclick=()=>o.classList.add(o.dataset.ok==='1'?'ok':'no'));
+
+/* ---------- 2.5D DERİNLİKLİ SAHNE ---------- */
+setup25DStage(stage, (ctx, layout) => {
+  const { dt, now, sx, sy, zoom } = layout;
+  drawLabEnvironment25D(ctx, layout);
+
+  const cx = layout.cx + sx * 12;
+  const benchY = layout.benchY + sy * 6;
+
+  ctx.save();
+  ctx.translate(cx, benchY);
+  ctx.scale(zoom, zoom);
+
+  // 1) Sol arkada tezgâh üstü gaz musluğu (turret tap) + kırmızı örgülü gaz hortumu
+  const tapX = -275, tapY = -42;
+  drawShadow25D(ctx, tapX, tapY + 4, 24, 8, 0.35);
+  drawCylinder25D(ctx, tapX, tapY - 8, 16, 12, { c1: '#fef08a', c2: '#ca8a04', c3: '#713f12', top: '#fde047' });
+  drawCylinder25D(ctx, tapX, tapY - 32, 10, 26, { c1: '#f8fafc', c2: '#94a3b8', c3: '#334155', top: '#e2e8f0' });
+  // Sarı musluk kolu
+  ctx.fillStyle = '#eab308';
+  ctx.strokeStyle = '#713f12';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(tapX - 4, tapY - 38, 28, 7, 3);
+  ctx.fill();
+  ctx.stroke();
+
+  // Kıvrımlı 2.5D örgülü gaz hortumu (gölgesi + hacimli boru)
+  const BX = -80, BY = 0;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(15,23,42,0.28)';
+  ctx.lineWidth = 11;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(tapX + 8, tapY - 12);
+  ctx.bezierCurveTo(tapX + 45, tapY + 35, BX - 115, BY + 18, BX - 22, BY - 30);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#991b1b';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(tapX + 8, tapY - 15);
+  ctx.bezierCurveTo(tapX + 45, tapY + 30, BX - 115, BY + 14, BX - 22, BY - 33);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(tapX + 8, tapY - 17);
+  ctx.bezierCurveTo(tapX + 45, tapY + 28, BX - 115, BY + 12, BX - 22, BY - 35);
+  ctx.stroke();
+  ctx.restore();
+
+  // 2) Yanmaz seramik/döküm altlık plakası (Bunsen + HCl altında)
+  const padX = -155, padY = -20, padW = 250, padH = 56, padD = 8;
+  drawShadow25D(ctx, padX + padW / 2, padY + padH / 2 + 6, padW * 0.54, padH * 0.56, 0.35);
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(padX, padY - padH / 2, padW, padH, 8);
+  ctx.fill();
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(padX, padY + padH / 2 - 4, padW, padD, 4);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(padX + 4, padY - padH / 2 + 3, padW - 8, padH - 6);
+
+  // 3) HCl (1M) Tel Temizleme Beheri (Sol önde: x = -235, y = 4)
+  const hclX = -235, hclBotY = 4, hclR = 34, hclH = 78;
+  hclHitBox = { x: cx + hclX * zoom, y: benchY + (hclBotY - hclH / 2) * zoom, r: 44 * zoom };
+  drawShadow25D(ctx, hclX, hclBotY + 4, hclR * 1.15, 11, 0.32);
+  drawGlassVesselBack25D(ctx, hclX, hclBotY, hclR, hclH, { spout: -1 });
+  const hclFill = 50;
+  drawLiquidBack25D(ctx, hclX, hclBotY, hclR - 2, hclFill, '#bae6fd', 0.42);
+  drawLiquidFront25D(ctx, hclX, hclBotY, hclR - 2, hclFill, '#bae6fd', 0.42, now);
+  drawGlassVesselFront25D(ctx, hclX, hclBotY, hclR, hclH, { spout: -1, maxMl: 100, stepMl: 50 });
+  drawBadge25D(ctx, hclX, hclBotY + 26, 'HCl (1M) · Temizleme', 'rgba(15,23,42,0.82)', '#e0f2fe');
+
+  // 4) 2.5D Bunsen Beki (x = -80, y = 0)
+  drawShadow25D(ctx, BX, BY + 4, 54, 15, 0.42);
+  // Kademeli döküm taban
+  drawCylinder25D(ctx, BX, BY - 8, 46, 8, { c1: '#64748b', c2: '#334155', c3: '#0f172a', top: '#475569' });
+  drawCylinder25D(ctx, BX, BY - 16, 30, 8, { c1: '#64748b', c2: '#334155', c3: '#0f172a', top: '#475569' });
+  // Pirinç gaz dağıtım bloğu + yan gaz rekoru
+  drawCylinder25D(ctx, BX, BY - 36, 15, 20, { c1: '#fef08a', c2: '#ca8a04', c3: '#713f12', top: '#fde047' });
+  // Tırtıllı döner hava ayar bileziği (air intake collar) + hava delikleri
+  drawCylinder25D(ctx, BX, BY - 54, 17, 18, { c1: '#fef08a', c2: '#b45309', c3: '#713f12', top: '#fde047', knurled: true });
+  ctx.fillStyle = '#09090b';
+  [-7, 0, 7].forEach(dx => {
+    ctx.beginPath();
+    ctx.ellipse(BX + dx, BY - 45, 2.5, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  // Çelik bek borusu + üst pirinç alev tutucu taç
+  drawCylinder25D(ctx, BX, BY - 134, 11.5, 80, { c1: '#f8fafc', c2: '#94a3b8', c3: '#334155', top: '#cbd5e1' });
+  drawCylinder25D(ctx, BX, BY - 144, 13.5, 10, { c1: '#fef08a', c2: '#ca8a04', c3: '#713f12', top: '#1e293b', knurled: true });
+
+  // 5) Sağ tarafta 2.5D Meşe Numune Tablası + 6 Porselen Kroze ve Tuz Kristalleri
+  const trayX = 32, trayY = -36, trayW = 315, trayH = 108, trayD = 10;
+  drawShadow25D(ctx, trayX + trayW / 2, trayY + trayH / 2 + 8, trayW * 0.53, trayH * 0.55, 0.35);
+  const tGrd = ctx.createLinearGradient(trayX, trayY - trayH / 2, trayX, trayY + trayH / 2);
+  tGrd.addColorStop(0, '#d8b48a');
+  tGrd.addColorStop(1, '#b98b5c');
+  ctx.fillStyle = tGrd;
+  ctx.beginPath();
+  ctx.roundRect(trayX, trayY - trayH / 2, trayW, trayH, 9);
+  ctx.fill();
+  ctx.fillStyle = '#7c532b';
+  ctx.beginPath();
+  ctx.roundRect(trayX, trayY + trayH / 2 - 4, trayW, trayD, 5);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(trayX + 4, trayY - trayH / 2 + 3, trayW - 8, trayH - 6);
+
+  dishHitBoxes = {};
+  Object.keys(SALTS).forEach((k, i) => {
+    const row = Math.floor(i / 3), col = i % 3;
+    const dx = trayX + 56 + col * 102;
+    const dy = trayY - 26 + row * 50;
+    const s = SALTS[k];
+    const isSel = cur === k;
+
+    dishHitBoxes[k] = { ox: dx, oy: dy, x: cx + dx * zoom, y: benchY + dy * zoom, r: 34 * zoom };
+
+    // Porselen saat camı / kroze gölgesi
+    drawShadow25D(ctx, dx, dy + 5, 31, 11, 0.26);
+
+    // Seçili numune halkası
+    if (isSel) {
+      ctx.strokeStyle = s.hex;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(dx, dy + 2, 33, 13, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Porselen çanak gövdesi
+    const pGrd = ctx.createLinearGradient(dx - 28, dy, dx + 28, dy);
+    pGrd.addColorStop(0, '#e2e8f0');
+    pGrd.addColorStop(0.45, '#ffffff');
+    pGrd.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = pGrd;
+    ctx.beginPath();
+    ctx.ellipse(dx, dy + 3, 28, 10.5, 0, 0, Math.PI);
+    ctx.ellipse(dx, dy - 1, 29, 9.5, 0, Math.PI, 0, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Porselen iç çukur
+    ctx.fillStyle = '#f1f5f9';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(dx, dy - 1, 27, 8.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Kristal tuz yığını (fasetli 2.5D poligon tepecik + parıltılar)
+    ctx.fillStyle = s.powder;
+    ctx.strokeStyle = 'rgba(15,23,42,0.18)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(dx - 17, dy);
+    ctx.lineTo(dx - 10, dy - 9);
+    ctx.lineTo(dx - 2, dy - 13);
+    ctx.lineTo(dx + 8, dy - 10);
+    ctx.lineTo(dx + 17, dy);
+    ctx.quadraticCurveTo(dx, dy + 5, dx - 17, dy);
+    ctx.fill();
+    ctx.stroke();
+
+    // Küçük kristal yüzeyleri
+    for (let c = -2; c <= 2; c++) {
+      ctx.fillStyle = c % 2 === 0 ? '#ffffff' : s.powder;
+      ctx.beginPath();
+      ctx.arc(dx + c * 5, dy - 4 - (2 - Math.abs(c)) * 2, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Emaye numune etiketi
+    ctx.fillStyle = isSel ? '#18181b' : 'rgba(255,255,255,0.94)';
+    ctx.strokeStyle = isSel ? s.hex : '#b45309';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(dx - 26, dy + 9, 52, 16, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = isSel ? '#ffffff' : '#18181b';
+    ctx.font = '700 10px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s.f, dx, dy + 17);
+  });
+
+  // 6) Çok Katmanlı Titreşimli 2.5D Bunsen Alevi + Kıvılcım Parçacıkları
+  const active = inFlame && coated ? SALTS[coated] : null;
+  const targetRgb = active ? active.rgb : [59, 130, 246];
+  flameRgb[0] += (targetRgb[0] - flameRgb[0]) * Math.min(1, dt * 10);
+  flameRgb[1] += (targetRgb[1] - flameRgb[1]) * Math.min(1, dt * 10);
+  flameRgb[2] += (targetRgb[2] - flameRgb[2]) * Math.min(1, dt * 10);
+  const [cr, cg, cb] = flameRgb.map(Math.round);
+
+  const flk = 1 + Math.sin(now * 16) * 0.045 + Math.cos(now * 23) * 0.03;
+  const sway = Math.sin(now * 9) * 3.5;
+  const fBaseY = BY - 144;
+  const fHeight = (active ? 118 : 92) * flk;
+  flameHitBox = { x: cx + BX * zoom, y: benchY + (fBaseY - 50) * zoom, r: 48 * zoom };
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+
+  // Dış ışıma halesi (radial glow)
+  const haloGrd = ctx.createRadialGradient(BX, fBaseY - fHeight * 0.45, 4, BX, fBaseY - fHeight * 0.45, active ? 95 : 58);
+  haloGrd.addColorStop(0, `rgba(${cr},${cg},${cb},${active ? 0.55 : 0.28})`);
+  haloGrd.addColorStop(0.5, `rgba(${cr},${cg},${cb},${active ? 0.22 : 0.08})`);
+  haloGrd.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+  ctx.fillStyle = haloGrd;
+  ctx.beginPath();
+  ctx.ellipse(BX, fBaseY - fHeight * 0.45, active ? 78 : 48, active ? 96 : 62, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Dış alev konisi (karakteristik emisyon rengi)
+  const outGrd = ctx.createLinearGradient(BX, fBaseY, BX, fBaseY - fHeight);
+  outGrd.addColorStop(0, 'rgba(56,189,248,0.55)');
+  outGrd.addColorStop(0.28, `rgba(${cr},${cg},${cb},0.85)`);
+  outGrd.addColorStop(0.85, `rgba(${cr},${cg},${cb},0.55)`);
+  outGrd.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+  ctx.fillStyle = outGrd;
+  ctx.beginPath();
+  ctx.moveTo(BX - 12, fBaseY);
+  ctx.bezierCurveTo(BX - 24, fBaseY - fHeight * 0.35, BX - 14 + sway * 0.5, fBaseY - fHeight * 0.78, BX + sway, fBaseY - fHeight);
+  ctx.bezierCurveTo(BX + 14 + sway * 0.5, fBaseY - fHeight * 0.78, BX + 24, fBaseY - fHeight * 0.35, BX + 12, fBaseY);
+  ctx.closePath();
+  ctx.fill();
+
+  // İç mavi indirgenme konisi (yüksek sıcaklık çekirdeği)
+  const inH = 44 * (1 + Math.cos(now * 19) * 0.04);
+  const inGrd = ctx.createLinearGradient(BX, fBaseY, BX, fBaseY - inH);
+  inGrd.addColorStop(0, 'rgba(224,242,254,0.95)');
+  inGrd.addColorStop(0.6, 'rgba(56,189,248,0.85)');
+  inGrd.addColorStop(1, 'rgba(37,99,235,0.1)');
+  ctx.fillStyle = inGrd;
+  ctx.beginPath();
+  ctx.moveTo(BX - 8.5, fBaseY);
+  ctx.quadraticCurveTo(BX - 11, fBaseY - inH * 0.5, BX + sway * 0.25, fBaseY - inH);
+  ctx.quadraticCurveTo(BX + 11, fBaseY - inH * 0.5, BX + 8.5, fBaseY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Kıvılcım parçacıkları
+  spTimer -= dt;
+  if (active && spTimer <= 0) {
+    spawnSpark(active.rgb, BX, fBaseY);
+    spTimer = 0.035;
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.t += dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    const alpha = Math.max(0, 1 - p.t / p.life);
+    ctx.fillStyle = `rgba(${p.rgb[0]},${p.rgb[1]},${p.rgb[2]},${alpha.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (p.t >= p.life) sparks.splice(i, 1);
+  }
+  ctx.restore();
+
+  // 7) Platin / Nikrom Tel Tutucu Sapı (rodPos -> rodGoal yumuşak geçiş)
+  rodPos.x += (rodGoal.x - rodPos.x) * Math.min(1, dt * 11);
+  rodPos.y += (rodGoal.y - rodPos.y) * Math.min(1, dt * 11);
+
+  const rx = rodPos.x, ry = rodPos.y;
+  ctx.save();
+  ctx.translate(rx, ry);
+
+  // Tel gölgesi
+  ctx.strokeStyle = 'rgba(15,23,42,0.18)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, 6);
+  ctx.lineTo(68, 6);
+  ctx.stroke();
+
+  // Platin tel (ince metalik gri-beyaz çubuk)
+  ctx.strokeStyle = inFlame ? '#fde68a' : '#e2e8f0';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(5, 0);
+  ctx.lineTo(64, 0);
+  ctx.stroke();
+
+  // Ucundaki platin halka (loop)
+  ctx.strokeStyle = inFlame ? '#fbbf24' : '#cbd5e1';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Tel ucundaki tuz numunesi boncuğu
+  if (coated) {
+    const s = SALTS[coated];
+    ctx.fillStyle = inFlame ? s.hex : s.powder;
+    ctx.strokeStyle = 'rgba(15,23,42,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Pirinç pens (chuck collet)
+  const chGrd = ctx.createLinearGradient(64, -5, 64, 5);
+  chGrd.addColorStop(0, '#fef08a');
+  chGrd.addColorStop(0.5, '#ca8a04');
+  chGrd.addColorStop(1, '#713f12');
+  ctx.fillStyle = chGrd;
+  ctx.beginPath();
+  ctx.roundRect(62, -4.5, 18, 9, 2);
+  ctx.fill();
+
+  // Yalıtkan koyu lacivert/antrasit tutamak sapı
+  const hGrd = ctx.createLinearGradient(80, -6.5, 80, 6.5);
+  hGrd.addColorStop(0, '#475569');
+  hGrd.addColorStop(0.4, '#1e293b');
+  hGrd.addColorStop(1, '#090d16');
+  ctx.fillStyle = hGrd;
+  ctx.beginPath();
+  ctx.roundRect(79, -6.2, 105, 12.4, 5);
+  ctx.fill();
+
+  // Sap arkası pirinç topuz
+  ctx.fillStyle = chGrd;
+  ctx.beginPath();
+  ctx.arc(185, 0, 5.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+  ctx.restore();
+}, {
+  onPointerDown(pt) {
+    const lx = pt.wx, ly = -pt.wy;
+    // 2.5D sahne üzerinde doğrudan tıklama kısayolları:
+    // HCl beherine tıklanırsa teli temizle
+    if (hclHitBox && Math.hypot(lx - hclHitBox.x, ly - hclHitBox.y) < hclHitBox.r) {
+      window.cleanWire();
+      return true;
+    }
+    // Alev üzerine tıklanırsa aleve tut / çek
+    if (flameHitBox && Math.hypot(lx - flameHitBox.x, ly - flameHitBox.y) < flameHitBox.r) {
+      window.holdInFlame();
+      return true;
+    }
+    // Numune kaplarından birine tıklanırsa o tuzu seç ve batır
+    for (const [k, box] of Object.entries(dishHitBoxes)) {
+      if (Math.hypot(lx - box.x, ly - box.y) < box.r) {
+        cur = k;
+        renderChips();
+        window.dipSample();
+        return true;
+      }
+    }
+    return false;
+  }
+});
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>
+

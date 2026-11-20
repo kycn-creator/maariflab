@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sinir Sistemi & İmpuls İletimi · Gözlem Simülasyonu · MaarifLab (11. Sınıf)</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+  :root{
+    --bg:#ede8df; --surface:#ffffff; --surface-2:#f5f2ec;
+    --ink:#15181d; --muted:#5a6069; --line:#e0dbd0;
+    --accent:#16a34a; --accent-soft:#dcfce7;
+    --ok:#15803d; --warn:#b45309; --danger:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+
+  header{
+    height:54px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:2px solid #e4dfd4;padding:0 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    position:relative;z-index:20;
+    box-shadow:0 2px 12px rgba(15,30,54,.05);
+  }
+  header::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+    background:linear-gradient(90deg,#0f2347 0%,#c9962b 35%,#c8102e 70%,#0f2347 100%);
+    opacity:.85;pointer-events:none;
+  }
+  .left-nav{display:flex;align-items:center;gap:10px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+    font-size:12px;font-weight:600;text-decoration:none;transition:.15s;
+  }
+  .back:hover{background:#ebe7de}
+  .brand-mini{
+    display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14px;
+    font-family:'Montserrat','Inter',sans-serif;letter-spacing:-.2px;color:#0f2347;
+  }
+  .brand-mini .mark{
+    width:30px;height:30px;border-radius:8px;
+    display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 3px 8px rgba(15,35,71,.22),inset 0 0 0 1px rgba(201,150,43,.45);
+    flex-shrink:0;
+  }
+  .brand-mini .mark img{width:100%;height:100%;display:block}
+  .sim-badge{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+    background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;
+    font-size:11px;font-weight:800;letter-spacing:.2px;
+  }
+  select.switcher{
+    padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+
+  .steps{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px;border:1px solid var(--line)}
+  .step{
+    display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:7px;
+    font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border:none;background:transparent;font-family:inherit;transition:.15s;
+  }
+  .step .n{
+    width:18px;height:18px;border-radius:50%;background:#e2ddd2;color:#475569;
+    display:grid;place-items:center;font-size:11px;font-weight:700;
+  }
+  .step.active{background:#0f172a;color:#fff}
+  .step.active .n{background:var(--accent);color:#fff}
+  .step.done .n{background:#dcfce7;color:var(--ok)}
+
+  main{
+    height:calc(100vh - 54px);display:grid;
+    grid-template-columns:1fr 410px;
+  }
+  @media(max-width:980px){main{grid-template-columns:1fr}}
+
+  /* STAGE */
+  .stage{
+    position:relative;overflow:hidden;
+    background:#06121b;
+    user-select:none;
+  }
+  #scene{width:100%;height:100%;display:block;cursor:pointer}
+
+  /* NOTEBOOK HUD (Sol Ölçüm Defteri) */
+  .hud-top{
+    position:absolute;top:16px;left:22px;right:14px;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;
+  }
+  .readout{
+    pointer-events:auto;
+    position:relative;
+    background-color:#fcfaf2;
+    background-image:
+      linear-gradient(#e1e8f0 1px, transparent 1px),
+      linear-gradient(90deg, #e1e8f0 1px, transparent 1px);
+    background-size:18px 18px;
+    border:1.5px solid #cbd5e1;
+    border-left:14px solid #166534;
+    border-radius:6px 14px 14px 6px;
+    padding:14px 14px 14px 22px;
+    box-shadow:
+      4px 4px 0 #d6d0c2,
+      8px 14px 28px rgba(15,23,42,.22),
+      inset 0 0 0 1px rgba(255,255,255,.8);
+    min-width:292px;max-width:326px;
+    transform:rotate(-0.4deg);
+  }
+  .readout::before{
+    content:"";
+    position:absolute;left:-11px;top:14px;bottom:14px;width:10px;
+    background:repeating-linear-gradient(
+      to bottom,
+      #cbd5e1 0px, #f8fafc 3px, #475569 6px,
+      transparent 6px, transparent 18px
+    );
+    border-radius:3px;
+    filter:drop-shadow(1px 1px 1px rgba(0,0,0,.35));
+  }
+  .readout::after{
+    content:"";
+    position:absolute;left:12px;top:0;bottom:0;width:1.5px;
+    background:rgba(22,163,74,.32);
+    pointer-events:none;
+  }
+  .readout-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+    padding-bottom:5px;border-bottom:1.5px dashed #cbd5e1;
+  }
+  .readout-title{
+    font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+    color:#14532d;display:flex;align-items:center;gap:5px;
+  }
+  .readout-title::before{content:"🧬";font-size:13px}
+  .readout-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .metric{
+    background:rgba(255,255,255,.88);border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);
+  }
+  .metric .k{font-size:10.5px;color:#475569;font-weight:700;display:flex;align-items:center;gap:5px}
+  .metric .k .dot{width:7px;height:7px;border-radius:50%}
+  .metric .v{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;color:#0f172a;margin-top:2px;line-height:1.1}
+  .metric .u{font-size:10.5px;color:#64748b;font-weight:600;margin-left:2px}
+  .eq-bar{
+    margin-top:9px;padding:8px 10px;border-radius:8px;
+    background:rgba(254,252,232,.92);color:#1e293b;
+    border:1px dashed #eab308;
+    font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.45;
+  }
+  .eq-bar b{color:#15803d}
+
+  .status-pill{
+    pointer-events:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 13px;
+    font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 6px 18px rgba(15,23,42,.15);
+    max-width:440px;
+  }
+
+  /* BOTTOM CONTROLS */
+  .tray{
+    position:absolute;bottom:14px;left:14px;right:14px;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:11px 14px;
+    box-shadow:0 12px 32px rgba(15,23,42,.18);
+    display:grid;grid-template-columns:1.25fr 1.15fr 1.45fr;gap:12px;align-items:center;
+  }
+  @media(max-width:1100px){.tray{grid-template-columns:1fr}}
+  .ctl-group .lbl{
+    font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+    margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .chips{display:flex;gap:5px;flex-wrap:wrap}
+  .chip{
+    flex:1;min-width:74px;padding:7px 8px;border-radius:9px;border:1.5px solid var(--line);
+    background:#fff;cursor:pointer;font-family:inherit;text-align:left;transition:.15s;
+    display:flex;align-items:center;gap:6px;
+  }
+  .chip:hover{border-color:#94a3b8}
+  .chip.active{border-color:var(--ink);background:#0f172a;color:#fff}
+  .chip .sw{width:12px;height:12px;border-radius:4px;flex-shrink:0;border:1px solid rgba(0,0,0,.12)}
+  .chip .t{font-size:11.5px;font-weight:700;line-height:1.1}
+  .chip .s{font-size:10px;opacity:.75;font-family:'JetBrains Mono',monospace;display:block;margin-top:1px}
+
+  .slider-row{display:flex;align-items:center;gap:8px}
+  .slider-row input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
+  .qbtn{
+    padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);
+    font:inherit;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;
+  }
+  .qbtn:hover{background:#e7e2d8}
+  .qbtn.fire{background:#16a34a;color:#fff;border-color:#16a34a}
+  .qbtn.fire:hover{background:#15803d}
+  .qbtn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .qbtn.primary:hover{background:#0f172a}
+
+  /* RIGHT PANEL - DIGITAL LAB TABLET */
+  aside{
+    background:linear-gradient(145deg,#1e293b 0%,#0f172a 100%);
+    border-left:1px solid #cbd5e1;
+    margin:10px 12px 10px 4px;
+    padding:24px 12px 26px 12px;
+    border-radius:28px;
+    box-shadow:
+      0 18px 42px rgba(15,23,42,.26),
+      inset 0 1px 2px rgba(255,255,255,.25),
+      inset 0 -2px 4px rgba(0,0,0,.5);
+    display:flex;flex-direction:column;overflow:hidden;
+    position:relative;
+  }
+  aside::before{
+    content:"";
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:54px;height:6px;border-radius:999px;
+    background:#090d16;border:1px solid #334155;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.8);
+    z-index:5;
+  }
+  aside::after{
+    content:"";
+    position:absolute;bottom:9px;left:50%;transform:translateX(-50%);
+    width:96px;height:4px;border-radius:999px;
+    background:rgba(255,255,255,.28);
+    z-index:5;
+  }
+  .panel-body{
+    padding:30px 16px 18px 16px;
+    overflow-y:auto;flex:1;
+    background:#ffffff;
+    border-radius:18px 18px 0 0;
+    border:1px solid #334155;
+    border-bottom:none;
+    position:relative;
+    background-image:linear-gradient(180deg, #f1f5f9 0px, #f1f5f9 22px, #ffffff 22px);
+  }
+  .panel-body::before{
+    content:"11. SINIF SİMÜLASYON • BİYOLOJİ 1. ÜNİTE";
+    position:absolute;top:5px;left:14px;
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+    color:#475569;letter-spacing:.5px;
+  }
+  .panel-body::after{
+    content:"100% 🔋";
+    position:absolute;top:5px;right:14px;
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;
+    color:#16a34a;
+  }
+  .panel-foot{
+    padding:11px 14px;border-top:1px solid #e2e8f0;background:#f8fafc;
+    border-radius:0 0 18px 18px;
+    border:1px solid #334155;border-top:1px solid #e2e8f0;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .step-pane{display:none}
+  .step-pane.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin-bottom:4px}
+  h2{font-size:18px;font-weight:800;letter-spacing:-.3px;margin:0 0 8px}
+  p.lead{color:#334155;font-size:13px;line-height:1.55;margin:0 0 12px}
+  .card{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;
+  }
+  .card h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:0 0 6px}
+  .card ul{margin:0;padding-left:17px;font-size:12.5px;color:#334155;line-height:1.55}
+  .card li+li{margin-top:4px}
+  .story{
+    background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border:1px solid #a7f3d0;
+    border-radius:12px;padding:12px;margin-bottom:12px;font-size:12.5px;color:#065f46;line-height:1.55;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#334155}
+
+  .hyp-opt{
+    display:block;padding:10px 11px;border-radius:10px;border:1.5px solid var(--line);
+    background:#fff;margin-bottom:7px;cursor:pointer;font-size:12.5px;line-height:1.45;transition:.15s;
+  }
+  .hyp-opt:hover{border-color:#94a3b8}
+  .hyp-opt.selected{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .hyp-opt input{margin-right:6px;accent-color:var(--accent)}
+
+  textarea,select.inp{
+    width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);
+    font:inherit;font-size:12.5px;background:#fff;color:var(--ink);resize:vertical;
+  }
+  .var-row{display:grid;grid-template-columns:120px 1fr;gap:6px;align-items:center;margin-bottom:7px;font-size:12px}
+  .var-row b{color:#334155}
+
+  table.log{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+  table.log th,table.log td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;font-family:'JetBrains Mono',monospace}
+  table.log th{font-family:'Inter',sans-serif;font-size:10.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  .feedback{
+    padding:10px 11px;border-radius:10px;font-size:12.5px;line-height:1.5;margin-top:8px;display:none;
+  }
+  .feedback.show{display:block}
+  .feedback.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+  .feedback.warn{background:#fef3c7;color:#78350f;border:1px solid #fde68a}
+
+  .btn{
+    padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#16a34a;border-color:#16a34a}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="left-nav">
+    <a class="back" href="../index.html">← Tüm Deneyler</a>
+    <div class="brand-mini"><span class="mark"><img src="/logo.svg" alt="MaarifLab" /></span>MaarifLab</div>
+    <span class="sim-badge">🔭 Gözlem Simülasyonu</span>
+    <select class="switcher" onchange="if(this.value)location.href=this.value">
+      <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+      <option value="alev-testi.html">Kimya · Alev Testi (9. Sınıf)</option>
+      <option value="osmoz.html">Biyoloji · Osmoz (9. Sınıf)</option>
+      <option value="bernoulli.html">STEM · Bernoulli İlkesi (9. Sınıf)</option>
+      <option value="egik-atis.html">🔭 Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+      <option value="modern-atom-gazlar.html">🔭 Kimya · Modern Atom & Gazlar (11. Sınıf)</option>
+      <option value="sinir-impuls.html" selected>🔭 Biyoloji · Sinir Sistemi & İmpuls İletimi (11. Sınıf)</option>
+    </select>
+  </div>
+
+  <div class="steps" id="stepTabs">
+    <button class="step active" data-step="1"><span class="n">1</span>Bağlam</button>
+    <button class="step" data-step="2"><span class="n">2</span>Hipotez</button>
+    <button class="step" data-step="3"><span class="n">3</span>Simülasyon</button>
+    <button class="step" data-step="4"><span class="n">4</span>Analiz</button>
+    <button class="step" data-step="5"><span class="n">5</span>Tasarım</button>
+  </div>
+</header>
+
+<main>
+  <!-- STAGE -->
+  <section class="stage">
+    <canvas id="scene"></canvas>
+
+    <div class="hud-top">
+      <div class="readout">
+        <div class="readout-head">
+          <span class="readout-title">NÖRON ELEKTROFİZYOLOJİ DEFTERİ</span>
+        </div>
+        <div class="readout-grid">
+          <div class="metric">
+            <div class="k"><span class="dot" style="background:#22c55e"></span>Zar Potansiyeli</div>
+            <div class="v"><span id="mVm">-70</span><span class="u">mV</span></div>
+          </div>
+          <div class="metric">
+            <div class="k"><span class="dot" style="background:#f59e0b"></span>Eşik Değer</div>
+            <div class="v"><span id="mThresh">-55</span><span class="u">mV</span></div>
+          </div>
+          <div class="metric">
+            <div class="k"><span class="dot" style="background:#38bdf8"></span>İletim Hızı</div>
+            <div class="v"><span id="mSpeed">120</span><span class="u">m/s</span></div>
+          </div>
+          <div class="metric">
+            <div class="k"><span class="dot" style="background:#c084fc"></span>Evre (Faz)</div>
+            <div class="v" style="font-size:12.5px"><span id="mPhase">Polarizasyon</span></div>
+          </div>
+        </div>
+        <div class="eq-bar" id="eqFormula">
+          Dinlenme: Dış <b>Na⁺ (+)</b> · İç <b>K⁺ / Anyon (–)</b><br>
+          Ya Hep Ya Hiç: Uyarı ≥ <b>-55 mV</b> → <b>+40 mV</b> Aksiyon Potansiyeli
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill">
+        ⚡ Nöron <b>Polarizasyon (-70 mV)</b> durumunda. Uyarı şiddetini seçip <b>⚡ Nöronu Uyar</b> butonuna basın!
+      </div>
+    </div>
+
+    <!-- BOTTOM TRAY -->
+    <div class="tray">
+      <div class="ctl-group">
+        <div class="lbl"><span>Nöron Yapısı (Miyelin Kılıf & Ranvier Boğumu)</span></div>
+        <div class="chips" id="myelinChips">
+          <button class="chip active" data-myelin="1"><span class="sw" style="background:#facc15"></span><div><span class="t">Miyelinli (Atlamalı)</span><span class="s">Ranvier · 120 m/s</span></div></button>
+          <button class="chip" data-myelin="0"><span class="sw" style="background:#94a3b8"></span><div><span class="t">Miyelinsiz (Sürekli)</span><span class="s">Düz Akson · 12 m/s</span></div></button>
+        </div>
+      </div>
+
+      <div class="ctl-group">
+        <div class="lbl">
+          <span>Uyarı Şiddeti (Eşik: 15 mV → -55 mV)</span>
+          <b id="lblStim" style="color:var(--accent);font-family:'JetBrains Mono',monospace">+25 mV (Eşik Üstü)</b>
+        </div>
+        <div class="slider-row">
+          <input type="range" id="stimSlider" min="5" max="45" step="5" value="25" />
+          <button class="qbtn" id="btnSub">Eşik Altı (8)</button>
+          <button class="qbtn" id="btnSupra">Güçlü (40)</button>
+        </div>
+      </div>
+
+      <div class="ctl-group">
+        <div class="lbl">
+          <span>Elektrod & Sinaps Kontrolü</span>
+          <b id="lblFreq" style="color:var(--accent);font-family:'JetBrains Mono',monospace">İmpuls Sayısı: 0</b>
+        </div>
+        <div class="slider-row">
+          <button class="qbtn fire" id="btnStimulate">⚡ Nöronu Uyar</button>
+          <button class="qbtn" id="btnBurst">⚡⚡ Sık Uyarı</button>
+          <button class="qbtn primary" id="btnRecord">+ Gözlemi Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <aside>
+    <div class="panel-body">
+      <!-- STEP 1 -->
+      <div class="step-pane active" data-pane="1">
+        <div class="eyebrow">Adım 1 · Bağlam · 11. Sınıf Biyoloji 1. Ünite</div>
+        <h2>Sıcak bir demliğe dokunduğunuzda elinizi saliseler içinde nasıl çekersiniz?</h2>
+        <div class="story">
+          Parmağınızdaki reseptörden omuriliğe uzanan duyu nöronu yaklaşık <b>1 metre</b> uzunluğundadır, ancak tehlike sinyali (impuls) saniyenin yüzde birinden kısa sürede (<b>~120 m/s</b>) iletilir. Üstelik ılık bir suya dokunduğunuzda da kaynar suya dokunduğunuzda da tek bir aksiyon potansiyelinin genliği hep <b>+40 mV</b>'tur! Peki beynimiz acının şiddetini nasıl ayırt eder?
+        </div>
+        <div class="card">
+          <h3>Araştırma Sorusu</h3>
+          <p style="margin:0;font-size:13px;color:#1e293b;font-weight:600">
+            Bir nöronda uyarı şiddeti ve miyelin kılıf varlığı, aksiyon potansiyelinin genliğini, iletim hızını ve impuls frekansını nasıl etkiler?
+          </p>
+        </div>
+        <div class="card">
+          <h3>Maarif Modeli Öğrenme Çıktıları (11. Sınıf 1. Ünite)</h3>
+          <ul>
+            <li>Nöronda <b>Polarizasyon (-70 mV)</b>, <b>Depolarizasyon (Na⁺ girişi, +40 mV)</b> ve <b>Repolarizasyon (K⁺ çıkışı)</b> evrelerini iyon kanallarıyla ilişkilendirir.</li>
+            <li><b>Ya Hep Ya Hiç Yasası</b>'nı (eşik değerin altındaki uyarıların impuls oluşturmaması, eşik üstü uyarıların aynı genlikte aksiyon potansiyeli üretmesi) simüle eder.</li>
+            <li><b>Schwann hücreleri (Miyelin kılıf)</b> ve <b>Ranvier boğumlarında</b> gerçekleşen <b>atlamalı iletimin (saltatorik iletim)</b> hız avantajını gözlemler.</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">İnsan Fizyolojisi</span>
+          <span class="tag">Aksiyon Potansiyeli</span>
+          <span class="tag">Na⁺/K⁺ Pompası</span>
+          <span class="tag">Ranvier Boğumu</span>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-pane" data-pane="2">
+        <div class="eyebrow">Adım 2 · Hipotez & Değişkenler</div>
+        <h2>Ya Hep Ya Hiç Yasası ve Miyelin Kılıf</h2>
+        <p class="lead">Tek bir sinir telinde (akson) eşik değerin üzerindeki uyarı şiddeti iki katına çıkarılırsa veya nöron miyelinli olursa ne değişir?</p>
+
+        <label class="hyp-opt"><input type="radio" name="hyp" value="A"> Eşik değerin üzerindeki her uyarı <b>aynı genlikte (+40 mV) ve aynı hızda</b> aksiyon potansiyeli oluşturur; uyarı şiddeti artarsa <b>impuls sıklığı (frekansı)</b> artar, miyelin kılıf ise Ranvier boğumlarında <b>atlamalı iletimle hızı 10 kat artırır</b>.</label>
+        <label class="hyp-opt"><input type="radio" name="hyp" value="B"> Uyarı şiddeti iki katına çıkarsa aksiyon potansiyeli +40 mV yerine +80 mV olur ve impuls akson boyunca iki kat hızlı koşar.</label>
+        <label class="hyp-opt"><input type="radio" name="hyp" value="C"> Eşik değerin altındaki zayıf uyarılar da yavaşça akson ucuna kadar ilerleyip sinapstan az miktarda nörotransmitter salgılar.</label>
+
+        <div class="card" style="margin-top:10px">
+          <h3>Değişkenleri Tanımla</h3>
+          <div class="var-row"><b>Bağımsız değişken:</b>
+            <select class="inp" id="varInd">
+              <option value="">Seçiniz…</option>
+              <option value="stim_myelin">Uyarı şiddeti (mV) ve Miyelin kılıf varlığı</option>
+              <option value="temp">Ortam sıcaklığı</option>
+            </select>
+          </div>
+          <div class="var-row"><b>Bağımlı değişken:</b>
+            <select class="inp" id="varDep">
+              <option value="">Seçiniz…</option>
+              <option value="ap_speed">Aksiyon potansiyeli oluşumu (+40 mV) ve İletim hızı (m/s)</option>
+              <option value="axon_len">Aksonun toplam uzunluğu</option>
+            </select>
+          </div>
+          <div class="var-row"><b>Kontrol değişkeni:</b>
+            <select class="inp" id="varCtl">
+              <option value="">Seçiniz…</option>
+              <option value="axon_diam">Akson çapı ve dinlenme zar potansiyeli (-70 mV)</option>
+              <option value="myelin">Miyelin kılıf sayısı</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-pane" data-pane="3">
+        <div class="eyebrow">Adım 3 · Gözlem Simülasyonu</div>
+        <h2>İmpuls İletimini ve Osiloskop Grafiğini Gözlemle</h2>
+        <p class="lead">
+          1) Önce <b>Eşik Altı (+8 mV)</b> butonuna basıp <b>⚡ Nöronu Uyar</b> deyin: zar potansiyelinin -55 mV eşiğine ulaşamadığını gözlemleyin.<br>
+          2) Ardından <b>+25 mV</b> ve <b>Güçlü (+40 mV)</b> uyarılarla hem <b>Miyelinli</b> hem <b>Miyelinsiz</b> nöronu test edip <b>+ Gözlemi Kaydet</b>'e basın.
+        </p>
+
+        <div class="card">
+          <h3>Kaydedilen Elektrofizyoloji Gözlemleri (<span id="logCount">0</span>)</h3>
+          <div style="max-height:220px;overflow-y:auto">
+            <table class="log">
+              <thead>
+                <tr><th>Yapı</th><th>Uyarı</th><th>Zirve Vm</th><th>Hız</th><th>Sonuç</th></tr>
+              </thead>
+              <tbody id="logBody">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;font-family:Inter,sans-serif">Henüz gözlem kaydedilmedi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="feedback" id="expHint"></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-pane" data-pane="4">
+        <div class="eyebrow">Adım 4 · Analiz & Çıkarım</div>
+        <h2>Bulgularını Yorumla</h2>
+        <p class="lead">Osiloskopta gördüğün Aksiyon Potansiyeli eğrisini ve sinaps ucundaki nörotransmitter salınımını değerlendir:</p>
+
+        <div class="card">
+          <h3>1. Depolarizasyon & Repolarizasyon İyon Hareketi</h3>
+          <p style="font-size:12px;color:#475569;margin:0 0 6px">Zar potansiyeli -70 mV'tan +40 mV'a çıkarken (Depolarizasyon) ve tekrar -70 mV'a inerken (Repolarizasyon) hangi kapılar açılır?</p>
+          <select class="inp" id="qIons">
+            <option value="">Seçiniz…</option>
+            <option value="correct">Depolarizasyonda voltaj kapılı Na⁺ kanalları açılır (Na⁺ içeri girer); Repolarizasyonda K⁺ kanalları açılır (K⁺ dışarı çıkar)</option>
+            <option value="wrong1">Depolarizasyonda K⁺ içeri girer, Repolarizasyonda Na⁺ dışarı çıkar</option>
+            <option value="wrong2">İyon geçişi olmaz, sadece elektronlar akar</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>2. Hiperpolarizasyon (-80 mV) Nedeni</h3>
+          <p style="font-size:12px;color:#475569;margin:0 0 6px">Repolarizasyon sonunda zar potansiyelinin kısa süreliğine -70 mV'un da altına (-80 mV) inmesinin sebebi nedir?</p>
+          <select class="inp" id="qHyper">
+            <option value="">Seçiniz…</option>
+            <option value="wrong1">Na⁺ kanallarının hiç kapanmaması</option>
+            <option value="correct">Voltaj kapılı K⁺ kanallarının yavaş kapanması nedeniyle dışarıya fazladan K⁺ çıkması</option>
+            <option value="wrong2">Miyelin kılıfın erimesi</option>
+          </select>
+        </div>
+
+        <button class="btn primary" id="btnCheckAnalysis" style="width:100%">Analizimi Değerlendir</button>
+        <div class="feedback" id="analysisFb"></div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-pane" data-pane="5">
+        <div class="eyebrow">Adım 5 · Klinik & Biyomedikal Transfer</div>
+        <h2>Multipl Skleroz (MS) ve Lokal Anestezi</h2>
+        <div class="story">
+          <b>Klinik Senaryo 1 (MS Hastalığı):</b> Bağışıklık sisteminin merkezi sinir sistemindeki <b>miyelin kılıflara</b> zarar vermesiyle oluşan MS hastalığında, hastaların kas kontrolü ve refleksleri neden yavaşlar?<br><br>
+          <b>Klinik Senaryo 2 (Diş Hekimliğinde Lokal Anestezi):</b> Diş çekimi öncesi uygulanan <i>Lidokain</i> maddesi, duyu nöronlarındaki <b>voltaj kapılı Na⁺ kanallarını</b> geçici olarak bloke eder. Bu durumda hastanın dokunmayı veya ağrıyı hissetmemesini aksiyon potansiyeli grafiğiyle açıklayın.
+        </div>
+        <textarea rows="5" id="designTxt" placeholder="Miyelin kılıf kaybının atlamalı iletime etkisini ve Na⁺ kanalı blokajının depolarizasyonu nasıl engellediğini yazınız…"></textarea>
+        <button class="btn primary" id="btnFinish" style="width:100%;margin-top:8px">Simülasyon Raporunu Tamamla ✓</button>
+        <div class="feedback" id="designFb"></div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <button class="btn" id="btnPrev">← Önceki</button>
+      <button class="btn primary" id="btnNext">Sonraki Adım →</button>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+const state = {
+  myelinated: true,
+  stimMv: 25,       // added to -70 mV -> reaches -45 mV (>= -55 mV threshold)
+  restingMv: -70,
+  thresholdMv: -55,
+  currentVm: -70,
+  phaseKey: 'rest', // 'rest' | 'sub' | 'depol' | 'peak' | 'repol' | 'hyper'
+  phaseName: 'Polarizasyon (-70 mV)',
+  impulses: [],     // active travelling impulses { xNorm: 0..1, subThreshold: bool, stimMv }
+  vesicles: [],     // neurotransmitter particles in synaptic cleft
+  lastWave: { active: true, subThreshold: false, stimMv: 25, cursorU: 1.0, burst: false },
+  totalFired: 0,
+  logs: [],
+  step: 1,
+  hypothesis: ''
+};
+
+// Action potential waveform function given local phase u in [0, 1]
+function actionPotentialCurve(u, subThreshold, stimMv) {
+  if (subThreshold) {
+    if (u <= 0.10 || u >= 0.55) return -70;
+    const k = (u - 0.10) / 0.45;
+    return -70 + stimMv * Math.sin(k * Math.PI) * Math.exp(-k * 1.4);
+  }
+  if (u <= 0.08 || u >= 0.92) return -70;
+  if (u < 0.20) {
+    // Slow rise from resting (-70) to threshold (-55)
+    const k = (u - 0.08) / 0.12;
+    return -70 + 15 * (k * k);
+  } else if (u < 0.38) {
+    // Rapid Depolarization (-55 to +40 mV via Na+ influx)
+    const k = (u - 0.20) / 0.18;
+    return -55 + 95 * Math.sin(k * Math.PI * 0.5);
+  } else if (u < 0.64) {
+    // Repolarization (+40 to -70 mV via K+ efflux)
+    const k = (u - 0.38) / 0.26;
+    return 40 - 110 * (0.5 - 0.5 * Math.cos(k * Math.PI));
+  } else if (u < 0.78) {
+    // Hyperpolarization undershoot (-70 to -80 mV)
+    const k = (u - 0.64) / 0.14;
+    return -70 - 10 * Math.sin(k * Math.PI * 0.5);
+  } else {
+    // Recovery (-80 to -70 mV via Na+/K+ pump)
+    const k = (u - 0.78) / 0.14;
+    return -80 + 10 * (0.5 - 0.5 * Math.cos(k * Math.PI));
+  }
+}
+
+function getPhaseInfo(u, subThreshold, stimMv) {
+  const vm = actionPotentialCurve(u, subThreshold, stimMv);
+  if (subThreshold) {
+    if (u > 0.10 && u < 0.52) return { vm, key: 'sub', name: 'Eşik Altı Lokal Tepki' };
+    return { vm: -70, key: 'rest', name: 'Polarizasyon (-70 mV)' };
+  }
+  if (u <= 0.08 || u >= 0.92) return { vm: -70, key: 'rest', name: 'Polarizasyon (-70 mV)' };
+  if (u < 0.35) return { vm, key: 'depol', name: 'Depolarizasyon (Na⁺ Girişi)' };
+  if (u < 0.41) return { vm, key: 'peak', name: 'Zirve (+40 mV · Na⁺ Kapandı)' };
+  if (u < 0.64) return { vm, key: 'repol', name: 'Repolarizasyon (K⁺ Çıkışı)' };
+  return { vm, key: 'hyper', name: 'Hiperpolarizasyon (-80 mV)' };
+}
+
+function triggerStimulus(customStim, isBurst = false) {
+  const sMv = customStim !== undefined ? customStim : state.stimMv;
+  const reachesThreshold = (-70 + sMv) >= state.thresholdMv;
+  state.impulses.push({
+    xNorm: 0,
+    subThreshold: !reachesThreshold,
+    stimMv: sMv
+  });
+  state.lastWave = {
+    active: true,
+    subThreshold: !reachesThreshold,
+    stimMv: sMv,
+    cursorU: 0,
+    burst: isBurst
+  };
+  if (reachesThreshold) {
+    state.totalFired++;
+    document.getElementById('lblFreq').textContent = `İmpuls Sayısı: ${state.totalFired}`;
+    document.getElementById('statusPill').innerHTML =
+      `⚡ <b>Eşik Üstü Uyarı (+${sMv} mV):</b> Voltaj kapılı Na⁺ kanalları açıldı! <b>+40 mV Aksiyon Potansiyeli</b> ${state.myelinated ? 'Ranvier boğumlarından atlayarak (120 m/s)' : 'akson boyunca sürekli (12 m/s)'} ilerliyor.`;
+  } else {
+    document.getElementById('statusPill').innerHTML =
+      `⚠️ <b>Eşik Altı Uyarı (+${sMv} mV → ${-70 + sMv} mV):</b> Eşik değere (-55 mV) ulaşılamadı! <b>Ya Hep Ya Hiç Yasası</b> gereği impuls oluşmadı.`;
+  }
+}
+
+function updateHUD() {
+  document.getElementById('mVm').textContent = (state.currentVm > 0 ? '+' : '') + Math.round(state.currentVm);
+  document.getElementById('mSpeed').textContent = state.myelinated ? '120' : '12';
+  document.getElementById('mPhase').textContent = state.phaseName;
+  const targetMv = -70 + state.stimMv;
+  const tag = targetMv >= -55 ? 'Eşik Üstü' : 'Eşik Altı';
+  document.getElementById('lblStim').textContent = `+${state.stimMv} mV (${tag})`;
+}
+updateHUD();
+
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+let W = 900, H = 640, dpr = 1;
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, rect.width);
+  H = Math.max(260, rect.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Trigger a welcome impulse right after opening so the user immediately sees live action
+setTimeout(() => triggerStimulus(state.stimMv), 450);
+
+let lastT = performance.now();
+
+function render(t) {
+  const dt = Math.min(0.05, Math.max(0.001, (t - lastT) / 1000));
+  lastT = t;
+  const w = W, h = H;
+  const isCompact = w < 700;
+  const nbHidden = document.body.classList.contains('ml-hide-notebook');
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  // Deep biological dark-emerald background
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#04131d');
+  bg.addColorStop(0.55, '#092230');
+  bg.addColorStop(1, '#051520');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle cellular grid texture
+  ctx.strokeStyle = 'rgba(45, 212, 191, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += 44) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 0; y < h; y += 44) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  // Update active impulses along axon
+  const speedNorm = state.myelinated ? 0.48 : 0.18;
+  for (let i = state.impulses.length - 1; i >= 0; i--) {
+    const imp = state.impulses[i];
+    imp.xNorm += dt * speedNorm;
+    if (imp.subThreshold && imp.xNorm > 0.28) {
+      state.impulses.splice(i, 1);
+      continue;
+    }
+    if (imp.xNorm >= 1.0) {
+      if (!imp.subThreshold) {
+        const branchOffsets = [-22, 0, 22];
+        for (let k = 0; k < 18; k++) {
+          const bOff = branchOffsets[k % 3];
+          state.vesicles.push({
+            x: 0,
+            y: bOff + (Math.random() - 0.5) * 14,
+            vx: 32 + Math.random() * 28,
+            vy: (Math.random() - 0.5) * 12,
+            life: 1.0
+          });
+        }
+      }
+      state.impulses.splice(i, 1);
+    }
+  }
+
+  // Update neurotransmitter vesicles
+  for (let i = state.vesicles.length - 1; i >= 0; i--) {
+    const v = state.vesicles[i];
+    v.x += v.vx * dt;
+    v.y += v.vy * dt;
+    v.life -= dt * 0.72;
+    if (v.life <= 0) state.vesicles.splice(i, 1);
+  }
+
+  // Advance oscilloscope cursor & compute active phase
+  if (state.lastWave.cursorU < 1.0) {
+    state.lastWave.cursorU = Math.min(1.0, state.lastWave.cursorU + dt * (state.myelinated ? 0.52 : 0.28));
+    const pInfo = getPhaseInfo(state.lastWave.cursorU, state.lastWave.subThreshold, state.lastWave.stimMv);
+    state.currentVm = pInfo.vm;
+    state.phaseKey = pInfo.key;
+    state.phaseName = pInfo.name;
+  } else {
+    state.currentVm = -70;
+    state.phaseKey = 'rest';
+    state.phaseName = 'Polarizasyon (-70 mV)';
+  }
+  updateHUD();
+
+  // =========================================================================
+  // 1. TOP VIEW: ANATOMICAL MULTIPOLAR NEURON (Dendrit -> Soma -> Akson -> Sinaps)
+  // =========================================================================
+  const leftClearance = (!nbHidden && !isCompact) ? 395 : (isCompact ? 76 : 135);
+  const neuronY = isCompact ? h * 0.25 : h * 0.27;
+  const somaR = isCompact ? 26 : 38;
+  const somaX = Math.min(w * 0.44, Math.max(leftClearance, w * 0.18));
+  const hillockLen = isCompact ? 18 : 28;
+  const axonStartX = somaX + somaR + hillockLen;
+  const axonEndX = w - (isCompact ? 72 : 128);
+  const axonLen = Math.max(110, axonEndX - axonStartX);
+
+  ctx.save();
+
+  // A) Continuous Axon Cylinder (from Soma center right through to Axon End)
+  const axGrad = ctx.createLinearGradient(0, neuronY - 11, 0, neuronY + 11);
+  axGrad.addColorStop(0, '#5eead4');
+  axGrad.addColorStop(0.45, '#14b8a6');
+  axGrad.addColorStop(1, '#0f766e');
+  ctx.fillStyle = axGrad;
+  ctx.beginPath();
+  ctx.moveTo(somaX + somaR * 0.5, neuronY - (isCompact ? 11 : 15));
+  ctx.quadraticCurveTo(somaX + somaR + 8, neuronY - 8, axonStartX, neuronY - 8);
+  ctx.lineTo(axonEndX, neuronY - 8);
+  ctx.lineTo(axonEndX, neuronY + 8);
+  ctx.lineTo(axonStartX, neuronY + 8);
+  ctx.quadraticCurveTo(somaX + somaR + 8, neuronY + 8, somaX + somaR * 0.5, neuronY + (isCompact ? 11 : 15));
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(153, 246, 228, 0.55)';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  // B) Branched Dendritic Tree (Tapering organic dendrites radiating from Soma)
+  const dendAngles = [-2.65, -2.05, -1.42, 1.42, 2.05, 2.65, Math.PI];
+  const dScale = isCompact ? 0.62 : 0.96;
+  dendAngles.forEach((ang, idx) => {
+    const sway = Math.sin(t * 0.0022 + idx * 1.3) * 3.5 * dScale;
+    const bx = somaX + Math.cos(ang) * (somaR * 0.72);
+    const by = neuronY + Math.sin(ang) * (somaR * 0.72);
+    const mx = somaX + Math.cos(ang) * (somaR + 24 * dScale) - Math.sin(ang) * sway;
+    const my = neuronY + Math.sin(ang) * (somaR + 22 * dScale) + Math.cos(ang) * sway;
+    const tx = somaX + Math.cos(ang) * (somaR + 46 * dScale);
+    const ty = neuronY + Math.sin(ang) * (somaR + 42 * dScale);
+
+    // Primary dendrite trunk
+    ctx.strokeStyle = '#14b8a6';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = (isCompact ? 5.5 : 8);
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.quadraticCurveTo(mx, my, tx, ty);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#5eead4';
+    ctx.lineWidth = (isCompact ? 2.5 : 3.8);
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.quadraticCurveTo(mx, my, tx, ty);
+    ctx.stroke();
+
+    // Secondary dendritic spines / twigs
+    [-0.42, 0.42].forEach(dAng => {
+      const bAng = ang + dAng;
+      const sx = tx + Math.cos(bAng) * (20 * dScale);
+      const sy = ty + Math.sin(bAng) * (18 * dScale);
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.lineWidth = isCompact ? 2 : 2.8;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(sx, sy);
+      ctx.stroke();
+      // Tertiary fine tips
+      [-0.3, 0.3].forEach(tAng => {
+        ctx.lineWidth = isCompact ? 1.2 : 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(bAng + tAng) * 11 * dScale, sy + Math.sin(bAng + tAng) * 11 * dScale);
+        ctx.stroke();
+      });
+    });
+  });
+
+  // C) Star-shaped Multipolar Soma Body (Concave curves between dendrite roots + Axon Hillock)
+  const somaGrad = ctx.createRadialGradient(somaX - 8, neuronY - 8, 4, somaX, neuronY, somaR * 1.25);
+  somaGrad.addColorStop(0, '#ccfbf1');
+  somaGrad.addColorStop(0.45, '#14b8a6');
+  somaGrad.addColorStop(1, '#0f766e');
+  ctx.fillStyle = somaGrad;
+  ctx.beginPath();
+  const pts = 14;
+  for (let i = 0; i <= pts; i++) {
+    const a = (i / pts) * Math.PI * 2;
+    const isPeak = i % 2 === 0;
+    const r = somaR * (isPeak ? 1.12 : 0.84) + (Math.cos(a) > 0.7 ? 8 * dScale : 0);
+    const px = somaX + Math.cos(a) * r;
+    const py = neuronY + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.quadraticCurveTo(somaX + Math.cos(a - Math.PI / pts) * (somaR * 0.92), neuronY + Math.sin(a - Math.PI / pts) * (somaR * 0.92), px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#99f6e4';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Nissl bodies (granules inside Soma cytoplasm)
+  ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+  [[-16, -12], [-18, 11], [12, -14], [14, 13], [-4, 19], [-4, -19]].forEach(([nx, ny]) => {
+    ctx.beginPath();
+    ctx.ellipse(somaX + nx * dScale, neuronY + ny * dScale, 4.5 * dScale, 2.5 * dScale, nx * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Nucleus & Nucleolus inside Soma
+  const nucR = isCompact ? 11 : 15;
+  const nucGrad = ctx.createRadialGradient(somaX - 3, neuronY - 3, 2, somaX, neuronY, nucR);
+  nucGrad.addColorStop(0, '#fef08a');
+  nucGrad.addColorStop(0.65, '#eab308');
+  nucGrad.addColorStop(1, '#a16207');
+  ctx.fillStyle = nucGrad;
+  ctx.beginPath();
+  ctx.arc(somaX, neuronY, nucR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  // Nucleolus
+  ctx.fillStyle = '#713f12';
+  ctx.beginPath();
+  ctx.arc(somaX - 2, neuronY - 2, nucR * 0.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (!isCompact) {
+    drawBadge25D(ctx, somaX, neuronY + somaR + 28, 'Soma (Hücre Gövdesi) & Dendritler', 'rgba(15,23,42,0.9)', '#99f6e4');
+  }
+
+  // D) Branched Axon Terminals (Telodendria & Synaptic Boutons) + Postsynaptic Dendrite
+  const termBranches = [-22, 0, 22];
+  termBranches.forEach((byOff) => {
+    const ty = neuronY + byOff * (isCompact ? 0.7 : 1);
+    const tx = axonEndX + (isCompact ? 20 : 28);
+    ctx.strokeStyle = '#14b8a6';
+    ctx.lineWidth = isCompact ? 3.5 : 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(axonEndX - 4, neuronY);
+    ctx.quadraticCurveTo(axonEndX + 8, ty, tx, ty);
+    ctx.stroke();
+
+    // Synaptic bouton (swollen bulb)
+    const bGrad = ctx.createRadialGradient(tx - 2, ty - 2, 1, tx, ty, isCompact ? 7 : 10);
+    bGrad.addColorStop(0, '#99f6e4');
+    bGrad.addColorStop(1, '#0f766e');
+    ctx.fillStyle = bGrad;
+    ctx.beginPath();
+    ctx.ellipse(tx + 3, ty, isCompact ? 7 : 10, isCompact ? 5.5 : 7.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Post-synaptic target neuron dendrite across synaptic cleft
+  const postX = axonEndX + (isCompact ? 48 : 66);
+  const postGrad = ctx.createLinearGradient(postX, neuronY - 36, postX + 26, neuronY + 36);
+  postGrad.addColorStop(0, '#f472b6');
+  postGrad.addColorStop(1, '#db2777');
+  ctx.strokeStyle = postGrad;
+  ctx.lineWidth = isCompact ? 5 : 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(postX + 18, neuronY, isCompact ? 28 : 36, Math.PI * 0.66, Math.PI * 1.34);
+  ctx.stroke();
+
+  if (!isCompact) {
+    drawBadge25D(ctx, axonEndX + 34, neuronY + 54, 'Akson Ucu & Sinaps Boşluğu', 'rgba(15,23,42,0.9)', '#f472b6');
+  }
+
+  // E) Myelin Sheath segments (Schwann cells) & Nodes of Ranvier
+  const numSegments = 4;
+  const segSpan = axonLen / numSegments;
+  for (let s = 0; s < numSegments; s++) {
+    const sx = axonStartX + s * segSpan + 5;
+    const sw = Math.max(12, segSpan - 10);
+    if (state.myelinated) {
+      const mGrad = ctx.createLinearGradient(0, neuronY - 19, 0, neuronY + 19);
+      mGrad.addColorStop(0, '#fef08a');
+      mGrad.addColorStop(0.45, '#eab308');
+      mGrad.addColorStop(1, '#a16207');
+      ctx.fillStyle = mGrad;
+      ctx.beginPath();
+      ctx.roundRect(sx, neuronY - 17, sw, 34, 9);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      // Schwann cell nucleus
+      ctx.fillStyle = '#713f12';
+      ctx.beginPath();
+      ctx.ellipse(sx + sw * 0.5, neuronY - 10, Math.min(7, sw * 0.24), 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // F) Recording Microelectrode Probe at mid-axon (connects neuron to oscilloscope)
+  const probeX = axonStartX + axonLen * 0.5;
+  ctx.strokeStyle = '#4ade80';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(probeX, neuronY + 10);
+  ctx.lineTo(probeX, neuronY + 34);
+  ctx.stroke();
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath();
+  ctx.arc(probeX, neuronY + 10, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (state.myelinated) {
+    drawBadge25D(ctx, axonStartX + axonLen * 0.5, neuronY - 34, isCompact ? 'Miyelin Kılıf & Ranvier' : 'Schwann Hücresi (Miyelin Kılıf) & Ranvier Boğumları', 'rgba(15,23,42,0.9)', '#fde047');
+  } else {
+    drawBadge25D(ctx, axonStartX + axonLen * 0.5, neuronY - 30, 'Miyelinsiz Akson (Sürekli İletim · 12 m/s)', 'rgba(15,23,42,0.9)', '#cbd5e1');
+  }
+
+  // G) Draw active Impulses along the Axon
+  for (const imp of state.impulses) {
+    const ix = axonStartX + imp.xNorm * axonLen;
+    const glowR = imp.subThreshold ? 18 : 34;
+    const g = ctx.createRadialGradient(ix, neuronY, 2, ix, neuronY, glowR);
+    if (imp.subThreshold) {
+      g.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
+      g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    } else {
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.35, 'rgba(56, 189, 248, 0.95)');
+      g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    }
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(ix, neuronY, glowR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Saltatory hopping arc between Ranvier nodes
+    if (state.myelinated && !imp.subThreshold) {
+      const segIdx = Math.min(numSegments - 1, Math.floor(imp.xNorm * numSegments));
+      const localU = (imp.xNorm * numSegments) - segIdx;
+      const xA = axonStartX + segIdx * segSpan + 2;
+      const xB = axonStartX + (segIdx + 1) * segSpan - 2;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.8;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xA, neuronY - 16);
+      ctx.quadraticCurveTo((xA + xB) * 0.5, neuronY - 54, xB, neuronY - 16);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const arcX = xA + (xB - xA) * localU;
+      const arcY = (neuronY - 16) - Math.sin(localU * Math.PI) * 23;
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.arc(arcX, arcY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Diffusing neurotransmitter vesicles in the synaptic cleft
+  for (const v of state.vesicles) {
+    ctx.fillStyle = `rgba(244, 114, 182, ${v.life.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(axonEndX + (isCompact ? 24 : 32) + v.x * (isCompact ? 0.55 : 0.85), neuronY + v.y, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // =========================================================================
+  // 2. BOTTOM-LEFT: AXON MEMBRANE Na+/K+ CHANNEL ZOOM
+  // =========================================================================
+  const memX = isCompact ? 12 : 22;
+  const memY = isCompact ? h * 0.45 : h * 0.48;
+  const memW = isCompact ? (w - 24) * 0.44 : Math.min(410, (w - 56) * 0.45);
+  const memH = Math.min(185, h * (isCompact ? 0.23 : 0.27));
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+  ctx.strokeStyle = 'rgba(94, 234, 212, 0.32)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(memX, memY, memW, memH, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#99f6e4';
+  ctx.font = `800 ${isCompact ? 10 : 11}px Inter, sans-serif`;
+  ctx.fillText(isCompact ? 'ZAR KANALLARI (Na⁺/K⁺)' : 'AKSON ZARI İYON KANALLARI (Na⁺ / K⁺ GEÇİŞİ)', memX + 12, memY + 18);
+
+  const midMemY = memY + memH * 0.56;
+  ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+  ctx.fillRect(memX + 12, midMemY - 10, memW - 24, 20);
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(memX + 12, midMemY - 10); ctx.lineTo(memX + memW - 12, midMemY - 10);
+  ctx.moveTo(memX + 12, midMemY + 10); ctx.lineTo(memX + memW - 12, midMemY + 10);
+  ctx.stroke();
+
+  if (!isCompact) {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 10px Inter, sans-serif';
+    ctx.fillText('Hücre Dışı (Na⁺ Yoğun)', memX + 14, midMemY - 18);
+    ctx.fillText('Sitoplazma (K⁺ Yoğun)', memX + 14, midMemY + 26);
+  }
+
+  const naX = memX + memW * (isCompact ? 0.34 : 0.48);
+  const kX = memX + memW * (isCompact ? 0.72 : 0.78);
+  const naOpen = state.phaseKey === 'depol';
+  const kOpen = state.phaseKey === 'repol' || state.phaseKey === 'hyper';
+
+  // Na+ channel gate
+  ctx.fillStyle = naOpen ? '#38bdf8' : '#1e3a8a';
+  ctx.beginPath();
+  ctx.roundRect(naX - 18, midMemY - 17, 11, 34, 4);
+  ctx.roundRect(naX + 7, midMemY - 17, 11, 34, 4);
+  ctx.fill();
+  ctx.fillStyle = naOpen ? '#38bdf8' : '#94a3b8';
+  ctx.font = '700 9.5px JetBrains Mono, monospace';
+  ctx.fillText(naOpen ? 'Na⁺ AÇIK' : 'Na⁺ Kapalı', naX - 24, midMemY - 22);
+  if (naOpen) {
+    drawArrow25D(ctx, naX, midMemY - 22, naX, midMemY + 24, '#38bdf8', 'Na⁺ İçe');
+  }
+
+  // K+ channel gate
+  ctx.fillStyle = kOpen ? '#c084fc' : '#4c1d95';
+  ctx.beginPath();
+  ctx.roundRect(kX - 18, midMemY - 17, 11, 34, 4);
+  ctx.roundRect(kX + 7, midMemY - 17, 11, 34, 4);
+  ctx.fill();
+  ctx.fillStyle = kOpen ? '#c084fc' : '#94a3b8';
+  ctx.fillText(kOpen ? 'K⁺ AÇIK' : 'K⁺ Kapalı', kX - 22, midMemY - 22);
+  if (kOpen) {
+    drawArrow25D(ctx, kX, midMemY + 22, kX, midMemY - 24, '#c084fc', 'K⁺ Dışa');
+  }
+  ctx.restore();
+
+  // =========================================================================
+  // 3. BOTTOM-RIGHT: LIVE OSCILLOSCOPE (Persistent Textbook Action Potential)
+  // =========================================================================
+  const oscX = memX + memW + (isCompact ? 10 : 16);
+  const oscY = memY;
+  const oscW = Math.max(150, w - oscX - (isCompact ? 12 : 22));
+  const oscH = memH;
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(9, 18, 28, 0.94)';
+  ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(oscX, oscY, oscW, oscH, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#4ade80';
+  ctx.font = `800 ${isCompact ? 10 : 11}px Inter, sans-serif`;
+  ctx.fillText(isCompact ? 'OSİLOSKOP (mV - Zaman)' : 'OSİLOSKOP · AKSİYON POTANSİYELİ GRAFİĞİ (mV - ms)', oscX + 12, oscY + 18);
+
+  const gx = oscX + (isCompact ? 34 : 46);
+  const gy = oscY + 28;
+  const gw = Math.max(60, oscW - (isCompact ? 44 : 62));
+  const gh = Math.max(40, oscH - 38);
+
+  const mvToY = (mv) => gy + gh - ((mv - (-90)) / 140) * gh;
+
+  const refs = [
+    { mv: 40, col: 'rgba(56,189,248,0.35)', lbl: '+40' },
+    { mv: -55, col: 'rgba(245,158,11,0.55)', lbl: '-55' },
+    { mv: -70, col: 'rgba(148,163,184,0.35)', lbl: '-70' }
+  ];
+  ctx.font = '600 9.5px JetBrains Mono, monospace';
+  refs.forEach(r => {
+    const ry = mvToY(r.mv);
+    ctx.strokeStyle = r.col;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(gx, ry);
+    ctx.lineTo(gx + gw, ry);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(r.lbl, oscX + 6, ry + 3);
+  });
+
+  // Draw persistent ghost waveform + active swept trace
+  const lw = state.lastWave;
+  const samples = 100;
+
+  // Faint full reference curve
+  ctx.strokeStyle = lw.subThreshold ? 'rgba(251, 191, 36, 0.25)' : 'rgba(34, 197, 94, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= samples; i++) {
+    const u = i / samples;
+    const v = actionPotentialCurve(u, lw.subThreshold, lw.stimMv);
+    const px = gx + u * gw;
+    const py = mvToY(v);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Bright swept curve up to lw.cursorU
+  const maxIdx = Math.max(1, Math.round(lw.cursorU * samples));
+  ctx.strokeStyle = lw.subThreshold ? '#f59e0b' : '#22c55e';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let i = 0; i <= maxIdx; i++) {
+    const u = i / samples;
+    const v = actionPotentialCurve(u, lw.subThreshold, lw.stimMv);
+    const px = gx + u * gw;
+    const py = mvToY(v);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Live glowing cursor dot on the oscilloscope trace
+  const curX = gx + lw.cursorU * gw;
+  const curY = mvToY(actionPotentialCurve(lw.cursorU, lw.subThreshold, lw.stimMv));
+  ctx.fillStyle = lw.subThreshold ? '#fde047' : '#86efac';
+  ctx.beginPath();
+  ctx.arc(curX, curY, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Phase annotations on desktop oscilloscope
+  if (!isCompact && !lw.subThreshold) {
+    ctx.font = '700 9.5px Inter, sans-serif';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('Depol. (Na⁺)', gx + gw * 0.16, mvToY(15));
+    ctx.fillStyle = '#c084fc';
+    ctx.fillText('Repol. (K⁺)', gx + gw * 0.45, mvToY(5));
+    ctx.fillStyle = '#f472b6';
+    ctx.fillText('Hiper. (-80)', gx + gw * 0.64, mvToY(-82) + 11);
+  }
+  ctx.restore();
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// UI Controls
+document.querySelectorAll('#myelinChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#myelinChips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.myelinated = btn.dataset.myelin === '1';
+    updateHUD();
+  });
+});
+
+const stimSlider = document.getElementById('stimSlider');
+stimSlider.addEventListener('input', () => {
+  state.stimMv = Number(stimSlider.value);
+  updateHUD();
+});
+
+document.getElementById('btnSub').addEventListener('click', () => {
+  state.stimMv = 8;
+  stimSlider.value = 8;
+  updateHUD();
+  triggerStimulus(8);
+});
+
+document.getElementById('btnSupra').addEventListener('click', () => {
+  state.stimMv = 40;
+  stimSlider.value = 40;
+  updateHUD();
+  triggerStimulus(40);
+});
+
+document.getElementById('btnStimulate').addEventListener('click', () => {
+  triggerStimulus(state.stimMv);
+});
+
+document.getElementById('btnBurst').addEventListener('click', () => {
+  triggerStimulus(state.stimMv);
+  setTimeout(() => triggerStimulus(state.stimMv), 240);
+  setTimeout(() => triggerStimulus(state.stimMv), 480);
+});
+
+canvas.addEventListener('click', () => triggerStimulus(state.stimMv));
+
+// Record observation
+document.getElementById('btnRecord').addEventListener('click', () => {
+  const reaches = (-70 + state.stimMv) >= -55;
+  state.logs.push({
+    type: state.myelinated ? 'Miyelinli' : 'Miyelinsiz',
+    stim: `+${state.stimMv} mV`,
+    peak: reaches ? '+40 mV' : `${-70 + state.stimMv} mV`,
+    speed: reaches ? (state.myelinated ? '120 m/s' : '12 m/s') : '0 m/s',
+    res: reaches ? 'İmpuls Oluştu' : 'İmpuls Yok'
+  });
+  renderLogs();
+});
+
+function renderLogs() {
+  document.getElementById('logCount').textContent = state.logs.length;
+  const tbody = document.getElementById('logBody');
+  tbody.innerHTML = state.logs.map(r =>
+    `<tr><td>${r.type}</td><td>${r.stim}</td><td><b>${r.peak}</b></td><td>${r.speed}</td><td>${r.res}</td></tr>`
+  ).join('');
+  const hint = document.getElementById('expHint');
+  if (state.logs.length >= 2) {
+    hint.className = 'feedback show ok';
+    hint.innerHTML = '✓ Harika! Eşik üstü (+25 mV ve +40 mV) uyarılarda zirve potansiyelin hep <b>+40 mV</b> kaldığını ve miyelinli nöronda iletim hızının <b>10 kat</b> arttığını kaydettin.';
+  }
+}
+
+// Step navigation
+function setStep(n) {
+  state.step = Math.max(1, Math.min(5, n));
+  document.querySelectorAll('.step').forEach(b => {
+    const s = Number(b.dataset.step);
+    b.classList.toggle('active', s === state.step);
+    b.classList.toggle('done', s < state.step);
+  });
+  document.querySelectorAll('.step-pane').forEach(p => {
+    p.classList.toggle('active', Number(p.dataset.pane) === state.step);
+  });
+}
+document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+document.getElementById('btnPrev').addEventListener('click', () => setStep(state.step - 1));
+document.getElementById('btnNext').addEventListener('click', () => setStep(state.step + 1));
+
+document.querySelectorAll('.hyp-opt input').forEach(r => {
+  r.addEventListener('change', () => {
+    document.querySelectorAll('.hyp-opt').forEach(l => l.classList.remove('selected'));
+    r.closest('.hyp-opt').classList.add('selected');
+    state.hypothesis = r.value;
+  });
+});
+
+document.getElementById('btnCheckAnalysis').addEventListener('click', () => {
+  const q1 = document.getElementById('qIons').value;
+  const q2 = document.getElementById('qHyper').value;
+  const fb = document.getElementById('analysisFb');
+  if (q1 === 'correct' && q2 === 'correct') {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '✓ Tebrikler! Depolarizasyonda Na⁺ girişi, repolarizasyonda K⁺ çıkışı ve K⁺ kanallarının geç kapanmasıyla oluşan hiperpolarizasyonu (-80 mV) doğru analiz ettin.';
+  } else {
+    fb.className = 'feedback show warn';
+    fb.innerHTML = 'İpucu: Depolarizasyonda hücre içine Na⁺ girer (+40 mV), repolarizasyonda K⁺ dışarı çıkar; K⁺ kapıları yavaş kapandığı için zar kısa süreliğine -80 mV olur.';
+  }
+});
+
+document.getElementById('btnFinish').addEventListener('click', () => {
+  const txt = document.getElementById('designTxt').value.trim();
+  const fb = document.getElementById('designFb');
+  if (txt.length < 20) {
+    fb.className = 'feedback show warn';
+    fb.textContent = 'Lütfen MS hastalığında miyelin kaybını ve lokal anestezide Na⁺ kanalı blokajını kısaca açıklayınız.';
+    return;
+  }
+  localStorage.setItem('ml_prog_sinir', '5');
+  fb.className = 'feedback show ok';
+  fb.innerHTML = '🎉 11. Sınıf Sinir Sistemi & İmpuls İletimi Gözlem Simülasyonu başarıyla tamamlandı! Ana sayfada ilerlemen kaydedildi.';
+});
+</script>
+<script type="module" src="rehber.js"></script>
+</body>
+</html>

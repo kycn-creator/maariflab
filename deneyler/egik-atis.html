@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 11. Sınıf Fizik · İki Boyutta Hareket: Eğik Atış Simülasyonu</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;background:#e0f2fe;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.float{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:322px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:3px 3px 0 #efe9d8, 6px 6px 0 #dfd7c2, 0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.4deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"SİMÜLASYON DEFTERİ";position:absolute;top:-9px;right:16px;
+  background:#0e7490;color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#78350f;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(120,53,15,.18);padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.78);border:1px dashed #cbbba0;border-radius:8px;padding:8px 10px}
+.tile small{font-size:10.5px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:17.5px;font-weight:700;display:block;margin-top:2px;color:#1c1917}
+.tile b em{font-size:11px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#44403c;text-align:center;padding:7px 8px;border-radius:6px;background:#fef9c3;border:1px solid #fde047;border-left:3.5px solid #eab308}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+#dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 16px;display:flex;flex-direction:column;gap:10px;max-width:calc(100% - 32px);min-width:740px}
+#dock .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.grp{flex:1;min-width:160px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.grp label b{font-family:'JetBrains Mono';color:var(--acc);font-size:12px;text-transform:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:var(--txt);background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.act{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:9px 13px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer}
+.act:hover{background:#eceae4}
+.fire{border:0;padding:10px 18px;border-radius:9px;font-weight:700;font-size:13px;color:#fff;cursor:pointer;background:#e30a17;white-space:nowrap;box-shadow:0 4px 12px rgba(227,10,23,.28)}
+.fire:hover{background:#be123c}
+.rec{border:0;padding:10px 15px;border-radius:9px;font-weight:600;font-size:13px;color:#fff;cursor:pointer;background:var(--txt);white-space:nowrap}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;margin:10px 14px 10px 4px;padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;border-radius:30px;
+  box-shadow:-10px 16px 36px -8px rgba(9,9,11,.32),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad · 11. Sınıf        LTE  100% 🔋";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#a1a1aa;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;font-size:13.6px;line-height:1.62;background:#ffffff;border-radius:19px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:20px;letter-spacing:-.4px;margin:3px 0 12px;font-weight:700}
+h3{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#164e63}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11.5px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea{width:100%;margin-top:7px;padding:9px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;min-height:66px;resize:vertical}
+.btn{border:0;padding:9px 15px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter;font-weight:600;color:var(--mut);font-size:11px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.7px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0} .ctx .card div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="MaarifLab Logosu">
+    <div class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>MAARİF<em>LAB</em></b></div>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="egik-atis.html" selected>11. Sınıf Fizik · İki Boyutta Hareket: Eğik Atış (Simülasyon)</option>
+    <option value="modern-atom-gazlar.html">11. Sınıf Kimya · Kuantum Orbitalleri & Gazlar (Simülasyon)</option>
+    <option value="sinir-impuls.html">11. Sınıf Biyoloji · Sinir Sistemi ve İmpuls (Simülasyon)</option>
+    <option value="kaldirma-kuvveti.html">9. Sınıf Fizik · Kaldırma Kuvveti (Deney)</option>
+    <option value="bernoulli.html">9. Sınıf Fizik · Bernoulli İlkesi ve Venturi (Deney)</option>
+    <option value="alev-testi.html">9. Sınıf Kimya · Alev Testi ve Spektrum (Deney)</option>
+    <option value="osmoz.html">9. Sınıf Biyoloji · Hücre Zarından Geçiş: Osmoz (Deney)</option>
+  </select>
+  <nav class="steps" id="steps">
+    <button data-t="p1" class="active"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Simülasyon</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Tasarım</button>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="readout" class="float">
+      <div class="ro-title"><span>Balistik Telemetri</span><span id="envLbl">Dünya (g=9.8)</span></div>
+      <div class="tiles">
+        <div class="tile"><small>Menzil (X<sub>max</sub>)</small><b id="tRange">88.3<em>m</em></b></div>
+        <div class="tile"><small>Maks. Yükseklik (h<sub>max</sub>)</small><b id="tHeight">25.5<em>m</em></b></div>
+        <div class="tile"><small>Uçuş Süresi (t<sub>uçuş</sub>)</small><b id="tTime">4.56<em>s</em></b></div>
+        <div class="tile"><small>Anlık Hız (|v|)</small><b id="tVel">30.0<em>m/s</em></b></div>
+      </div>
+      <div class="eq" id="eq">v<sub>x</sub> = v₀·cosθ (Sabit) &nbsp;|&nbsp; v<sub>y</sub> = v₀·sinθ − g·t</div>
+    </div>
+
+    <div id="toast" class="float">Açıyı (θ) ve ilk hızı (v₀) seçip <b>🚀 Ateşle</b>'ye bas; hız vektörlerinin (v<sub>x</sub>, v<sub>y</sub>) yörünge boyunca değişimini gözlemle!</div>
+    <div id="hint" class="float">🔭 Gözlem Simülasyonu · Stroboskopik Yörünge & Vektör Analizi</div>
+
+    <div id="dock" class="float">
+      <div class="row">
+        <div class="grp">
+          <label><span>İlk Hız (v₀)</span><b id="vV0">30 m/s</b></label>
+          <input type="range" id="sV0" min="15" max="45" step="5" value="30">
+        </div>
+        <div class="grp">
+          <label><span>Atış Açısı (θ)</span><b id="vAng">45°</b></label>
+          <input type="range" id="sAng" min="15" max="75" step="5" value="45">
+        </div>
+        <div class="grp" style="flex:0.8">
+          <label><span>Gezegen / Yerçekimi (g)</span></label>
+          <div class="chips" id="gChips">
+            <button class="chip on" data-g="9.8" data-n="Dünya">🌍 Dünya (9.8)</button>
+            <button class="chip" data-g="3.7" data-n="Mars">🔴 Mars (3.7)</button>
+            <button class="chip" data-g="1.6" data-n="Ay">🌙 Ay (1.6)</button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="chips">
+          <button class="chip" onclick="quickAngle(30)">θ = 30°</button>
+          <button class="chip" onclick="quickAngle(45)">θ = 45° (Maks. Menzil)</button>
+          <button class="chip" onclick="quickAngle(60)">θ = 60° (Tümler)</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="act" onclick="clearTrails()">İzleri Temizle</button>
+          <button class="fire" onclick="fireProjectile()">🚀 Ateşle / Simüle Et</button>
+          <button class="rec" onclick="record()">+ Gözlemi Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam (11. Sınıf Fizik · 1. Ünite: Kuvvet ve Hareket)</div>
+      <h2>İtfaiye suyu veya top mermisi neden parabol çizer?</h2>
+      <div class="card hl">Yangın söndürme uçağından bırakılan su, basketbol potasına atılan top veya fıskiyeden çıkan su jeti havada <b>iki boyutlu (hem yatay hem düşey)</b> hareket yapar. Yatayda net kuvvet sıfırken düşeyde yerçekimi ivmesi (g) etki eder.</div>
+      <h3>Araştırma sorusu</h3>
+      <div class="card">Hava direncinin ihmal edildiği eğik atış hareketinde atış açısı (θ) ve ilk hız (v₀), cismin maksimum yüksekliğini (h<sub>max</sub>) ve yatay menzilini (X<sub>max</sub>) nasıl değiştirir?</div>
+      <h3>Öğrenme çıktıları (Maarif Modeli · 11. Sınıf Fizik)</h3>
+      <div class="card"><ul>
+        <li>İki boyutta sabit ivmeli hareketi yatay (sabit hızlı) ve düşey (serbest düşme/düşey atış) bileşenlerine ayırarak simülasyon üzerinde çözümler.</li>
+        <li>Aynı ilk hızla yapılan atışlarda maksimum menzil açısını (45°) ve tümler açıların (ör. 30° ve 60°) menzil eşitliğini keşfeder.</li></ul></div>
+      <button class="btn" style="margin-top:16px" onclick="go('p2')">Hipotezini kur →</button>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez</div>
+      <h2>Tahminin nedir?</h2>
+      <div class="card"><b>H1.</b> Hava sürtünmesiz ortamda aynı ilk hızla (v₀) atılan bir cisim hangi açıyla atılırsa yatayda en uzağa (maksimum menzile) ulaşır?
+        <span class="opt" data-h="h1" data-v="45">45° açıyla atıldığında</span>
+        <span class="opt" data-h="h1" data-v="75">75° açıyla atıldığında</span>
+        <span class="opt" data-h="h1" data-v="30">30° açıyla atıldığında</span>
+      </div>
+      <div class="card"><b>H2.</b> Birbirini 90°'ye tamamlayan (tümler) iki açıyla (örneğin 30° ve 60°) aynı hızla yapılan iki atışın yatay menzilleri (X<sub>max</sub>) nasıldır?
+        <span class="opt" data-h="h2" data-v="eq">Birbirine eşittir (sin2θ değerleri aynıdır)</span>
+        <span class="opt" data-h="h2" data-v="60">60° olan daha uzağa düşer</span>
+        <textarea placeholder="Gerekçeni yaz…"></textarea>
+      </div>
+      <h3>Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#dbeafe;color:#1d4ed8">BAĞIMSIZ</span>Atış açısı (θ), ilk hız (v₀) ve çekim ivmesi (g)</div>
+        <div class="var"><span style="background:#dcfce7;color:#15803d">BAĞIMLI</span>Menzil (X<sub>max</sub>), maksimum yükseklik (h<sub>max</sub>), uçuş süresi</div>
+        <div class="var"><span style="background:#fef3c7;color:#b45309">KONTROL</span>Atış yüksekliği (yer seviyesi) ve sürtünmesiz ortam</div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('p3')">Simülasyona geç →</button>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Gözlem Simülasyonu</div>
+      <h2>Yörüngeleri üst üste karşılaştır</h2>
+      <div class="card hl">
+        <b>Simülasyon Görevleri</b>
+        <ul id="tasks" style="list-style:none;padding:0;margin-top:6px">
+          <li data-k="m45">⬜ 45° açıyla atış yapıp maksimum menzili kaydet</li>
+          <li data-k="comp">⬜ Tümler iki açıyı (30° ve 60°) aynı ilk hızda ateşleyip kaydet</li>
+          <li data-k="moon">⬜ Ay veya Mars çekiminde bir simülasyon kaydet</li>
+        </ul>
+      </div>
+      <h3>Telemetri Tablosu</h3>
+      <div id="tblwrap"><div class="empty">Henüz kayıt yok. Atış yapıp <b>+ Gözlemi Kaydet</b>'e bas.</div></div>
+      <button class="btn ghost" onclick="clearData()" style="margin-top:10px">Tabloyu temizle</button>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz</div>
+      <h2>Vektör ve yörünge analizi</h2>
+      <div class="card hl" id="analysis">Analiz için en az 2 farklı açıda simülasyon kaydı ekle.</div>
+      <div class="card"><b>S1.</b> Eğik atılan cisim yörüngenin en üst noktasına (h<sub>max</sub>) çıktığı anda hızı için ne söylenebilir?
+        <span class="opt q" data-ok="0">Anlık hızı tamamen sıfırdır (v = 0)</span>
+        <span class="opt q" data-ok="1">Düşey hızı sıfırdır (v<sub>y</sub> = 0), yalnızca yatay hızı (v<sub>x</sub> = v₀·cosθ) vardır</span>
+      </div>
+      <div class="card"><b>S2.</b> Aynı ilk hız ve açıyla Dünya yerine Ay'da (g<sub>Ay</sub> ≈ g<sub>Dünya</sub>/6) eğik atış yapılırsa menzil nasıl değişir?
+        <span class="opt q" data-ok="1">Yaklaşık 6 katına çıkar (X = v₀²·sin2θ / g)</span>
+        <span class="opt q" data-ok="0">Değişmez</span>
+      </div>
+      <h3>Hipotez kontrolü</h3>
+      <div class="card" id="hyp"><span class="muted">Hipotez seçip gözlem yaptıkça burada değerlendirilir.</span></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Mühendislik & Uygulama</div>
+      <h2>İki boyutta hareket nerede kullanılır?</h2>
+      <div class="ctx">
+        <div class="card"><div>🚒</div><b>İtfaiye Su Jeti</b><br><span class="muted">Yüksek katlardaki yangına ulaşmak için hortum açısı ve pompa basıncı hesaplanır.</span></div>
+        <div class="card"><div>🏀</div><b>Spor Biyomekaniği</b><br><span class="muted">Serbest atış, uzun atlama ve cirit atmada optimum çıkış açısı.</span></div>
+        <div class="card"><div>🛰️</div><b>Uzay & İnsani Yardım</b><br><span class="muted">Afet bölgelerine uçaktan bırakılan yardım paketlerinin yatay atış hesabı.</span></div>
+        <div class="card"><div>⛲</div><b>Laminer Fıskiye</b><br><span class="muted">Parklardaki parabolik su kemerlerinin v₀ ve θ tasarımı.</span></div>
+      </div>
+      <h3>Mühendislik Görevi</h3>
+      <div class="card hl">Bir arama-kurtarma dronu, sel bölgesinde mahsur kalan ekibe 30 m/s hızla acil yardım paketi fırlatacaktır. Paketin <b>90 metre</b> uzaktaki güvenli alana düşmesi için hangi açıyı önerirsin?
+        <textarea placeholder="X = v₀²·sin(2θ)/g bağıntısıyla çözümünü yaz…"></textarea>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import { drawBadge25D, drawArrow25D } from '../src/lab/canvas25d.js';
+
+let v0 = 30, ang = 45, gVal = 9.8, gName = 'Dünya';
+let data = [], hyp = {};
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const canvas = document.createElement('canvas');
+stage.prepend(canvas);
+const ctx = canvas.getContext('2d');
+
+// Aktif mermi ve geçmiş yörünge izleri
+let trails = [];
+let activeShot = null;
+let smoothGroundRatio = 0.64;
+const COLORS = ['#e30a17', '#0284c7', '#16a34a', '#9333ea', '#d97706'];
+let colorIdx = 0;
+
+function calcStats(v = v0, a = ang, g = gVal) {
+  const rad = (a * Math.PI) / 180;
+  const vx = v * Math.cos(rad);
+  const vy0 = v * Math.sin(rad);
+  const tFlight = (2 * vy0) / g;
+  const hMax = (vy0 * vy0) / (2 * g);
+  const range = vx * tFlight;
+  return { rad, vx, vy0, tFlight, hMax, range };
+}
+
+function syncUI() {
+  $('vV0').textContent = `${v0} m/s`;
+  $('vAng').textContent = `${ang}°`;
+  $('envLbl').textContent = `${gName} (g=${gVal})`;
+  const s = calcStats();
+  $('tRange').innerHTML = `${s.range.toFixed(1)}<em>m</em>`;
+  $('tHeight').innerHTML = `${s.hMax.toFixed(1)}<em>m</em>`;
+  $('tTime').innerHTML = `${s.tFlight.toFixed(2)}<em>s</em>`;
+  if (!activeShot) $('tVel').innerHTML = `${v0.toFixed(1)}<em>m/s</em>`;
+}
+
+$('sV0').oninput = e => { v0 = +e.target.value; syncUI(); };
+$('sAng').oninput = e => { ang = +e.target.value; syncUI(); };
+document.querySelectorAll('#gChips .chip').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#gChips .chip').forEach(x => x.classList.toggle('on', x === b));
+    gVal = +b.dataset.g;
+    gName = b.dataset.n;
+    syncUI();
+  };
+});
+
+window.quickAngle = a => {
+  ang = a;
+  $('sAng').value = a;
+  syncUI();
+  window.fireProjectile();
+};
+
+window.fireProjectile = () => {
+  const s = calcStats();
+  const col = COLORS[colorIdx++ % COLORS.length];
+  activeShot = {
+    v0,
+    ang,
+    g: gVal,
+    gName,
+    vx: s.vx,
+    vy0: s.vy0,
+    tFlight: s.tFlight,
+    hMax: s.hMax,
+    range: s.range,
+    t: 0,
+    col,
+    pts: [{ x: 0, y: 0, t: 0 }]
+  };
+  trails.push(activeShot);
+  if (trails.length > 5) trails.shift();
+};
+
+window.clearTrails = () => {
+  trails = [];
+  activeShot = null;
+};
+
+window.record = () => {
+  const s = calcStats();
+  data.push({ v0, ang, g: gVal, gName, range: s.range, hMax: s.hMax, tFlight: s.tFlight });
+  renderTable();
+  go('p3');
+};
+window.clearData = () => { data = []; renderTable(); };
+
+function renderTable() {
+  $('tblwrap').innerHTML = data.length
+    ? `<table><thead><tr><th>#</th><th>Ortam</th><th>v₀</th><th>θ</th><th>h<sub>max</sub> (m)</th><th>X<sub>max</sub> (m)</th><th>t (s)</th></tr></thead><tbody>${
+      data.map((d, i) => `<tr><td>${i + 1}</td><td>${d.gName}</td><td>${d.v0}</td><td><b>${d.ang}°</b></td><td>${d.hMax.toFixed(1)}</td><td style="color:var(--acc);font-weight:700">${d.range.toFixed(1)}</td><td>${d.tFlight.toFixed(2)}</td></tr>`).join('')
+    }</tbody></table>`
+    : `<div class="empty">Henüz kayıt yok.</div>`;
+
+  const has30 = data.some(d => d.ang === 30);
+  const has60 = data.some(d => d.ang === 60);
+  const done = {
+    m45: data.some(d => d.ang === 45),
+    comp: has30 && has60,
+    moon: data.some(d => d.g < 9)
+  };
+  document.querySelectorAll('#tasks li').forEach(li => {
+    const k = li.dataset.k;
+    li.textContent = (done[k] ? '✅ ' : '⬜ ') + li.textContent.slice(2);
+    li.style.color = done[k] ? '#15803d' : '';
+  });
+  try { localStorage.setItem('ml_prog_egik', JSON.stringify({ done: Object.values(done).filter(Boolean).length, total: 3, samples: data.length })); } catch (e) {}
+  analyze();
+}
+
+function analyze() {
+  if (data.length >= 2) {
+    $('analysis').innerHTML = '✔️ Yatay hız bileşeni (<b>v<sub>x</sub> = v₀·cosθ</b>) hareket boyunca sabit kalırken, düşey hız bileşeni (<b>v<sub>y</sub></b>) yerçekimi ivmesiyle her saniye g kadar azalır.<br>🎯 Aynı hızda <b>45°</b> maksimum menzil verir; birbirini 90°\'ye tamamlayan açılar (<b>30° ve 60°</b>) eşit menzile düşer.';
+  }
+  let r = '';
+  if (hyp.h1) r += hyp.h1 === '45' ? '✅ <b>H1 doğrulandı:</b> sin(2θ) ifadesi θ = 45° için maksimum değerini (1) alır.<br>' : '❌ <b>H1:</b> Maksimum menzil 45° açıda elde edilir.<br>';
+  if (hyp.h2) r += hyp.h2 === 'eq' ? '✅ <b>H2 doğrulandı:</b> Tümler açıların (30° ve 60°) yatay menzilleri birbirine eşittir.' : '❌ <b>H2:</b> 30° ve 60° gibi tümler açılar aynı yatay noktaya düşer.';
+  if (r) $('hyp').innerHTML = r;
+}
+
+function go(id){const ids=['p1','p2','p3','p4','p5'];const i=ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.classList.toggle('active',b.dataset.t===id);b.classList.toggle('done',j<i);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+window.go=go; document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.opt[data-h]').forEach(o=>o.onclick=()=>{document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x=>x.classList.toggle('sel',x===o));hyp[o.dataset.h]=o.dataset.v;analyze();});
+document.querySelectorAll('.opt.q').forEach(o=>o.onclick=()=>o.classList.add(o.dataset.ok==='1'?'ok':'no'));
+
+syncUI();
+// İlk açılışta örnek bir 45° atışı başlat
+setTimeout(() => window.fireProjectile(), 250);
+
+let last = performance.now();
+function render(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+
+  const rect = stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+  const W = rect.width, H = rect.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  // 1) Gökyüzü / Gezegen Atmosferi (Dünya, Mars, Ay)
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+  if (gVal < 2) {
+    sky.addColorStop(0, '#090d16'); sky.addColorStop(1, '#1e293b');
+  } else if (gVal < 5) {
+    sky.addColorStop(0, '#7c2d12'); sky.addColorStop(1, '#fdba74');
+  } else {
+    sky.addColorStop(0, '#bae6fd'); sky.addColorStop(0.65, '#e0f2fe'); sky.addColorStop(1, '#f8fafc');
+  }
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  const dockCollapsed = document.body.classList.contains('ml-hide-dock');
+  const targetGroundRatio = dockCollapsed ? 0.82 : 0.64;
+  smoothGroundRatio += (targetGroundRatio - smoothGroundRatio) * Math.min(1, dt * 10);
+  const groundY = H * smoothGroundRatio;
+  // 2.5D Perspektif Zemin Katmanı
+  const gnd = ctx.createLinearGradient(0, groundY - 18, 0, H);
+  if (gVal < 2) {
+    gnd.addColorStop(0, '#94a3b8'); gnd.addColorStop(0.2, '#64748b'); gnd.addColorStop(1, '#334155');
+  } else if (gVal < 5) {
+    gnd.addColorStop(0, '#ea580c'); gnd.addColorStop(0.2, '#c2410c'); gnd.addColorStop(1, '#7c2d12');
+  } else {
+    gnd.addColorStop(0, '#86efac'); gnd.addColorStop(0.18, '#22c55e'); gnd.addColorStop(1, '#15803d');
+  }
+  ctx.fillStyle = gnd;
+  ctx.fillRect(0, groundY - 14, W, H - groundY + 14);
+
+  // Perspektif derinlik ızgarası ve metre cetveli
+  const originX = W < 640 ? 44 : Math.max(90, W * 0.12);
+  // 1 metre = pxScale piksel (maksimum menzile göre otomatik ölçekleme)
+  const maxMeters = gVal < 5 ? 320 : 185;
+  const pxScale = Math.max(0.45, (W - originX - (W < 640 ? 28 : 75)) / maxMeters);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 1.2;
+  const stepM = gVal < 5 ? 40 : 20;
+  for (let m = 0; m <= maxMeters; m += stepM) {
+    const mx = originX + m * pxScale;
+    ctx.beginPath();
+    ctx.moveTo(mx, groundY - 14);
+    ctx.lineTo(mx - 18, groundY + 26);
+    ctx.stroke();
+
+    // 2.5D Mesafe Tabelası
+    ctx.fillStyle = 'rgba(15,23,42,0.78)';
+    ctx.beginPath();
+    ctx.roundRect(mx - 18, groundY + 4, 36, 17, 4);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${m}m`, mx, groundY + 15.5);
+  }
+
+  // Ön리 (Beklenen) kesikli kılavuz yörünge
+  const preview = calcStats();
+  ctx.save();
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 50; i++) {
+    const t = (i / 50) * preview.tFlight;
+    const x = originX + preview.vx * t * pxScale;
+    const y = groundY - (preview.vy0 * t - 0.5 * gVal * t * t) * pxScale;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // 2) Geçmiş ve Aktif Yörünge İzleri + Tepe Noktası (h_max) Etiketleri
+  if (activeShot) {
+    activeShot.t += dt;
+    if (activeShot.t >= activeShot.tFlight) {
+      activeShot.t = activeShot.tFlight;
+      const vf = Math.hypot(activeShot.vx, activeShot.vy0 - activeShot.g * activeShot.tFlight);
+      $('tVel').innerHTML = `${vf.toFixed(1)}<em>m/s</em>`;
+      activeShot = null;
+    } else {
+      const t = activeShot.t;
+      const x = activeShot.vx * t;
+      const y = Math.max(0, activeShot.vy0 * t - 0.5 * activeShot.g * t * t);
+      activeShot.pts.push({ x, y, t });
+      const curV = Math.hypot(activeShot.vx, activeShot.vy0 - activeShot.g * t);
+      $('tVel').innerHTML = `${curV.toFixed(1)}<em>m/s</em>`;
+    }
+  }
+
+  trails.forEach(tr => {
+    // Parabolik yörünge çizgisi
+    ctx.save();
+    ctx.strokeStyle = tr.col;
+    ctx.lineWidth = tr === activeShot ? 3.2 : 2.2;
+    ctx.globalAlpha = tr === activeShot ? 1 : 0.65;
+    ctx.beginPath();
+    const maxT = tr === activeShot ? tr.t : tr.tFlight;
+    for (let i = 0; i <= 60; i++) {
+      const t = (i / 60) * maxT;
+      const x = originX + tr.vx * t * pxScale;
+      const y = groundY - Math.max(0, tr.vy0 * t - 0.5 * tr.g * t * t) * pxScale;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Stroboskopik 0.5 saniye konum noktaları
+    for (let ts = 0.5; ts < maxT; ts += 0.5) {
+      const sx = originX + tr.vx * ts * pxScale;
+      const sy = groundY - (tr.vy0 * ts - 0.5 * tr.g * ts * ts) * pxScale;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = tr.col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Tepe noktası (h_max) rozeti
+    const tPeak = tr.tFlight * 0.5;
+    if (maxT >= tPeak) {
+      const px = originX + tr.vx * tPeak * pxScale;
+      const py = groundY - tr.hMax * pxScale;
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = tr.col;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, groundY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawBadge25D(ctx, px, py - 14, `${tr.ang}° · h=${tr.hMax.toFixed(1)}m`, tr.col, '#ffffff');
+    }
+
+    // Düşüş noktası (X_max) hedef bayrağı
+    if (maxT >= tr.tFlight - 0.01) {
+      const lx = originX + tr.range * pxScale;
+      ctx.fillStyle = tr.col;
+      ctx.beginPath();
+      ctx.ellipse(lx, groundY, 9, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      drawBadge25D(ctx, lx, groundY - 16, `X=${tr.range.toFixed(1)}m (${tr.ang}°)`, 'rgba(15,23,42,0.88)', '#ffffff');
+    }
+    ctx.restore();
+  });
+
+  // 3) Aktif Mermi + Anlık Hız Bileşen Vektörleri (vx, vy, v)
+  const curShot = activeShot || trails[trails.length - 1];
+  if (curShot) {
+    const t = curShot === activeShot ? curShot.t : curShot.tFlight * 0.5;
+    const mx = originX + curShot.vx * t * pxScale;
+    const my = groundY - Math.max(0, curShot.vy0 * t - 0.5 * curShot.g * t * t) * pxScale;
+    const vyNow = curShot.vy0 - curShot.g * t;
+
+    // Gölge (zemin üzerinde merminin izdüşümü)
+    ctx.fillStyle = 'rgba(15,23,42,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(mx, groundY + 2, 10, 3.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Yatay hız vektörü (vx - sabit, mavi)
+    const vScale = 1.55;
+    drawArrow25D(ctx, mx, my, mx + curShot.vx * vScale, my, '#0284c7', `vx=${curShot.vx.toFixed(1)}`);
+    // Düşey hız vektörü (vy - değişen, kırmızı)
+    if (Math.abs(vyNow) > 1.2) {
+      drawArrow25D(ctx, mx, my, mx, my - vyNow * vScale, '#dc2626', `vy=${vyNow.toFixed(1)}`);
+    }
+
+    // 2.5D Metalik Küre Mermi
+    const bg = ctx.createRadialGradient(mx - 3, my - 3, 1, mx, my, 9);
+    bg.addColorStop(0, '#fef08a');
+    bg.addColorStop(0.5, curShot.col);
+    bg.addColorStop(1, '#0f172a');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.arc(mx, my, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 4) Sol Uçta 2.5D Açılı Fırlatma Rampası / Topu
+  ctx.save();
+  ctx.translate(originX, groundY);
+  // Açı yay dilimi (θ göstergesi)
+  const rad = (ang * Math.PI) / 180;
+  ctx.fillStyle = 'rgba(14, 116, 144, 0.22)';
+  ctx.strokeStyle = '#0e7490';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, 44, -rad, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '700 11px "JetBrains Mono", monospace';
+  ctx.fillText(`θ=${ang}°`, 48, -10);
+
+  // Top namlusu
+  ctx.save();
+  ctx.rotate(-rad);
+  const cGrd = ctx.createLinearGradient(0, -10, 0, 10);
+  cGrd.addColorStop(0, '#64748b');
+  cGrd.addColorStop(0.4, '#1e293b');
+  cGrd.addColorStop(1, '#090d16');
+  ctx.fillStyle = cGrd;
+  ctx.beginPath();
+  ctx.roundRect(-8, -9, 48, 18, 5);
+  ctx.fill();
+  // Pirinç namlu ucu bileziği
+  ctx.fillStyle = '#eab308';
+  ctx.fillRect(34, -10, 5, 20);
+  ctx.restore();
+
+  // Döküm kaide ve tekerlek
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(-18, -6, 36, 12, 4);
+  ctx.fill();
+  ctx.fillStyle = '#b45309';
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, 0, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 11. Sınıf Kimya · Modern Atom Teorisi & Gazlar Simülasyonu</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.15s}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;background:#090d16;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:324px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:3px 3px 0 #efe9d8, 6px 6px 0 #dfd7c2, 0 18px 34px -10px rgba(0,0,0,.45);
+  transform:rotate(-0.4deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"SİMÜLASYON DEFTERİ";position:absolute;top:-9px;right:16px;
+  background:#b45309;color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#78350f;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(120,53,15,.18);padding-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.78);border:1px dashed #cbbba0;border-radius:8px;padding:8px 10px}
+.tile small{font-size:10.5px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:17.5px;font-weight:700;display:block;margin-top:2px;color:#1c1917}
+.tile b em{font-size:11px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#44403c;text-align:center;padding:7px 8px;border-radius:6px;background:#fef9c3;border:1px solid #fde047;border-left:3.5px solid #eab308}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+#dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 16px;display:flex;flex-direction:column;gap:10px;max-width:calc(100% - 32px);min-width:740px}
+#dock .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.grp{flex:1;min-width:150px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.grp label b{font-family:'JetBrains Mono';color:var(--acc);font-size:12px;text-transform:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:var(--txt);background:#18181b;color:#fff;font-weight:600}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:10px 16px;border-radius:9px;font-weight:600;font-size:13px;color:#fff;cursor:pointer;background:var(--acc);white-space:nowrap}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;margin:10px 14px 10px 4px;padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;border-radius:30px;
+  box-shadow:-10px 16px 36px -8px rgba(9,9,11,.45),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad · 11. Sınıf        LTE  100% 🔋";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#a1a1aa;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;font-size:13.6px;line-height:1.62;background:#ffffff;border-radius:19px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#b45309}
+h2{font-size:20px;letter-spacing:-.4px;margin:3px 0 12px;font-weight:700}
+h3{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#fffbeb;border-color:#fde68a;color:#78350f}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:#b45309;background:#fffbeb;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea{width:100%;margin-top:7px;padding:9px;background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px;min-height:66px;resize:vertical}
+.btn{border:0;padding:9px 15px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter;font-weight:600;color:var(--mut);font-size:11px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec}
+.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.7px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0} .ctx .card div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="MaarifLab Logosu">
+    <div class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>MAARİF<em>LAB</em></b></div>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="modern-atom-gazlar.html" selected>11. Sınıf Kimya · Kuantum Orbitalleri & Gazlar (Simülasyon)</option>
+    <option value="egik-atis.html">11. Sınıf Fizik · İki Boyutta Hareket: Eğik Atış (Simülasyon)</option>
+    <option value="sinir-impuls.html">11. Sınıf Biyoloji · Sinir Sistemi ve İmpuls (Simülasyon)</option>
+    <option value="kaldirma-kuvveti.html">9. Sınıf Fizik · Kaldırma Kuvveti (Deney)</option>
+    <option value="bernoulli.html">9. Sınıf Fizik · Bernoulli İlkesi ve Venturi (Deney)</option>
+    <option value="alev-testi.html">9. Sınıf Kimya · Alev Testi ve Spektrum (Deney)</option>
+    <option value="osmoz.html">9. Sınıf Biyoloji · Hücre Zarından Geçiş: Osmoz (Deney)</option>
+  </select>
+  <nav class="steps" id="steps">
+    <button data-t="p1" class="active"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Simülasyon</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Tasarım</button>
+  </nav>
+</header>
+
+<main>
+  <div id="stage">
+    <div id="readout" class="float">
+      <div class="ro-title"><span id="roHead">Kuantum Orbital Gözlemi</span><span id="roSub">Ünite 1</span></div>
+      <div class="tiles">
+        <div class="tile"><small id="lbl1">Kuantum (n, ℓ)</small><b id="val1">n=1, ℓ=0</b></div>
+        <div class="tile"><small id="lbl2">Manyetik (m<sub>ℓ</sub>)</small><b id="val2">0</b></div>
+        <div class="tile"><small id="lbl3">Orbital Türü & Şekli</small><b id="val3">1s (Küresel)</b></div>
+        <div class="tile"><small id="lbl4">Kapasite / Basınç</small><b id="val4">Maks 2 e⁻</b></div>
+      </div>
+      <div class="eq" id="eq">|Ψ(r,θ,φ)|² · Heisenberg Belirsizlik İlkesi & Elektron Bulutu</div>
+    </div>
+
+    <div id="toast" class="float">Alt panelden <b>1. Ünite: Kuantum Orbitalleri (s, p, d)</b> veya <b>2. Ünite: Kinetik Gaz Simülasyonu</b> modunu seçerek gözlemle!</div>
+    <div id="hint" class="float">🔭 Gözlem Simülasyonu · Kuantum Bulutu & Kinetik Teori</div>
+
+    <div id="dock" class="float">
+      <div class="row">
+        <div class="grp" style="flex:0.85">
+          <label><span>11. Sınıf Kimya Simülasyon Modu</span></label>
+          <div class="chips" id="modeChips">
+            <button class="chip on" data-m="orbital">⚛️ Ünite 1: Kuantum Orbitalleri (s, p, d)</button>
+            <button class="chip" data-m="gas">💨 Ünite 2: Kinetik Gaz Yasası (P·V = n·R·T)</button>
+          </div>
+        </div>
+
+        <!-- Orbital Kontrolleri -->
+        <div class="grp" id="orbCtrl">
+          <label><span>Orbital Seçimi (n, ℓ, m<sub>ℓ</sub>)</span><b id="vOrbName">1s Orbitali</b></label>
+          <div class="chips" id="orbChips">
+            <button class="chip on" data-o="1s">1s (n=1, ℓ=0)</button>
+            <button class="chip" data-o="2s">2s (Düğümlü)</button>
+            <button class="chip" data-o="2pz">2p<sub>z</sub> (ℓ=1)</button>
+            <button class="chip" data-o="2px">2p<sub>x</sub> (ℓ=1)</button>
+            <button class="chip" data-o="3dz2">3d<sub>z²</sub> (ℓ=2)</button>
+            <button class="chip" data-o="3dxy">3d<sub>xy</sub> (4 Loblu)</button>
+          </div>
+        </div>
+
+        <!-- Gaz Kontrolleri -->
+        <div class="grp" id="gasCtrl" style="display:none">
+          <label><span>Mutlak Sıcaklık (T)</span><b id="vTemp">300 K</b></label>
+          <input type="range" id="sTemp" min="150" max="600" step="50" value="300">
+        </div>
+        <div class="grp" id="gasCtrl2" style="display:none">
+          <label><span>Piston Hacmi (V)</span><b id="vVol">2.0 L</b></label>
+          <input type="range" id="sVol" min="1.0" max="4.0" step="0.5" value="2.0">
+        </div>
+
+        <button class="rec" onclick="record()">+ Gözlemi Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam (11. Sınıf Kimya · Ünite 1 & 2)</div>
+      <h2>Elektronların yeri neden kesin bilinemez? Gazlar neden basınç yapar?</h2>
+      <div class="card hl">Bohr modelindeki dairesel yörüngelerin aksine <b>Heisenberg Belirsizlik İlkesi</b> ve <b>Schrödinger Dalga Denklemi</b>, elektronların yalnızca bulunma olasılığının yüksek olduğu 3 boyutlu bölgeleri (<b>orbitalleri</b>) tanımlayabileceğimizi gösterir. İkinci ünitede ise gaz moleküllerinin gelişigüzel termal hareketi (<b>Kinetik Teori</b>) makroskobik basıncı oluşturur.</div>
+      <h3>Öğrenme çıktıları (Maarif Modeli · 11. Sınıf Kimya)</h3>
+      <div class="card"><ul>
+        <li>Baş (n), açısal momentum (ℓ) ve manyetik (m<sub>ℓ</sub>) kuantum sayılarını s, p, d orbitallerinin sınır yüzey diyagramlarıyla ilişkilendirir.</li>
+        <li>Gazların basıncını, sıcaklığını ve hacmini Kinetik Teori ve İdeal Gaz Yasası (P·V = n·R·T) üzerinden simülasyonla yorumlar.</li></ul></div>
+      <button class="btn" style="margin-top:16px" onclick="go('p2')">Hipotezini kur →</button>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez</div>
+      <h2>Tahminin nedir?</h2>
+      <div class="card"><b>H1.</b> Açısal momentum kuantum sayısı ℓ = 0 olan <b>s orbitalleri</b> ile ℓ = 1 olan <b>p orbitallerinin</b> uzaydaki elektron bulutu dağılımı nasıldır?
+        <span class="opt" data-h="h1" data-v="sp">s orbitalleri küresel simetriktir; p orbitalleri çekirdeğin iki yanında iki loblu (halter) şeklindedir</span>
+        <span class="opt" data-h="h1" data-v="same">Her ikisi de tam küreseldir</span>
+      </div>
+      <div class="card"><b>H2.</b> Kinetik gaz simülasyonunda sabit hacimde mutlak sıcaklık (T) iki katına çıkarılırsa (300 K → 600 K) tanecik hızı ve gaz basıncı (P) nasıl değişir?
+        <span class="opt" data-h="h2" data-v="up">Ortalama kinetik enerji ve çepere yapılan basınç (P) iki katına çıkar</span>
+        <span class="opt" data-h="h2" data-v="down">Basınç yarıya düşer</span>
+        <textarea placeholder="Gerekçeni yaz…"></textarea>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="go('p3')">Simülasyona geç →</button>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Gözlem Simülasyonu</div>
+      <h2>Kuantum ve Kinetik Gözlem Kayıtları</h2>
+      <div class="card hl">
+        <b>Simülasyon Görevleri</b>
+        <ul id="tasks" style="list-style:none;padding:0;margin-top:6px">
+          <li data-k="orb">⬜ En az 2 farklı orbital türünü (s, p veya d) gözlemleyip kaydet</li>
+          <li data-k="gasT">⬜ Gaz modunda sıcaklığı değiştirerek basınç gözlemi kaydet</li>
+          <li data-k="gasV">⬜ Gaz modunda piston hacmini sıkıştırarak Boyle yasasını kaydet</li>
+        </ul>
+      </div>
+      <h3>Gözlem Tablosu</h3>
+      <div id="tblwrap"><div class="empty">Henüz kayıt yok.</div></div>
+      <button class="btn ghost" onclick="clearData()" style="margin-top:10px">Tabloyu temizle</button>
+    </div>
+
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz</div>
+      <h2>Bulgularını değerlendir</h2>
+      <div class="card hl" id="analysis">Analiz için hem Kuantum Orbital hem de Kinetik Gaz modunda kayıt ekle.</div>
+      <div class="card"><b>S1.</b> Baş kuantum sayısı n = 3 ve açısal momentum kuantum sayısı ℓ = 2 olan bir alt kabuk hangi orbital türüdür ve en fazla kaç elektron alır?
+        <span class="opt q" data-ok="1">3d alt kabuğu · 5 orbital · en fazla 10 elektron</span>
+        <span class="opt q" data-ok="0">3p alt kabuğu · 3 orbital · en fazla 6 elektron</span>
+      </div>
+      <div class="card"><b>S2.</b> Sabit sıcaklıkta pistonlu kapta hacim 4,0 L'den 2,0 L'ye indirildiğinde gaz basıncı neden 2 katına çıkar?
+        <span class="opt q" data-ok="1">Birim hacimdeki tanecik sayısı ve birim zamanda çepere yapılan çarpışma sayısı 2 katına çıktığı için</span>
+        <span class="opt q" data-ok="0">Taneciklerin ortalama hızı arttığı için</span>
+      </div>
+      <h3>Hipotez kontrolü</h3>
+      <div class="card" id="hyp"><span class="muted">Hipotez seçip gözlem yaptıkça burada değerlendirilir.</span></div>
+    </div>
+
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Teknoloji & Yaşam</div>
+      <h2>Kuantum mekaniği ve gaz yasaları nerede?</h2>
+      <div class="ctx">
+        <div class="card"><div>🔬</div><b>Taramalı Tünelleme Mikroskobu</b><br><span class="muted">Yüzeydeki atomların elektron bulutlarını doğrudan görüntüler.</span></div>
+        <div class="card"><div>💻</div><b>Yarı İletken Çipler</b><br><span class="muted">Silisyumun sp³ ve enerji bant yapısı modern işlemcilerin temelidir.</span></div>
+        <div class="card"><div>🤿</div><b>Dalgıç Tüpleri (Boyle)</b><br><span class="muted">Derinlik arttıkça basınç artar, akciğerlerdeki hava hacmi küçülür.</span></div>
+        <div class="card"><div>🎈</div><b>Sıcak Hava Balonu (Charles)</b><br><span class="muted">Isınan hava genleşir, öz kütlesi düşer ve balon yükselir.</span></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+let mode = 'orbital', orb = '1s', temp = 300, vol = 2.0;
+let data = [], hyp = {};
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const canvas = document.createElement('canvas');
+stage.prepend(canvas);
+const ctx = canvas.getContext('2d');
+
+const ORBITALS = {
+  '1s':   { n: 1, l: 0, ml: '0',   shape: '1s (Küresel)',     cap: 'Maks 2 e⁻ (1 orb)', col1: '#38bdf8', col2: '#f43f5e' },
+  '2s':   { n: 2, l: 0, ml: '0',   shape: '2s (Düğümlü Küre)', cap: 'Maks 2 e⁻ (1 orb)', col1: '#38bdf8', col2: '#fbbf24' },
+  '2pz':  { n: 2, l: 1, ml: '0',   shape: '2p_z (2 Loblu Dikey)', cap: 'p alt kabuğu: 6 e⁻', col1: '#a855f7', col2: '#22d3ee' },
+  '2px':  { n: 2, l: 1, ml: '±1',  shape: '2p_x (2 Loblu Yatay)', cap: 'p alt kabuğu: 6 e⁻', col1: '#f97316', col2: '#38bdf8' },
+  '3dz2': { n: 3, l: 2, ml: '0',   shape: '3d_z² (Halkalı Lob)',  cap: 'd alt kabuğu: 10 e⁻', col1: '#10b981', col2: '#facc15' },
+  '3dxy': { n: 3, l: 2, ml: '±2',  shape: '3d_xy (4 Yonca Lob)',  cap: 'd alt kabuğu: 10 e⁻', col1: '#ec4899', col2: '#38bdf8' }
+};
+
+// Kuantum olasılık bulutu (Monte Carlo örneklemli 950 elektron noktası)
+let cloudPts = [];
+function rebuildCloud() {
+  cloudPts = [];
+  for (let i = 0; i < 950; i++) {
+    let x, y, z, sign = 1;
+    // Küresel koordinat örneklemesi
+    const u = Math.random() * 2 - 1;
+    const phi = Math.random() * Math.PI * 2;
+    const sinT = Math.sqrt(1 - u * u);
+    const cosT = u;
+
+    if (orb === '1s') {
+      const r = Math.pow(Math.random(), 0.45) * 105;
+      x = r * sinT * Math.cos(phi);
+      y = r * cosT;
+      z = r * sinT * Math.sin(phi);
+    } else if (orb === '2s') {
+      // İç kabuk + radyal düğüm (r ≈ 55) + dış kabuk
+      const inner = Math.random() < 0.25;
+      const r = inner ? Math.random() * 38 : 68 + Math.pow(Math.random(), 0.6) * 68;
+      sign = inner ? 1 : -1;
+      x = r * sinT * Math.cos(phi);
+      y = r * cosT;
+      z = r * sinT * Math.sin(phi);
+    } else if (orb === '2pz') {
+      const angWeight = Math.abs(cosT);
+      if (Math.random() > angWeight * angWeight) { i--; continue; }
+      const r = (0.25 + Math.pow(Math.random(), 0.55) * 0.85) * 145 * angWeight;
+      sign = cosT >= 0 ? 1 : -1;
+      x = r * sinT * Math.cos(phi);
+      y = r * cosT;
+      z = r * sinT * Math.sin(phi);
+    } else if (orb === '2px') {
+      const nx = sinT * Math.cos(phi);
+      const angWeight = Math.abs(nx);
+      if (Math.random() > angWeight * angWeight) { i--; continue; }
+      const r = (0.25 + Math.pow(Math.random(), 0.55) * 0.85) * 145 * angWeight;
+      sign = nx >= 0 ? 1 : -1;
+      x = r * nx;
+      y = r * cosT;
+      z = r * sinT * Math.sin(phi);
+    } else if (orb === '3dz2') {
+      const term = 3 * cosT * cosT - 1;
+      const w = Math.abs(term) / 2;
+      if (Math.random() > w * w) { i--; continue; }
+      const r = (0.25 + Math.pow(Math.random(), 0.55) * 0.85) * 150 * Math.pow(w, 0.7);
+      sign = term >= 0 ? 1 : -1;
+      x = r * sinT * Math.cos(phi);
+      y = r * cosT;
+      z = r * sinT * Math.sin(phi);
+    } else {
+      // 3dxy (4 loblu)
+      const nx = sinT * Math.cos(phi);
+      const ny = cosT;
+      const w = Math.abs(nx * ny) * 2;
+      if (Math.random() > w * w) { i--; continue; }
+      const r = (0.25 + Math.pow(Math.random(), 0.55) * 0.85) * 158 * Math.pow(w, 0.65);
+      sign = nx * ny >= 0 ? 1 : -1;
+      x = r * nx;
+      y = r * ny;
+      z = r * sinT * Math.sin(phi) * 0.55;
+    }
+    cloudPts.push({ x, y, z, sign, phase: Math.random() * 6.28, sz: 1.5 + Math.random() * 1.8 });
+  }
+}
+rebuildCloud();
+
+// Kinetik Gaz Molekülleri
+const gasParticles = Array.from({ length: 68 }, (_, i) => {
+  const a = Math.random() * Math.PI * 2;
+  return {
+    rx: 0.1 + Math.random() * 0.8,
+    ry: 0.1 + Math.random() * 0.8,
+    vx: Math.cos(a),
+    vy: Math.sin(a),
+    type: i % 3 === 0 ? 'He' : 'N2'
+  };
+});
+
+function calcGas() {
+  // n = 0.1 mol, R = 0.082 => P = nRT / V (300K, 2L'de P ≈ 1.23 atm)
+  const P = (0.1 * 0.08206 * temp) / vol;
+  const vRms = Math.sqrt((3 * 8.314 * temp) / 0.028); // N2 m/s
+  return { P, vRms };
+}
+
+function syncUI() {
+  if (mode === 'orbital') {
+    const o = ORBITALS[orb];
+    $('roHead').textContent = 'Kuantum Orbital Gözlemi';
+    $('roSub').textContent = '11. Sınıf · Ünite 1';
+    $('lbl1').textContent = 'Kuantum (n, ℓ)';
+    $('val1').textContent = `n=${o.n}, ℓ=${o.l}`;
+    $('lbl2').innerHTML = 'Manyetik (m<sub>ℓ</sub>)';
+    $('val2').textContent = o.ml;
+    $('lbl3').textContent = 'Orbital & Şekil';
+    $('val3').textContent = o.shape;
+    $('lbl4').textContent = 'Alt Kabuk Kapasitesi';
+    $('val4').textContent = o.cap;
+    $('eq').textContent = '|Ψ(r,θ,φ)|² · Heisenberg Belirsizlik & Elektron Bulutu';
+    $('vOrbName').textContent = o.shape;
+  } else {
+    const g = calcGas();
+    $('roHead').textContent = 'Kinetik Gaz Telemetrisi';
+    $('roSub').textContent = '11. Sınıf · Ünite 2';
+    $('lbl1').textContent = 'Gaz Basıncı (P)';
+    $('val1').innerHTML = `${g.P.toFixed(2)}<em>atm</em>`;
+    $('lbl2').textContent = 'Hacim (V) & Sıcaklık';
+    $('val2').innerHTML = `${vol.toFixed(1)}L · ${temp}K`;
+    $('lbl3').textContent = 'Ortalama Hız (v_rms)';
+    $('val3').innerHTML = `${g.vRms.toFixed(0)}<em>m/s</em>`;
+    $('lbl4').textContent = 'Ortalama Kinetik Enerji';
+    $('val4').innerHTML = `${(temp / 300).toFixed(2)}<em>E₀</em>`;
+    $('eq').textContent = 'P · V = n · R · T   |   E_k ∝ T (Mutlak Sıcaklık)';
+    $('vTemp').textContent = `${temp} K`;
+    $('vVol').textContent = `${vol.toFixed(1)} L`;
+  }
+}
+
+document.querySelectorAll('#modeChips .chip').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#modeChips .chip').forEach(x => x.classList.toggle('on', x === b));
+    mode = b.dataset.m;
+    $('orbCtrl').style.display = mode === 'orbital' ? '' : 'none';
+    $('gasCtrl').style.display = mode === 'gas' ? '' : 'none';
+    $('gasCtrl2').style.display = mode === 'gas' ? '' : 'none';
+    syncUI();
+  };
+});
+
+document.querySelectorAll('#orbChips .chip').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#orbChips .chip').forEach(x => x.classList.toggle('on', x === b));
+    orb = b.dataset.o;
+    rebuildCloud();
+    syncUI();
+  };
+});
+
+$('sTemp').oninput = e => { temp = +e.target.value; syncUI(); };
+$('sVol').oninput = e => { vol = +e.target.value; syncUI(); };
+
+window.record = () => {
+  if (mode === 'orbital') {
+    const o = ORBITALS[orb];
+    data.push({ mode: 'Orbital', summary: `${orb} (n=${o.n}, ℓ=${o.l})`, detail: o.shape, res: o.cap, orb });
+  } else {
+    const g = calcGas();
+    data.push({ mode: 'Gaz', summary: `T=${temp}K, V=${vol.toFixed(1)}L`, detail: `v=${g.vRms.toFixed(0)} m/s`, res: `P = ${g.P.toFixed(2)} atm`, temp, vol });
+  }
+  renderTable();
+  go('p3');
+};
+window.clearData = () => { data = []; renderTable(); };
+
+function renderTable() {
+  $('tblwrap').innerHTML = data.length
+    ? `<table><thead><tr><th>#</th><th>Mod</th><th>Parametre</th><th>Özellik</th><th>Sonuç</th></tr></thead><tbody>${
+      data.map((d, i) => `<tr><td>${i + 1}</td><td><b>${d.mode}</b></td><td>${d.summary}</td><td>${d.detail}</td><td style="color:var(--acc);font-weight:700">${d.res}</td></tr>`).join('')
+    }</tbody></table>`
+    : `<div class="empty">Henüz kayıt yok.</div>`;
+
+  const orbSet = new Set(data.filter(d => d.orb).map(d => d.orb));
+  const gasTs = new Set(data.filter(d => d.temp).map(d => d.temp));
+  const gasVs = new Set(data.filter(d => d.vol).map(d => d.vol));
+  const done = {
+    orb: orbSet.size >= 2,
+    gasT: gasTs.size >= 2,
+    gasV: gasVs.size >= 2
+  };
+  document.querySelectorAll('#tasks li').forEach(li => {
+    const k = li.dataset.k;
+    li.textContent = (done[k] ? '✅ ' : '⬜ ') + li.textContent.slice(2);
+    li.style.color = done[k] ? '#15803d' : '';
+  });
+  try { localStorage.setItem('ml_prog_atomgaz', JSON.stringify({ done: Object.values(done).filter(Boolean).length, total: 3, samples: data.length })); } catch (e) {}
+  analyze();
+}
+
+function analyze() {
+  if (data.length >= 2) {
+    $('analysis').innerHTML = '✔️ <b>Modern Atom Teorisi:</b> ℓ=0 (s) küresel, ℓ=1 (p) çift loblu, ℓ=2 (d) dört loblu/halkalı elektron bulutu oluşturur.<br>💨 <b>Kinetik Gazlar:</b> Sabit hacimde P ∝ T (Gay-Lussac), sabit sıcaklıkta P ∝ 1/V (Boyle Yasası) doğrulanır.';
+  }
+  let r = '';
+  if (hyp.h1) r += hyp.h1 === 'sp' ? '✅ <b>H1 doğrulandı:</b> s orbitalleri küresel, p orbitalleri iki lobludur.<br>' : '❌ <b>H1:</b> Yalnızca s orbitalleri küreseldir; p orbitalleri iki lobludur.<br>';
+  if (hyp.h2) r += hyp.h2 === 'up' ? '✅ <b>H2 doğrulandı:</b> Mutlak sıcaklık iki katına çıkınca ortalama kinetik enerji ve basınç iki katına çıkar.' : '❌ <b>H2:</b> Sıcaklık artışı basıncı doğru orantılı artırır.';
+  if (r) $('hyp').innerHTML = r;
+}
+
+function go(id){const ids=['p1','p2','p3','p4','p5'];const i=ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b,j)=>{b.classList.toggle('active',b.dataset.t===id);b.classList.toggle('done',j<i);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
+window.go=go; document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('.opt[data-h]').forEach(o=>o.onclick=()=>{document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x=>x.classList.toggle('sel',x===o));hyp[o.dataset.h]=o.dataset.v;analyze();});
+document.querySelectorAll('.opt.q').forEach(o=>o.onclick=()=>o.classList.add(o.dataset.ok==='1'?'ok':'no'));
+
+syncUI();
+
+let rotY = 0.4, last = performance.now();
+function render(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  rotY += dt * 0.55;
+
+  const rect = stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+  const W = rect.width, H = rect.height;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  // Koyu uzay/laboratuvar simülasyon arka planı
+  const bg = ctx.createRadialGradient(W * 0.54, H * 0.44, 30, W * 0.54, H * 0.44, W * 0.65);
+  bg.addColorStop(0, '#172554');
+  bg.addColorStop(0.55, '#0f172a');
+  bg.addColorStop(1, '#090d16');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const isCompact = W < 680;
+  const cx = isCompact ? W * 0.48 : W * 0.54;
+  const cy = isCompact ? H * 0.36 : H * 0.43;
+  const mobScale = isCompact ? Math.max(0.62, W / 580) : 1;
+
+  if (mode === 'orbital') {
+    const o = ORBITALS[orb];
+    // 2.5D İzometrik Eksenler (X, Y, Z)
+    const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+    const axisLen = 175 * mobScale;
+    const project = (x, y, z) => {
+      const sx = x * mobScale, sy = y * mobScale, sz = z * mobScale;
+      const rx = sx * cosR - sz * sinR;
+      const rz = sx * sinR + sz * cosR;
+      return {
+        px: cx + rx,
+        py: cy - sy + rz * 0.28,
+        depth: rz
+      };
+    };
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.lineWidth = 1.4;
+    [
+      [[-axisLen, 0, 0], [axisLen, 0, 0], 'X'],
+      [[0, -axisLen, 0], [0, axisLen, 0], 'Z (Baskın Eksen)'],
+      [[0, 0, -axisLen], [0, 0, axisLen], 'Y']
+    ].forEach(([p1, p2, lbl]) => {
+      const a = project(...p1), b = project(...p2);
+      ctx.beginPath();
+      ctx.moveTo(a.px, a.py);
+      ctx.lineTo(b.px, b.py);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.fillText(lbl, b.px + 6, b.py);
+    });
+
+    // Çekirdek parlaması
+    const nuc = ctx.createRadialGradient(cx, cy, 2, cx, cy, 28);
+    nuc.addColorStop(0, '#ffffff');
+    nuc.addColorStop(0.4, '#fbbf24');
+    nuc.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.fillStyle = nuc;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Elektron olasılık bulutu noktaları (|Ψ|²)
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    cloudPts.forEach(p => {
+      const pr = project(p.x, p.y, p.z);
+      const pulse = 0.55 + 0.45 * Math.sin(now * 0.004 + p.phase);
+      ctx.fillStyle = p.sign > 0 ? o.col1 : o.col2;
+      ctx.globalAlpha = pulse * (0.45 + (pr.depth + 160) / 420);
+      ctx.beginPath();
+      ctx.arc(pr.px, pr.py, p.sz, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  } else {
+    // MOD 2: KİNETİK GAZ YASASI VE HAREKETLİ PİSTON SİMÜLASYONU
+    const chW = 240, maxH = 260;
+    const curH = 75 + (vol / 4.0) * (maxH - 75);
+    const botY = cy + 125;
+    const topY = botY - curH;
+
+    // 2.5D Cam Gaz Silindiri Arka Duvarı
+    ctx.fillStyle = 'rgba(30, 58, 138, 0.25)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(cx - chW / 2, botY - maxH, chW, maxH, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // Sıcaklık ısıtıcı rezistansı (alt tabanda)
+    const heatRatio = (temp - 150) / 450;
+    const hGrd = ctx.createLinearGradient(cx - chW / 2, botY, cx + chW / 2, botY);
+    hGrd.addColorStop(0, '#334155');
+    hGrd.addColorStop(0.5, `rgb(${Math.round(80 + heatRatio * 175)}, ${Math.round(40 + heatRatio * 40)}, 30)`);
+    hGrd.addColorStop(1, '#334155');
+    ctx.fillStyle = hGrd;
+    ctx.beginPath();
+    ctx.roundRect(cx - chW / 2 - 12, botY + 2, chW + 24, 16, 6);
+    ctx.fill();
+
+    // Gaz taneciklerinin kinetik hareketi ve çarpışmaları
+    const speedMult = Math.sqrt(temp / 300) * 185;
+    gasParticles.forEach(p => {
+      p.rx += (p.vx * speedMult * dt) / chW;
+      p.ry += (p.vy * speedMult * dt) / curH;
+      if (p.rx < 0.05) { p.rx = 0.05; p.vx = Math.abs(p.vx); }
+      if (p.rx > 0.95) { p.rx = 0.95; p.vx = -Math.abs(p.vx); }
+      if (p.ry < 0.06) { p.ry = 0.06; p.vy = Math.abs(p.vy); }
+      if (p.ry > 0.94) { p.ry = 0.94; p.vy = -Math.abs(p.vy); }
+
+      const gx = cx - chW / 2 + p.rx * chW;
+      const gy = topY + p.ry * curH;
+
+      // Hız vektör kuyruğu
+      ctx.strokeStyle = p.type === 'He' ? 'rgba(251,191,36,0.45)' : 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx - p.vx * 10 * Math.sqrt(temp / 300), gy - p.vy * 10 * Math.sqrt(temp / 300));
+      ctx.stroke();
+
+      ctx.fillStyle = p.type === 'He' ? '#fbbf24' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(gx, gy, p.type === 'He' ? 4 : 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Hareketli Metal Piston Plakası ve Mil
+    const pGrd = ctx.createLinearGradient(cx - chW / 2, topY - 22, cx + chW / 2, topY);
+    pGrd.addColorStop(0, '#94a3b8');
+    pGrd.addColorStop(0.5, '#f8fafc');
+    pGrd.addColorStop(1, '#475569');
+    ctx.fillStyle = pGrd;
+    ctx.beginPath();
+    ctx.roundRect(cx - chW / 2 + 3, topY - 20, chW - 6, 20, 4);
+    ctx.fill();
+    ctx.fillRect(cx - 8, botY - maxH - 35, 16, topY - (botY - maxH) + 15);
+
+    // Sağda Dijital/Analog Manometre Basınç Göstergesi
+    const g = calcGas();
+    const mx = cx + chW / 2 + 78, my = cy - 20;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx + chW / 2, botY - 45);
+    ctx.lineTo(mx, botY - 45);
+    ctx.lineTo(mx, my + 38);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(mx, my, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    const needleAng = -Math.PI * 0.75 + Math.min(1.5 * Math.PI, (g.P / 5.0) * 1.5 * Math.PI);
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.lineTo(mx + Math.cos(needleAng) * 30, my + Math.sin(needleAng) * 30);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${g.P.toFixed(2)} atm`, mx, my + 24);
+  }
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>
+
