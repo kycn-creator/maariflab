@@ -436,11 +436,321 @@
           drawCursor(ctx,bx+100-(1-u)*45,by+28+(1-u)*30,press);
         }
       }
+    ],
+
+    su: [
+      {
+        title: '1. Alttaki 6 Deney Sekmesinden İstasyon Seç',
+        desc: '6. Etkinlik (Sayfa 47–49) içindeki I. İki Lam, II. Madenî Para, III. Buz Küpü, IV. Karabiber, V. 5 Bardak ve VI. Su & Yağ deneyleri arasında geçiş yap.',
+        draw(ctx,W,H,u){
+          const labels=['I. Lam','II. Para','III. Buz','IV. Biber','V. 5 Bardak','VI. Öz Isı'];
+          const act=Math.floor(u*6)%6;
+          labels.forEach((lbl,i)=>{
+            const bx=38+i*82, by=95, bw=74, bh=34;
+            ctx.fillStyle=i===act?'#0e7490':'#f1f5f9';
+            ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,8); ctx.fill();
+            ctx.fillStyle=i===act?'#ffffff':'#1e293b';
+            ctx.font='700 11px Inter'; ctx.fillText(lbl,bx+9,by+21);
+          });
+          drawCursor(ctx,75+u*410,125,true);
+        }
+      },
+      {
+        title: '2. Her Deneyi Etkileşimli Olarak Uygula',
+        desc: 'Su damlatıp lamları ayır, para bırakıp bombeyi izle, buz erit, karabibere dokun, 5 bardağı karıştır ve su–yağ sıcaklık eğrisini kaydet.',
+        draw(ctx,W,H,u){
+          const cx=W/2, by=185, r=48, h=110;
+          ctx.fillStyle='rgba(56,189,248,0.45)'; ctx.fillRect(cx-r+4,by-h,r*2-8,h);
+          const dome=u*16;
+          ctx.fillStyle='rgba(125,211,252,0.85)';
+          ctx.beginPath(); ctx.moveTo(cx-r+4,by-h); ctx.quadraticCurveTo(cx,by-h-dome*2,cx+r-4,by-h); ctx.fill();
+          ctx.strokeStyle='#334155'; ctx.lineWidth=2.5; ctx.strokeRect(cx-r,by-h,r*2,h);
+          ctx.fillStyle='#0f172a'; ctx.font='700 12px Inter';
+          ctx.fillText('Kohezyon Bombesi: +'+(u*3.4).toFixed(1)+' mm (Taşmadı)',cx-122,212);
+        }
+      },
+      {
+        title: '3. Bulguları Kaydet ve Sayfa 49 Tablosunu Çöz',
+        desc: 'Her istasyonda "+ Bulguyu Kaydet" düğmesine bas; ardından 4. Adım (Analiz) sekmesinde her deneyin karşısındaki suyun özelliğini eşleştir.',
+        draw(ctx,W,H,u){
+          const bx=195, by=95, bw=170, bh=44;
+          const press=u>0.45&&u<0.65;
+          ctx.fillStyle=press?'#0e7490':'#18181b';
+          ctx.beginPath(); ctx.roundRect(bx,by+(press?2:0),bw,bh,10); ctx.fill();
+          ctx.fillStyle='#fff'; ctx.font='600 13.5px Inter'; ctx.fillText('+ Bulguyu Kaydet',bx+26,by+27+(press?2:0));
+          drawCursor(ctx,bx+100-(1-u)*45,by+28+(1-u)*30,press);
+        }
+      }
+    ],
+
+    organik: [
+      {
+        title: '1. Besin Seç ve Ayıraçları Tüplere Damlat',
+        desc: '8. Etkinlik (Sayfa 74–78) masasında besin numunesini seç; Lugol (nişasta), Benedict/Fehling (glikoz), Biüret (protein) ve Sudan III (lipit) ayıraçlarını tüplere damlat.',
+        draw(ctx,W,H,u){
+          // Wooden rack + 4 test tubes
+          ctx.fillStyle='#b4824c'; ctx.beginPath(); ctx.roundRect(110,178,340,14,4); ctx.fill();
+          const cols=['#312e81','#2563eb','#7c3aed','#dc2626'];
+          const lbls=['Lugol','Benedict','Biüret','Sudan III'];
+          cols.forEach((c,i)=>{
+            const tx=155+i*76, ty=74;
+            ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#475569'; ctx.lineWidth=2;
+            ctx.beginPath(); ctx.roundRect(tx,ty,28,106,12); ctx.fill(); ctx.stroke();
+            const fillH = 38 + (i===0?u*18:10);
+            ctx.fillStyle=c; ctx.globalAlpha=0.78;
+            ctx.beginPath(); ctx.roundRect(tx+2,ty+104-fillH,24,fillH,10); ctx.fill();
+            ctx.globalAlpha=1;
+            ctx.fillStyle='#334155'; ctx.font='600 10.5px Inter'; ctx.fillText(lbls[i],tx-6,208);
+          });
+          // Dropper above tube 1
+          const dy = 24 + u*22;
+          ctx.fillStyle='#334155'; ctx.fillRect(166,dy,6,20);
+          ctx.fillStyle='#b45309'; ctx.beginPath(); ctx.arc(169,dy+28+u*18,4,0,Math.PI*2); ctx.fill();
+          drawCursor(ctx,188,dy+16,u>0.4&&u<0.65);
+        }
+      },
+      {
+        title: '2. Glikoz Testi İçin Sıcak Su Banyosunu Çalıştır',
+        desc: 'Benedict/Fehling tepkimesi ısı gerektirir. Sıcak su banyosunu (92 °C) açarak çözeltinin maviden yeşile, sarıya ve kiremit kırmızısına dönüşümünü izle.',
+        draw(ctx,W,H,u){
+          // Water bath beaker
+          const bx=200, by=78, bw=160, bh=120;
+          ctx.fillStyle='rgba(251,146,60,0.22)'; ctx.fillRect(bx+3,by+34,bw-6,bh-36);
+          ctx.strokeStyle='#475569'; ctx.lineWidth=2.5; ctx.strokeRect(bx,by,bw,bh);
+          // Heated Benedict tube changing color blue -> green -> yellow -> brick red
+          const r = Math.round(37 + u*165), g = Math.round(99 + (u<0.5?u*140:(1-u)*140)), b = Math.round(235*(1-u));
+          ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#334155'; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.roundRect(262,48,36,125,14); ctx.fill(); ctx.stroke();
+          ctx.fillStyle=`rgb(${r},${g},${b})`;
+          ctx.beginPath(); ctx.roundRect(265,105,30,65,12); ctx.fill();
+          // Steam waves
+          ctx.strokeStyle='rgba(148,163,184,0.7)'; ctx.lineWidth=2;
+          for(let i=0;i<3;i++){
+            const sx=235+i*42, sy=66-u*18;
+            ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(sx+6,sy-10,sx,sy-20); ctx.stroke();
+          }
+          ctx.fillStyle='#18181b'; ctx.font='700 12px monospace';
+          ctx.fillText('92 °C Su Banyosu · '+(u>0.65?'Kiremit Kırmızısı (+)':'Isıtılıyor...'), 166, 222);
+        }
+      },
+      {
+        title: '3. Bulguları Kaydet ve Bilinmeyen Besin X’i Çöz',
+        desc: 'Petri & yağ kâğıdı testini de uygulayıp "+ Bulguları Kaydet"e bas; ardından Bilinmeyen Besin X sekmesinde gizli besinin içeriğini teşhis et.',
+        draw(ctx,W,H,u){
+          const bx=188, by=95, bw=184, bh=44;
+          const press=u>0.45&&u<0.65;
+          ctx.fillStyle=press?'#059669':'#18181b';
+          ctx.beginPath(); ctx.roundRect(bx,by+(press?2:0),bw,bh,10); ctx.fill();
+          ctx.fillStyle='#fff'; ctx.font='600 13.5px Inter'; ctx.fillText('+ Bulguları Kaydet',bx+26,by+27+(press?2:0));
+          drawCursor(ctx,bx+110-(1-u)*45,by+28+(1-u)*30,press);
+        }
+      }
+    ],
+
+    katalaz: [
+      {
+        title: '1. Sıcaklık (0–80 °C) ve pH Koşullarını Ayarla',
+        desc: '9. ve 10. Etkinlik (Sayfa 79–83) düzeneğinde su banyosu sıcaklığını ve ortam pH değerini değiştirerek katalaz enziminin aktif bölgesini gözlemle.',
+        draw(ctx,W,H,u){
+          const temp = Math.round(10 + u*65);
+          // Bell curve
+          const gx=115, gy=38, gw=330, gh=125;
+          ctx.fillStyle='#fff'; ctx.strokeStyle='#d4d0c8'; ctx.lineWidth=1.5;
+          ctx.beginPath(); ctx.roundRect(gx,gy,gw,gh,10); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle='#059669'; ctx.lineWidth=2.5;
+          ctx.beginPath();
+          for(let i=0;i<=60;i++){
+            const t=i/60*80;
+            const act = t>60 ? 0 : Math.exp(-Math.pow((t-37)/16,2));
+            const px=gx+22+i/60*(gw-44), py=gy+gh-20-act*(gh-42);
+            if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+          }
+          ctx.stroke();
+          const curAct = temp>60 ? 0 : Math.exp(-Math.pow((temp-37)/16,2));
+          const mx=gx+22+(temp/80)*(gw-44), my=gy+gh-20-curAct*(gh-42);
+          ctx.fillStyle=temp>=58?'#dc2626':'#059669';
+          ctx.beginPath(); ctx.arc(mx,my,6.5,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle='#18181b'; ctx.font='700 12px monospace';
+          ctx.fillText('T = '+temp+' °C · '+(temp>=58?'Denatürasyon!':'Optimum ≈ 37 °C'), 170, 198);
+        }
+      },
+      {
+        title: '2. O₂ Gaz Kabarcıklarını Ters Mezürde Ölç',
+        desc: 'H₂O₂ + maya/katalaz tepkimesinden çıkan oksijen gazı hortumdan geçerek ters çevrilmiş su dolu mezürde toplanır; 5 dakikalık O₂ hacmini izle.',
+        draw(ctx,W,H,u){
+          // Reaction tube left
+          ctx.fillStyle='rgba(253,224,71,0.45)'; ctx.fillRect(142,115,32,68);
+          ctx.strokeStyle='#334155'; ctx.lineWidth=2.2; ctx.strokeRect(140,65,36,120);
+          // Delivery hose
+          ctx.strokeStyle='#475569'; ctx.lineWidth=3.5;
+          ctx.beginPath(); ctx.moveTo(158,65); ctx.bezierCurveTo(158,28,312,28,312,155); ctx.stroke();
+          // Beaker + inverted graduated cylinder right
+          ctx.fillStyle='rgba(56,189,248,0.28)'; ctx.fillRect(272,126,96,64);
+          ctx.strokeStyle='#334155'; ctx.lineWidth=2.2; ctx.strokeRect(270,112,100,80);
+          const gasH = 20 + u*55;
+          ctx.fillStyle='#f8fafc'; ctx.fillRect(302,48,36,gasH);
+          ctx.fillStyle='rgba(56,189,248,0.5)'; ctx.fillRect(302,48+gasH,36,118-gasH);
+          ctx.strokeRect(300,46,40,122);
+          // Rising O2 bubbles
+          ctx.fillStyle='#ffffff';
+          for(let i=0;i<5;i++){
+            const by=158-((u*85+i*22)%95);
+            if(by>48+gasH){ ctx.beginPath(); ctx.arc(315+(i%2?8:-4),by,3.2,0,Math.PI*2); ctx.fill(); }
+          }
+          ctx.fillStyle='#18181b'; ctx.font='700 12px monospace';
+          ctx.fillText('O₂ Hacmi: '+(u*28.4).toFixed(1)+' mL', 206, 218);
+        }
+      },
+      {
+        title: '3. Sayfa 83 Balon Düzeneğini Test Et ve Kaydet',
+        desc: 'Mod 2’de 8 tüplü karaciğer özütü + H₂O₂ balon deneyini karşılaştır; her koşulda "+ Ölçümü Kaydet" ile verileri tabloya işle.',
+        draw(ctx,W,H,u){
+          const radii=[6, 24*u+8, 12*u+6, 28*u+8];
+          const cols=['#94a3b8','#22c55e','#f59e0b','#0ea5e9'];
+          radii.forEach((rad,i)=>{
+            const tx=155+i*80, ty=135;
+            ctx.fillStyle='#e2e8f0'; ctx.strokeStyle='#334155'; ctx.lineWidth=1.8;
+            ctx.beginPath(); ctx.roundRect(tx-11,ty,22,68,8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle=cols[i]; ctx.beginPath(); ctx.ellipse(tx,ty-rad-2,rad*0.85,rad,0,0,Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle='#18181b'; ctx.font='600 12px Inter';
+          ctx.fillText('Sayfa 83 Kontrol Noktası: 8 Tüp Karaciğer + Balon', 142, 224);
+        }
+      }
+    ],
+
+    patates: [
+      {
+        title: '1. Patatesleri Üç Tuz Derişiminde Beklet',
+        desc: '3. Etkinlik (Sayfa 120–122) için Kap A (%0 saf su), Kap B (%0.9 izotonik) ve Kap C (hipertonik tuzlu su) kaplarında bekletme süresini (0–45 dk) ilerlet.',
+        draw(ctx,W,H,u){
+          const labels=['%0 Hipotonik','%0.9 İzotonik','%20 Hipertonik'];
+          const tints=['rgba(56,189,248,0.28)','rgba(148,163,184,0.24)','rgba(245,158,11,0.26)'];
+          const scales=[1+u*0.16, 1, 1-u*0.18];
+          labels.forEach((lb,i)=>{
+            const bx=90+i*145, by=64, bw=94, bh=106;
+            ctx.fillStyle=tints[i]; ctx.fillRect(bx+3,by+26,bw-6,bh-28);
+            ctx.strokeStyle='#475569'; ctx.lineWidth=2.2; ctx.strokeRect(bx,by,bw,bh);
+            const pw=44*scales[i], ph=18*scales[i];
+            ctx.fillStyle='#eab308'; ctx.strokeStyle='#a16207'; ctx.lineWidth=1.8;
+            ctx.beginPath(); ctx.roundRect(bx+bw/2-pw/2,by+bh-ph-14,pw,ph,5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle='#18181b'; ctx.font='600 11.5px Inter'; ctx.fillText(lb,bx+6,by+bh+22);
+          });
+          ctx.fillStyle='#0e7490'; ctx.font='700 12px monospace';
+          ctx.fillText('Bekletme Süresi: '+Math.round(u*45)+' dk', 202, 218);
+        }
+      },
+      {
+        title: '2. Dijital Terazide Tart ve Hücre Kesitini İzle',
+        desc: 'Patates parçasını hassas terazide tartarak turgor (kütle artışı) ve plazmoliz (kütle kaybı & yumuşama) değişimini bitki hücresi kesitiyle karşılaştır.',
+        draw(ctx,W,H,u){
+          // Digital scale left
+          ctx.fillStyle='#e2e8f0'; ctx.strokeStyle='#334155'; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.roundRect(96,125,165,68,10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.roundRect(122,148,112,30,6); ctx.fill();
+          ctx.fillStyle='#34d399'; ctx.font='700 14px monospace';
+          ctx.fillText((10.0 + (u-0.5)*3.2).toFixed(2)+' g', 142, 168);
+          ctx.fillStyle='#eab308'; ctx.beginPath(); ctx.roundRect(142,102,72,20,6); ctx.fill(); ctx.stroke();
+          // Plant cell microscope inset right
+          const cx=388, cy=124;
+          ctx.fillStyle='#ecfdf5'; ctx.strokeStyle='#15803d'; ctx.lineWidth=4;
+          ctx.beginPath(); ctx.roundRect(cx-62,cy-54,124,108,16); ctx.fill(); ctx.stroke();
+          const shrink = (1-u)*16;
+          ctx.fillStyle='#bbf7d0'; ctx.strokeStyle='#059669'; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.roundRect(cx-52+shrink,cy-44+shrink,104-shrink*2,88-shrink*2,12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle='#38bdf8';
+          ctx.beginPath(); ctx.ellipse(cx,cy,32-shrink*0.9,24-shrink*0.7,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle='#18181b'; ctx.font='600 11.5px Inter';
+          ctx.fillText(u>0.5?'Turgor (Koful Şişti)':'Plazmoliz (Zar Büzüldü)', 325, 206);
+        }
+      },
+      {
+        title: '3. Sayfa 123 Beher–Huni Zar Düzeneğini Test Et',
+        desc: 'Mod 2’de seçici geçirgen zarla kapalı ters hunilerdeki şeker derişimlerini değiştirerek sıvı sütununun (Δh) yükselmesini izle ve "+ Gözlemi Kaydet"e bas.',
+        draw(ctx,W,H,u){
+          const cx=W/2, by=180;
+          ctx.fillStyle='rgba(56,189,248,0.22)'; ctx.fillRect(cx-70,by-68,140,68);
+          ctx.strokeStyle='#334155'; ctx.lineWidth=2.2; ctx.strokeRect(cx-72,by-84,144,86);
+          // Inverted funnel + rising sugar column
+          const rise = u*52;
+          ctx.fillStyle='rgba(245,158,11,0.55)';
+          ctx.fillRect(cx-9,by-78-rise,18,46+rise);
+          ctx.beginPath(); ctx.moveTo(cx-36,by-12); ctx.lineTo(cx-9,by-36); ctx.lineTo(cx+9,by-36); ctx.lineTo(cx+36,by-12); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle='#475569'; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.moveTo(cx-9,36); ctx.lineTo(cx-9,by-36); ctx.lineTo(cx-36,by-12); ctx.lineTo(cx+36,by-12); ctx.lineTo(cx+9,by-36); ctx.lineTo(cx+9,36); ctx.stroke();
+          ctx.strokeStyle='#dc2626'; ctx.lineWidth=3.5;
+          ctx.beginPath(); ctx.moveTo(cx-36,by-12); ctx.lineTo(cx+36,by-12); ctx.stroke();
+          ctx.fillStyle='#18181b'; ctx.font='700 12px monospace';
+          ctx.fillText('Ozmotik Yükselme Δh = +'+(u*6.8).toFixed(1)+' cm', 180, 214);
+        }
+      }
+    ],
+
+    mikroskop: [
+      {
+        title: '1. Preparat Seç ve Objektifi Döndür (4×–100×)',
+        desc: '2. Tema 1. Etkinlik (Sayfa 99) ışık mikroskobunda Bakteri, Bitki, Hayvan veya Protista preparatını seçip döner tabla üzerinden büyütme objektifini değiştir.',
+        draw(ctx,W,H,u){
+          const mags=['4×','10×','40×','100×'];
+          const act=Math.floor(u*4)%4;
+          mags.forEach((m,i)=>{
+            const bx=116+i*88, by=102, bw=74, bh=38;
+            ctx.fillStyle=i===act?'#059669':'#e2e8f0';
+            ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,9); ctx.fill();
+            ctx.fillStyle=i===act?'#ffffff':'#1e293b';
+            ctx.font='700 13px monospace'; ctx.fillText(m,bx+20,by+24);
+          });
+          ctx.fillStyle='#18181b'; ctx.font='600 12px Inter';
+          ctx.fillText('Toplam Büyütme (10× Oküler): '+[40,100,400,1000][act]+'×', 165, 178);
+          drawCursor(ctx,150+u*255,126,true);
+        }
+      },
+      {
+        title: '2. Makro/Mikro Vida ile Görüntüyü Netleştir',
+        desc: 'Odak ayar kaydırıcısını hareket ettirerek dairesel mikroskop görüş alanındaki (FOV) hücre duvarı, çekirdek ve organelleri tam netliğe getir.',
+        draw(ctx,W,H,u){
+          const cx=W/2, cy=114, r=76;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+          ctx.fillStyle='#f0fdf4'; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+          const sharp = 1 - Math.abs(u-0.5)*2;
+          ctx.globalAlpha = 0.28 + sharp*0.72;
+          ctx.strokeStyle='#15803d'; ctx.lineWidth=3.5;
+          ctx.beginPath(); ctx.roundRect(cx-48,cy-34,96,68,10); ctx.stroke();
+          ctx.fillStyle='#7c3aed'; ctx.beginPath(); ctx.arc(cx-12,cy,12,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle='#16a34a';
+          [[-30,-16],[22,-18],[26,14],[-26,18]].forEach(([dx,dy])=>{
+            ctx.beginPath(); ctx.ellipse(cx+dx,cy+dy,7,4,0.4,0,Math.PI*2); ctx.fill();
+          });
+          ctx.restore();
+          ctx.strokeStyle='#0f172a'; ctx.lineWidth=5;
+          ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+          ctx.fillStyle='#18181b'; ctx.font='700 12px monospace';
+          ctx.fillText('Netlik: %'+Math.round(sharp*100)+' · '+(sharp>0.8?'Odaklandı!':'Makro/Mikro Vida Ayarla'), 158, 218);
+        }
+      },
+      {
+        title: '3. Yapıları İncele ve Prokaryot–Ökaryot Tablosunu Çöz',
+        desc: '4 preparatın tamamını netleştirip "+ Gözlemi Kaydet"e bas; ardından 4. Adımda Prokaryot ve Ökaryot hücre yapılarını karşılaştır.',
+        draw(ctx,W,H,u){
+          const bx=188, by=95, bw=184, bh=44;
+          const press=u>0.45&&u<0.65;
+          ctx.fillStyle=press?'#059669':'#18181b';
+          ctx.beginPath(); ctx.roundRect(bx,by+(press?2:0),bw,bh,10); ctx.fill();
+          ctx.fillStyle='#fff'; ctx.font='600 13.5px Inter'; ctx.fillText('+ Gözlemi Kaydet',bx+28,by+27+(press?2:0));
+          drawCursor(ctx,bx+108-(1-u)*45,by+28+(1-u)*30,press);
+        }
+      }
     ]
   };
 
   function detectKey(){
     const p=location.pathname;
+    if(p.includes('suyun-ozellikleri')) return 'su';
+    if(p.includes('organik-tayin') || p.includes('organik')) return 'organik';
+    if(p.includes('enzim-katalaz') || p.includes('katalaz')) return 'katalaz';
+    if(p.includes('patates-osmoz') || p.includes('patates')) return 'patates';
+    if(p.includes('mikroskop-hucre') || p.includes('mikroskop')) return 'mikroskop';
     if(p.includes('alev')) return 'alev';
     if(p.includes('osmoz')) return 'osmoz';
     if(p.includes('bernoulli')) return 'bernoulli';

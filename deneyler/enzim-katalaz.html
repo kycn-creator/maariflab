@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Katalaz Aktivitesi, pH ve Sıcaklık Etkisi</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:265px}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.15s;white-space:nowrap}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;overflow:hidden;background:#e9e4da}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.35deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#0e7490;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#0f4c5c;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(14,116,144,.18);padding-bottom:6px;gap:8px}
+.ro-dots{display:flex;gap:5px;align-items:center;padding-right:42px}
+.ro-dot{height:18px;padding:0 7px;border-radius:9px;font-size:9.5px;font-weight:700;display:grid;place-items:center;background:#e7e5e4;color:#57534e;font-family:'JetBrains Mono',monospace;cursor:pointer;border:0;transition:.15s}
+.ro-dot.active{background:#0f172a;color:#fff}
+.ro-dot.done{background:#16a34a;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.84);border:1px dashed #cbbba0;border-radius:8px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917;font-variant-numeric:tabular-nums}
+.tile b em{font-size:10.5px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#334155;text-align:center;padding:7px 8px;border-radius:6px;background:#ecfeff;border:1px solid #a5f3fc;border-left:3.5px solid #0e7490;line-height:1.45}
+.eq b{color:#0f172a}
+.eq.warn{background:#fef2f2;border-color:#fecaca;border-left-color:#dc2626;color:#7f1d1d}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:12.5px;font-weight:500;max-width:520px;text-align:center;z-index:3}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px;z-index:2}
+
+/* ---------- Alt Kontrol Paneli: Mod Sekmeleri + Kontroller ---------- */
+#dock{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 13px;display:flex;flex-direction:column;gap:9px;
+  max-width:calc(100% - 28px);width:min(840px, calc(100% - 28px));
+  z-index:3;
+}
+.station-tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;
+  border-bottom:1px solid var(--line);
+}
+.station-tabs::-webkit-scrollbar{display:none}
+.stab{
+  border:1px solid var(--line);background:var(--sub);color:var(--txt);
+  padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  transition:.16s;flex:1 0 auto;justify-content:center;
+}
+.stab:hover{background:#eae6dd}
+.stab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stab .num{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(15,23,42,.08);color:#334155}
+.stab.active .num{background:rgba(255,255,255,.18);color:#fff}
+.stab .chk{width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:#16a34a;color:#fff;font-size:9px;font-weight:800}
+.stab.done .chk{display:grid}
+
+#dock .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl-area{flex:1;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;min-width:240px}
+.grp{flex:1;min-width:148px}
+.grp.wide{flex:1.5;min-width:210px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.55px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px;gap:6px}
+.grp label b{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:11.5px;text-transform:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 9px;border-radius:8px;font-size:11.8px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.14s}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.chip.act{border-color:#0f172a;background:#0f172a;color:#fff}
+.chip.act:hover{background:#1e293b}
+.chip.pulse{border-color:#0e7490;background:#0e7490;color:#fff;box-shadow:0 0 0 3px rgba(14,116,144,.25)}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px;color:#fff;cursor:pointer;background:#0e7490;white-space:nowrap;flex-shrink:0}
+.rec:hover{background:#0c5f75}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100%";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.5px;line-height:1.6;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 10px;font-weight:700}
+h3{font-size:13px;font-weight:700;margin:14px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.card.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46;font-weight:600}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.8px;transition:.14s}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea, select.tbl-sel{
+  width:100%;padding:7px 9px;background:#fff;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12.5px;
+}
+textarea{margin-top:7px;min-height:74px;resize:vertical}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:11.2px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter,sans-serif;font-weight:700;color:var(--mut);font-size:10.3px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:12.4px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0}
+.st-box{border-left:3.5px solid #0e7490;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 12px;margin-bottom:10px}
+.st-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0e7490;font-weight:700;margin-bottom:4px}
+.eval-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.eval-row label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.eval-res{font-size:11.5px;margin-top:4px;font-weight:600}
+.tasks-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.task-chip{font-size:11px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--sub);color:#52525b;display:flex;align-items:center;gap:6px;font-weight:600}
+.task-chip i{width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;background:#e4e4e7;color:#52525b;flex-shrink:0}
+.task-chip.done{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+.task-chip.done i{background:#16a34a;color:#fff}
+
+@media (max-width: 900px){
+  header{padding:0 10px;gap:8px}
+  .switcher{display:none}
+  #hint{display:none}
+  #readout{width:276px;left:12px;top:12px;padding:12px 12px 11px 28px}
+  #dock{bottom:8px;padding:8px 10px;gap:7px}
+  .grp{min-width:128px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="/logo.svg" alt="MaarifLab">
+    <span class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>Maarif<em>Lab</em></b></span>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="suyun-ozellikleri.html">Biyoloji · Suyun Özellikleri (6 Deney · 9. Sınıf)</option>
+    <option value="organik-tayin.html">Biyoloji · Organik Moleküllerin Tayini (9. Sınıf)</option>
+    <option value="enzim-katalaz.html" selected>Biyoloji · Katalaz Enzimi: Sıcaklık &amp; pH (9. Sınıf)</option>
+    <option value="mikroskop-hucre.html">Biyoloji · Işık Mikroskobu: Prokaryot &amp; Ökaryot (9. Sınıf)</option>
+    <option value="patates-osmoz.html">Biyoloji · Difüzyon ve Ozmoz: Patates &amp; Zar (9. Sınıf)</option>
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: U-Borusu Osmoz (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="egik-atis.html">Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">Kimya · Modern Atom &amp; Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">Biyoloji · Sinir Sistemi &amp; İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <div class="steps" id="steps">
+    <button class="active" data-t="p1"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Değerlendirme</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="readout" class="float">
+      <div class="ro-title">
+        <span id="roModeTitle">9–10. Etkinlik · Katalaz</span>
+        <div class="ro-dots" id="roDots">
+          <button class="ro-dot active" data-mode="1" title="9. & 10. Etkinlik: O₂ Ölçüm Düzeneği">M1</button>
+          <button class="ro-dot" data-mode="2" title="Sayfa 83: 8 Tüplü Karaciğer Özütü + Balon">M2</button>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small id="k1">Sıcaklık / pH</small><b id="v1">37 °C · pH 7.0</b></div>
+        <div class="tile"><small id="k2">Enzim Aktivitesi</small><b id="v2">%100</b></div>
+        <div class="tile"><small id="k3">Kabarcık (5 dk)</small><b id="v3">0 <em>adet</em></b></div>
+        <div class="tile"><small id="k4">Toplanan O₂</small><b id="v4">0.0 <em>mL</em></b></div>
+      </div>
+      <div class="eq" id="roEq">
+        <b>2 H₂O₂</b> &rarr; <b>2 H₂O + O₂↑</b> &nbsp;|&nbsp; Katalaz (Maya)
+      </div>
+    </div>
+
+    <div id="toast" class="float">9. &amp; 10. Etkinlik: Sıcaklık ve pH ayarını yapın, ardından 5 dakikalık O₂ kabarcık sayımını başlatın.</div>
+    <div id="hint" class="float">Alttan O₂ Düzeneği veya Sayfa 83 8 Tüp moduna geçebilirsiniz</div>
+
+    <div id="dock" class="float">
+      <div class="station-tabs" id="modeTabs" role="tablist" aria-label="Deney Modları">
+        <button class="stab active" data-mode="1"><span class="num">9–10. Etkinlik</span>Katalaz &amp; O₂ Ölçüm Düzeneği <span class="chk">✓</span></button>
+        <button class="stab" data-mode="2"><span class="num">Sayfa 83</span>8 Tüplü Karaciğer Özütü + Balon Deneyi <span class="chk">✓</span></button>
+      </div>
+      <div class="row">
+        <div class="ctl-area" id="dockControls"></div>
+        <button class="rec" id="btnRecord">+ Ölçümü Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- ADIM 1: BAĞLAM -->
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam · 9. Sınıf Biyoloji (Sayfa 79–81)</div>
+      <h2>1.8. pH ve Sıcaklığın Enzim Aktivitesine Etkisi</h2>
+      <div class="card hl">
+        <b>Hamur Neden 30–35 °C'de Mayalanır?</b> Enzimler, hücrelerdeki biyokimyasal tepkimelerin <b>aktivasyon enerjisini düşürerek</b> süreci hızlandıran biyolojik katalizörlerdir. Hamur mayasındaki enzimler gibi her enzimin maksimum hızla çalıştığı en uygun bir <b>optimum sıcaklık</b> ve <b>optimum pH</b> değeri vardır.
+      </div>
+      <div class="card">
+        <b>Katalaz Enzimi (Antioksidan):</b> Hücrelerde metabolizma sonucu oluşan toksik <b>hidrojen peroksidi (H₂O₂)</b> zararsız su ve oksijen gazına parçalar:
+        <div style="font-family:'JetBrains Mono',monospace;text-align:center;margin-top:6px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#0f172a;font-weight:700">
+          2 H₂O₂ &nbsp;—[Katalaz]→&nbsp; 2 H₂O + O₂↑
+        </div>
+        <div class="muted" style="margin-top:6px">Tepkime sırasında H₂O₂, katalazın aktif bölgesine anahtar-kilit veya indüklenmiş uyumla bağlanır; tepkime sonunda enzimin yapısı ve miktarı değişmez.</div>
+      </div>
+      <div class="card warn">
+        <b>Önemli Not (Sayfa 79 &amp; 81):</b> Düşük sıcaklık enzimin yapısını bozmaz, yalnızca moleküler kinetik enerjiyi azaltarak tepkimeyi yavaşlatır (geri dönüşlü). Ancak <b>yüksek sıcaklık (&gt;55–60 °C)</b> veya <b>uç pH değerleri</b> enzimin üç boyutlu yapısını kalıcı olarak bozar (<b>denatürasyon</b>). Laboratuvarda kullanılan %30'luk H₂O₂ kuvvetli ağartıcıdır; eldiven, gözlük ve önlük zorunludur.
+      </div>
+      <h3>Konuya Başlarken Soruları (Sayfa 79)</h3>
+      <div class="card">
+        <ul>
+          <li>Sindirim enzimlerinin çoğu niçin asidik olan midede çalışmaz?</li>
+          <li>Oda sıcaklığında bekletilen tohumlar neden soğuk ortamdakilerden önce çimlenir?</li>
+          <li>Bitki tohumları neden kuru ve serin yerde saklanır?</li>
+        </ul>
+      </div>
+      <h3>Anahtar Kavramlar</h3>
+      <div class="pills">
+        <span class="pill">Katalaz</span>
+        <span class="pill">Hidrojen Peroksit (H₂O₂)</span>
+        <span class="pill">Optimum Sıcaklık</span>
+        <span class="pill">Optimum pH</span>
+        <span class="pill">Denatürasyon</span>
+        <span class="pill">Aktif Bölge</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('p2')">Hipotez &amp; Değişkenlere Geç →</button>
+    </div>
+
+    <!-- ADIM 2: HİPOTEZ -->
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez &amp; Değişkenler (Sayfa 81–82)</div>
+      <h2>Sıcaklık ve pH Katalazı Nasıl Etkiler?</h2>
+      <p class="muted">10 mL maya solüsyonu ile 10 mL %30'luk H₂O₂ karıştırılıp farklı sıcaklık ve pH değerlerinde 5 dakika boyunca çıkan O₂ kabarcıkları sayıldığında ne gözlemlemeyi beklersin?</p>
+
+      <h3>H1. Sıcaklık Etkisi (0 °C – 80 °C)</h3>
+      <div class="opt" data-h="h1" data-v="bell">Sıcaklık arttıkça tepkime hızı 35–40 °C'ye (optimum) kadar artar; 55–60 °C üzerinde enzim denatüre olduğu için kabarcık çıkışı kalıcı olarak durur. Düşük sıcaklıkta tepkime yalnızca yavaşlar.</div>
+      <div class="opt" data-h="h1" data-v="linear">Sıcaklık yükseldikçe enzim sürekli daha hızlı çalışır; 80 °C'de en fazla oksijen kabarcığı oluşur.</div>
+
+      <h3>H2. pH Değeri Etkisi (pH 2 – 12)</h3>
+      <div class="opt" data-h="h2" data-v="neutral">Katalaz enzimi nötr ortama yakın (pH ≈ 7) maksimum aktivite gösterir; kuvvetli asit (pH 2–3) veya kuvvetli baz (pH 11–12) ortamında aktif bölge bozularak tepkime durur.</div>
+      <div class="opt" data-h="h2" data-v="flat">Ortamın asitlik veya bazlık derecesi katalaz enziminin çalışmasını etkilemez; her pH değerinde aynı sayıda kabarcık çıkar.</div>
+
+      <div id="hyp" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <h3>10. Etkinlik · Deneysel Değişkenler (Sayfa 82)</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#fef3c7;color:#92400e">BAĞIMSIZ</span><div><b>Sıcaklık deneyinde:</b> Ortam sıcaklığı (°C) &nbsp;|&nbsp; <b>pH deneyinde:</b> Ortamın pH değeri (asit/baz çözeltisi ile)</div></div>
+        <div class="var"><span style="background:#dbeafe;color:#1e40af">BAĞIMLI</span><div>5 dakika boyunca sayılan O₂ hava kabarcığı sayısı ve toplanan O₂ hacmi (mL)</div></div>
+        <div class="var"><span style="background:#dcfce7;color:#166534">KONTROL</span><div>Maya solüsyonu (10 mL), H₂O₂ miktarı (10 mL, %30), ölçüm süresi (5 dk) ve test edilmeyen diğer parametre</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p1')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p3')">Deney Masasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: DENEY & CANLI VERİ TABLOSU -->
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · 9. &amp; 10. Etkinlik + Sayfa 83 (Uygulama)</div>
+      <h2 id="p3Title">9. &amp; 10. Etkinlik: Katalaz &amp; O₂ Ölçümü</h2>
+      <div class="st-box">
+        <div class="st-meta" id="p3Meta">10 mL Maya Solüsyonu + 10 mL %30 H₂O₂ · Süre: 5 dk</div>
+        <p id="p3Steps" style="font-size:12.6px;color:#1e293b;margin:0">
+          Deney tüpüne 10 mL maya solüsyonu ve 10 mL H₂O₂ ekleyip tıpayı kapatın. Kauçuk borudan ters dereceli silindire yükselen O₂ kabarcıklarını 5 dakika boyunca sayın; ardından sıcaklık (0–80 °C) ve pH (2–12) değiştirerek çan eğrisini çıkarın.
+        </p>
+      </div>
+
+      <h3>Deney Görev Listesi (<span id="taskCount">0</span> / 6 Tamamlandı)</h3>
+      <div class="tasks-grid" id="taskList">
+        <div class="task-chip" data-tk="std"><i>1</i>Standart (37 °C · pH 7)</div>
+        <div class="task-chip" data-tk="cold"><i>2</i>Soğuk Ortam (&le;15 °C)</div>
+        <div class="task-chip" data-tk="hot"><i>3</i>Yüksek Sıcaklık (&ge;60 °C)</div>
+        <div class="task-chip" data-tk="acid"><i>4</i>Asidik Ortam (pH &le;4.5)</div>
+        <div class="task-chip" data-tk="base"><i>5</i>Bazik Ortam (pH &ge;9.5)</div>
+        <div class="task-chip" data-tk="tubes"><i>6</i>Sayfa 83: 8 Tüp Testi</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <h3 style="margin:0">Canlı Veri Tablosu (<span id="sampleCount">0</span> Ölçüm)</h3>
+        <button class="chip" id="btnClearLog" style="padding:3px 8px;font-size:11px">Tabloyu Temizle</button>
+      </div>
+      <div id="logWrap" style="margin-top:6px;max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:#fff">
+        <div class="empty">Ölçüm yaptıktan sonra alttaki <b>+ Ölçümü Kaydet</b> butonuna basarak tabloyu ve çan eğrisini doldur.</div>
+      </div>
+
+      <div id="p3Note" class="card hl" style="display:none;margin-top:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p2')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p4')">Analiz &amp; Kontrol Noktasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: ANALİZ & SAYFA 83 KONTROL NOKTASI -->
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz &amp; Sayfa 83 Kontrol Noktası</div>
+      <h2>Bulgularını ve 8 Tüp Deneyini Yorumla</h2>
+      <p class="muted">10. Etkinlik grafiklerin ve Sayfa 83'teki tavuk karaciğeri özütü + balon deneyine göre aşağıdaki soruları yanıtla:</p>
+
+      <div id="evalForm" style="margin-top:8px">
+        <div class="eval-row">
+          <label>1. (Sayfa 83 · Soru 1) 1. tüpte (10 mL özüt + 10 mL saf su, 37 °C, pH 7) nasıl bir sonuç beklenir?</label>
+          <select class="tbl-sel" data-ans="no_sub">
+            <option value="">Sonucu seçiniz…</option>
+            <option value="max">Optimum sıcaklık olduğu için balon en büyük hacme şişer</option>
+            <option value="no_sub">Substrat (H₂O₂) bulunmadığı için tepkime gerçekleşmez ve balon şişmez (negatif kontrol)</option>
+            <option value="denat">Katalaz saf suda denatüre olur</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>2. (Sayfa 83 · Soru 3) pH değişiminin enzim aktivitesine etkisini ölçmek için hangi tüpler karşılaştırılmalıdır?</label>
+          <select class="tbl-sel" data-ans="236">
+            <option value="">Tüp grubunu seçiniz…</option>
+            <option value="236">2., 3. ve 6. tüpler (10 mL özüt, 10 mL H₂O₂ ve 37 °C sabit; yalnızca pH 7, 4 ve 12 değişir)</option>
+            <option value="245">2., 4. ve 5. tüpler (pH sabit, sıcaklık değişir)</option>
+            <option value="136">1., 3. ve 6. tüpler</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>3. (Sayfa 83 · Soru 4) Sıcaklık değişiminin enzim aktivitesine etkisini belirlemek için hangi tüpler kullanılmalıdır?</label>
+          <select class="tbl-sel" data-ans="245">
+            <option value="">Tüp grubunu seçiniz…</option>
+            <option value="236">2., 3. ve 6. tüpler</option>
+            <option value="245">2., 4. ve 5. tüpler (37 °C, 5 °C, 80 °C) veya 7. ve 8. tüpler (55 °C, 25 °C)</option>
+            <option value="157">1., 5. ve 7. tüpler</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>4. 5 °C'de bekletilen 4. tüp ile 80 °C'de bekletilen 5. tüp tekrar 37 °C'ye getirilirse ne olur?</label>
+          <select class="tbl-sel" data-ans="rev_vs_irrev">
+            <option value="">Çıkarımı seçiniz…</option>
+            <option value="both_on">Her iki tüpte de enzim hızla çalışmaya başlar</option>
+            <option value="rev_vs_irrev">4. tüpte tepkime hızlanır (soğuk yapıyı bozmaz), 5. tüpte tepkime başlamaz (80 °C'de kalıcı denatürasyon)</option>
+            <option value="both_off">Her iki tüpte de enzim yapısı kalıcı olarak bozulmuştur</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row" style="border-bottom:none">
+          <label>5. (Sayfa 82 · Soru 10) Katalaz için bulduğun optimum pH ≈ 7 değeri tüm enzimler için genellenebilir mi?</label>
+          <select class="tbl-sel" data-ans="specific">
+            <option value="">Değerlendirmeyi seçiniz…</option>
+            <option value="all_seven">Evet, vücuttaki tüm enzimler yalnızca pH 7'de çalışır</option>
+            <option value="specific">Hayır; her enzimin kendine özgü optimum pH'ı vardır (ör. midedeki pepsin pH ≈ 2, bağırsaktaki tripsin pH ≈ 8)</option>
+            <option value="acid_only">Hayır, tüm sindirim enzimleri yalnızca asidik ortamda çalışır</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+      </div>
+
+      <button class="btn acc" style="width:100%;margin-top:8px" id="btnCheckEval">Yanıtları Kontrol Et</button>
+      <div id="evalFeedback" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p3')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p5')">Günlük Hayat &amp; Rapora Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: GÜNLÜK HAYAT & DENEY RAPORU -->
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Değerlendirme &amp; Günlük Yaşam Transferi</div>
+      <h2>Günlük Hayatta Enzim Koşulları</h2>
+      <div class="ctx">
+        <div class="card"><b>Gıda Saklama &amp; Buzluk</b><div class="muted">Düşük sıcaklık bozulmaya yol açan bakteri enzimlerini yavaşlatır; gıdalar uzun süre taze kalır.</div></div>
+        <div class="card"><b>Yoğurt &amp; Hamur Mayalama</b><div class="muted">Maya ve yoğurt bakterileri ~35–42 °C'de optimum çalışır; kaynar süt eklenirse enzimler denatüre olur.</div></div>
+        <div class="card"><b>Yüksek Ateş Tehlikesi</b><div class="muted">40 °C üzerindeki uzun süreli ateş insan enzimlerinin 3B yapısını bozarak metabolizmayı aksatır.</div></div>
+        <div class="card"><b>Asitli İçecekler &amp; Mide</b><div class="muted">Mide pH'ının aşırı değişmesi mide mukozasını zorlar ve sindirim enzimlerinin dengesini etkiler.</div></div>
+      </div>
+
+      <h3>Deney Sonuç Raporun (Sayfa 82–83)</h3>
+      <p class="muted">Sıcaklık ve pH'ın katalaz aktivitesine etkisini, düşük sıcaklık ile yüksek sıcaklık arasındaki temel farkı (denatürasyon) belirterek kısaca özetle:</p>
+      <textarea id="finalNote" placeholder="Örneğin: Katalaz enzimi 37 °C ve pH 7'de en yüksek O₂ kabarcık sayısına ulaştı. 5 °C'de tepkime yavaşladı ancak ısıtılınca geri döndü; 60 °C üzerinde ve aşırı asit/bazda ise enzim kalıcı olarak denatüre oldu…"></textarea>
+      <button class="btn acc" style="width:100%" id="btnSaveFinal">Deney Raporunu Tamamla ✓</button>
+      <div id="finalMsg" class="card hl" style="display:none;margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawGlassVesselBack25D,
+  drawGlassVesselFront25D,
+  drawLiquidFront25D,
+  drawCylinder25D,
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ============================================================================
+// BIOCHEMICAL MODEL & STATE
+// ============================================================================
+const MIXES = {
+  std:    { label: 'Standart (10+10 mL)', yeast: 10, h2o2: 10, water: 0, rateMult: 1.00, maxO2: 65 },
+  enz2x:  { label: '2× Maya (20+10 mL)',  yeast: 20, h2o2: 10, water: 0, rateMult: 1.55, maxO2: 65 },
+  sub2x:  { label: '2× H₂O₂ (10+20 mL)',  yeast: 10, h2o2: 20, water: 0, rateMult: 1.24, maxO2: 92 },
+  nosub:  { label: 'Substratsız (10+0)',  yeast: 10, h2o2: 0,  water: 10, rateMult: 0.00, maxO2: 0 }
+};
+
+// Textbook Page 83: Exact 8-tube liver extract + balloon experiment
+const TUBES_P83 = [
+  { id: 1, liver: 10, h2o2: 0,  water: 10, ph: 7,  temp: 37, rate: 0.00, maxVol: 0,  tag: 'Negatif Kontrol', note: 'Substrat (H₂O₂) eklenmediği için tepkime gerçekleşmez, balon şişmez.' },
+  { id: 2, liver: 10, h2o2: 10, water: 0,  ph: 7,  temp: 37, rate: 1.00, maxVol: 72, tag: 'Optimum',         note: 'Optimum sıcaklık (37 °C) ve pH 7: En hızlı tepkime, balon en büyük hacme ulaşır.' },
+  { id: 3, liver: 10, h2o2: 10, water: 0,  ph: 4,  temp: 37, rate: 0.22, maxVol: 18, tag: 'Asidik (pH 4)',   note: 'pH 4 asidik ortam katalaz aktivitesini belirgin düşürür; balon çok az şişer.' },
+  { id: 4, liver: 10, h2o2: 10, water: 0,  ph: 7,  temp: 5,  rate: 0.16, maxVol: 14, tag: 'Soğuk (5 °C)',    note: 'Düşük sıcaklıkta kinetik enerji azdır, tepkime çok yavaştır (enzim bozulmaz).' },
+  { id: 5, liver: 10, h2o2: 10, water: 0,  ph: 7,  temp: 80, rate: 0.00, maxVol: 0,  tag: 'Denatüre (80 °C)',note: '80 °C yüksek sıcaklıkta katalaz denatüre olur; tepkime gerçekleşmez, balon şişmez.' },
+  { id: 6, liver: 10, h2o2: 10, water: 0,  ph: 12, temp: 37, rate: 0.00, maxVol: 0,  tag: 'Kuvvetli Baz',    note: 'pH 12 aşırı bazik ortamda enzimin aktif bölgesi bozulur; balon şişmez.' },
+  { id: 7, liver: 5,  h2o2: 10, water: 0,  ph: 7,  temp: 55, rate: 0.11, maxVol: 9,  tag: '5 mL · 55 °C',    note: 'Yarı enzim miktarı ve 55 °C ısıl bozulma başlangıcı nedeniyle çok sınırlı gaz çıkışı.' },
+  { id: 8, liver: 5,  h2o2: 10, water: 0,  ph: 7,  temp: 25, rate: 0.52, maxVol: 38, tag: '5 mL · 25 °C',    note: 'Oda sıcaklığında (25 °C) yarı miktar özüt ile orta düzeyde tepkime ve balon şişmesi.' }
+];
+
+const state = {
+  mode: 1, // 1: 9-10. Etkinlik O2 setup, 2: Page 83 8-Tube Balloon setup
+  tasks: { std: false, cold: false, hot: false, acid: false, base: false, tubes: false },
+  logs: [],
+  m1: {
+    temp: 37,
+    ph: 7.0,
+    mix: 'std',
+    denatured: false,
+    denatReason: '',
+    running: false,
+    elapsedMin: 0,      // 0..5.0 min
+    bubbles: 0,         // exact integer count
+    bubbleAccum: 0,
+    o2Ml: 0,
+    chartAxis: 'temp',  // 'temp' | 'ph'
+    showActiveSite: true,
+    animBubbles: [],    // bubbles rising inside inverted graduated cylinder
+    foamParticles: []   // foam inside reaction test tube
+  },
+  m2: {
+    running: false,
+    elapsedMin: 0,      // 0..5.0 min
+    selected: 2,        // 1..8
+    compareGroup: null, // null | 'ph' ([2,3,6]) | 'temp' ([2,4,5]) | 'pair78' ([7,8])
+    vols: [0, 0, 0, 0, 0, 0, 0, 0],
+    tested: false
+  }
+};
+
+// Pure theoretical temperature & pH curves (0..1)
+function tempFactor(T) {
+  if (T >= 58) return 0;
+  if (T <= 37) {
+    return 0.04 + 0.96 * Math.exp(-Math.pow((T - 37) / 16.5, 2));
+  }
+  const f = Math.exp(-Math.pow((T - 37) / 11.0, 2.35));
+  return f < 0.015 ? 0 : f;
+}
+
+function phFactor(ph) {
+  if (ph <= 2.5 || ph >= 11.5) return 0;
+  const f = Math.exp(-Math.pow((ph - 7.0) / 2.2, 2));
+  return f < 0.015 ? 0 : f;
+}
+
+function getEffectiveActivity() {
+  const m = state.m1;
+  const mix = MIXES[m.mix];
+  if (mix.h2o2 <= 0) return 0;
+  if (m.denatured) return 0;
+  return tempFactor(m.temp) * phFactor(m.ph) * mix.rateMult;
+}
+
+function getExpected5MinStats(temp, ph, mixKey, isDenat = false) {
+  const mix = MIXES[mixKey];
+  if (mix.h2o2 <= 0 || isDenat) return { bubbles: 0, o2: 0, pct: 0 };
+  const tf = tempFactor(temp);
+  const pf = phFactor(ph);
+  const baseAct = tf * pf;
+  const effRate = baseAct * mix.rateMult;
+  // Smooth Michaelis/saturation over 5 minutes
+  const fracComplete = 1 - Math.exp(-effRate * 2.15);
+  const o2 = mix.maxO2 * fracComplete;
+  const bubbles = Math.round(o2 * 2.55); // ~148 bubbles at 37°C, pH 7, 10+10 mL
+  return { bubbles, o2, pct: Math.min(155, Math.round(effRate * 100)) };
+}
+
+function checkDenaturation() {
+  const m = state.m1;
+  if (m.temp >= 58) {
+    if (!m.denatured) {
+      m.denatured = true;
+      m.denatReason = `Yüksek sıcaklık (${m.temp} °C) katalazın 3B yapısını kalıcı olarak bozdu!`;
+      showToast('DENATÜRASYON: Sıcaklık 58 °C üzerine çıktı! Enzim yapısı kalıcı olarak bozuldu (soğutulsa da çalışmaz).');
+    }
+  } else if (m.ph <= 2.5 || m.ph >= 11.5) {
+    if (!m.denatured) {
+      m.denatured = true;
+      m.denatReason = `Uç pH değeri (pH ${m.ph.toFixed(1)}) aktif bölgeyi kalıcı olarak bozdu!`;
+      showToast(`DENATÜRASYON: pH ${m.ph.toFixed(1)} değerinde katalaz kalıcı olarak bozuldu! Yeni deneme için "Taze Maya"ya basın.`);
+    }
+  }
+}
+
+function phColor(ph) {
+  if (ph <= 3.5) return '#ef4444';
+  if (ph <= 5.5) return '#f97316';
+  if (ph <= 6.4) return '#eab308';
+  if (ph <= 7.6) return '#16a34a';
+  if (ph <= 9.5) return '#0284c7';
+  return '#7c3aed';
+}
+
+function showToast(msg) {
+  $('toast').innerHTML = msg;
+}
+
+// ============================================================================
+// UI SYNC: READOUT, CONTROLS, LOG TABLE, PROGRESS
+// ============================================================================
+function syncProgressStorage() {
+  const doneCount = Object.values(state.tasks).filter(Boolean).length;
+  localStorage.setItem('ml_prog_katalaz', JSON.stringify({
+    done: doneCount,
+    samples: state.logs.length
+  }));
+
+  $('taskCount').textContent = doneCount;
+  $('sampleCount').textContent = state.logs.length;
+
+  document.querySelectorAll('#taskList .task-chip').forEach(el => {
+    const k = el.dataset.tk;
+    el.classList.toggle('done', !!state.tasks[k]);
+  });
+
+  // Mode tab checkmarks
+  const m1Done = state.tasks.std && (state.tasks.cold || state.tasks.hot) && (state.tasks.acid || state.tasks.base);
+  document.querySelectorAll('[data-mode="1"]').forEach(el => el.classList.toggle('done', m1Done));
+  document.querySelectorAll('[data-mode="2"]').forEach(el => el.classList.toggle('done', state.tasks.tubes));
+
+  const note = $('p3Note');
+  if (doneCount >= 6) {
+    note.style.display = 'block';
+    note.innerHTML = '✓ <b>Tüm 6 deney görevi tamamlandı!</b> Şimdi <b>4. Adım (Analiz)</b> bölümüne geçip Sayfa 83 Kontrol Noktası sorularını yanıtlayabilirsin.';
+  } else {
+    note.style.display = 'none';
+  }
+}
+
+function updateReadout() {
+  const eq = $('roEq');
+  if (state.mode === 1) {
+    const m = state.m1;
+    const actPct = Math.round(getEffectiveActivity() * 100);
+    $('roModeTitle').textContent = '9–10. Etkinlik · Katalaz';
+    $('k1').textContent = 'Sıcaklık / pH';
+    $('v1').innerHTML = `${m.temp} °C · pH ${m.ph.toFixed(1)}`;
+    $('k2').textContent = 'Enzim Aktivitesi';
+    $('v2').innerHTML = m.denatured
+      ? '<span style="color:#dc2626">DENATÜRE</span>'
+      : (MIXES[m.mix].h2o2 === 0 ? '<span style="color:#71717a">Substrat Yok</span>' : `%${actPct} <em>(${m.elapsedMin.toFixed(1)}/5 dk)</em>`);
+    $('k3').textContent = 'Kabarcık Sayısı';
+    $('v3').innerHTML = `${m.bubbles} <em>adet</em>`;
+    $('k4').textContent = 'Toplanan O₂';
+    $('v4').innerHTML = `${m.o2Ml.toFixed(1)} <em>mL</em>`;
+
+    if (m.denatured) {
+      eq.className = 'eq warn';
+      eq.innerHTML = `<b>Denatüre:</b> 3B yapı bozuldu &rarr; <b>Taze Maya</b> ile sıfırlayın`;
+    } else if (m.temp <= 12) {
+      eq.className = 'eq';
+      eq.innerHTML = `<b>Düşük Sıcaklık:</b> Kinetik enerji düşük (geri dönüşlü yavaşlama)`;
+    } else {
+      eq.className = 'eq';
+      eq.innerHTML = `<b>2 H₂O₂</b> &rarr; <b>2 H₂O + O₂↑</b> &nbsp;|&nbsp; ${MIXES[m.mix].label}`;
+    }
+  } else {
+    const t = TUBES_P83[state.m2.selected - 1];
+    const vol = state.m2.vols[t.id - 1];
+    $('roModeTitle').textContent = `Sayfa 83 · ${t.id}. Tüp`;
+    $('k1').textContent = 'Özüt / H₂O₂';
+    $('v1').innerHTML = `${t.liver} mL / ${t.h2o2 ? t.h2o2 + ' mL' : 'Yok'}`;
+    $('k2').textContent = 'Koşul (pH · T)';
+    $('v2').innerHTML = `pH ${t.ph} · ${t.temp} °C`;
+    $('k3').textContent = 'Balon O₂ Hacmi';
+    $('v3').innerHTML = `${vol.toFixed(1)} <em>mL</em>`;
+    $('k4').textContent = 'Süre / Durum';
+    $('v4').innerHTML = `${state.m2.elapsedMin.toFixed(1)} <em>dk</em>`;
+
+    eq.className = (t.temp >= 80 || t.ph >= 12) ? 'eq warn' : 'eq';
+    eq.innerHTML = `<b>${t.id}. Tüp (${t.tag}):</b> ${t.note}`;
+  }
+}
+
+function renderDockControls() {
+  const host = $('dockControls');
+  if (state.mode === 1) {
+    const m = state.m1;
+    $('btnRecord').textContent = '+ Ölçümü Kaydet';
+    host.innerHTML = `
+      <div class="grp">
+        <label>Sıcaklık <b id="lblTemp">${m.temp} °C</b></label>
+        <input type="range" id="rngTemp" min="0" max="80" step="1" value="${m.temp}">
+      </div>
+      <div class="grp">
+        <label>Ortam pH <b id="lblPh">pH ${m.ph.toFixed(1)}</b></label>
+        <input type="range" id="rngPh" min="2" max="12" step="0.5" value="${m.ph}">
+      </div>
+      <div class="grp wide">
+        <label>Karışım &amp; Kronometre (5 dk) <b>${m.elapsedMin.toFixed(1)} / 5.0 dk</b></label>
+        <div class="chips">
+          <button class="chip ${m.running ? 'on' : 'act'}" id="btnRunM1">${m.running ? 'Duraklat' : (m.elapsedMin >= 5 ? 'Tekrar Ölç' : '5 dk Başlat')}</button>
+          <button class="chip" id="btnFastM1">5 dk Tamamla</button>
+          <button class="chip ${m.denatured ? 'pulse' : ''}" id="btnFreshYeast">Taze Maya</button>
+          <button class="chip ${m.chartAxis === 'temp' ? 'on' : ''}" id="btnAxisT">T Eğrisi</button>
+          <button class="chip ${m.chartAxis === 'ph' ? 'on' : ''}" id="btnAxisP">pH Eğrisi</button>
+          <button class="chip ${m.showActiveSite ? 'on' : ''}" id="btnSite">Aktif Bölge</button>
+        </div>
+      </div>
+      <div class="grp" style="flex:1 1 100%">
+        <label>Substrat &amp; Enzim Miktarı (Sayfa 81) <b>${MIXES[m.mix].label}</b></label>
+        <div class="chips">
+          ${Object.entries(MIXES).map(([k, v]) => `<button class="chip ${m.mix === k ? 'on' : ''}" data-mix="${k}">${v.label}</button>`).join('')}
+        </div>
+      </div>
+    `;
+
+    $('rngTemp').oninput = (e) => {
+      m.temp = Number(e.target.value);
+      m.chartAxis = 'temp';
+      m.elapsedMin = 0; m.bubbles = 0; m.bubbleAccum = 0; m.o2Ml = 0;
+      $('lblTemp').textContent = `${m.temp} °C`;
+      checkDenaturation();
+      if (!m.denatured && m.temp >= 34 && m.temp <= 40) {
+        showToast(`Sıcaklık ${m.temp} °C (Optimum aralık: 35–40 °C). Katalaz maksimum hızda çalışmaya hazır!`);
+      } else if (!m.denatured && m.temp <= 10) {
+        showToast(`Sıcaklık ${m.temp} °C (Soğuk ortam). Tepkime çok yavaşlar ama enzim yapısı bozulmaz!`);
+      } else if (m.denatured && m.temp < 55) {
+        showToast('Enzim daha önce denatüre olduğu için soğutulsa bile tekrar çalışmaz! "Taze Maya"ya basın.');
+      }
+      updateReadout();
+      // Update axis chips styling without rebuilding whole slider during drag
+      $('btnAxisT')?.classList.add('on');
+      $('btnAxisP')?.classList.remove('on');
+      if (m.denatured) $('btnFreshYeast')?.classList.add('pulse');
+    };
+
+    $('rngPh').oninput = (e) => {
+      m.ph = Number(e.target.value);
+      m.chartAxis = 'ph';
+      m.elapsedMin = 0; m.bubbles = 0; m.bubbleAccum = 0; m.o2Ml = 0;
+      $('lblPh').textContent = `pH ${m.ph.toFixed(1)}`;
+      checkDenaturation();
+      if (!m.denatured && m.ph >= 6.5 && m.ph <= 7.5) {
+        showToast(`Ortam pH ${m.ph.toFixed(1)} (Nötr · Optimum). Katalaz aktif bölgesi en uygun geometride!`);
+      } else if (m.denatured && m.ph > 3 && m.ph < 11) {
+        showToast('Enzim uç koşullarda kalıcı olarak denatüre oldu! Yeni deneme için "Taze Maya"ya basın.');
+      }
+      updateReadout();
+      $('btnAxisP')?.classList.add('on');
+      $('btnAxisT')?.classList.remove('on');
+      if (m.denatured) $('btnFreshYeast')?.classList.add('pulse');
+    };
+
+    $('btnRunM1').onclick = () => {
+      if (m.elapsedMin >= 5) {
+        m.elapsedMin = 0; m.bubbles = 0; m.bubbleAccum = 0; m.o2Ml = 0; m.animBubbles = [];
+      }
+      m.running = !m.running;
+      if (m.running) {
+        checkDenaturation();
+        showToast(m.denatured
+          ? '5 dk kronometre çalışıyor — ancak enzim denatüre olduğu için O₂ çıkışı gözlenmiyor!'
+          : `Kronometre başlatıldı (${m.temp} °C, pH ${m.ph.toFixed(1)}). Ters dereceli silindirdeki O₂ kabarcıklarını izleyin.`);
+      }
+      renderDockControls();
+      updateReadout();
+    };
+
+    $('btnFastM1').onclick = () => {
+      checkDenaturation();
+      const res = getExpected5MinStats(m.temp, m.ph, m.mix, m.denatured);
+      m.running = false;
+      m.elapsedMin = 5.0;
+      m.bubbles = res.bubbles;
+      m.o2Ml = res.o2;
+      renderDockControls();
+      updateReadout();
+      showToast(`5 dakikalık ölçüm tamamlandı: <b>${m.bubbles} kabarcık</b> (${m.o2Ml.toFixed(1)} mL O₂). Kaydetmek için "+ Ölçümü Kaydet"e basın.`);
+    };
+
+    $('btnFreshYeast').onclick = () => {
+      m.denatured = false;
+      m.denatReason = '';
+      m.running = false;
+      m.elapsedMin = 0; m.bubbles = 0; m.bubbleAccum = 0; m.o2Ml = 0; m.animBubbles = [];
+      if (m.temp >= 58) m.temp = 37;
+      if (m.ph <= 2.5 || m.ph >= 11.5) m.ph = 7.0;
+      renderDockControls();
+      updateReadout();
+      showToast('Taze maya solüsyonu (10 mL) ve yeni %30 H₂O₂ tüpe eklendi (37 °C · pH 7.0).');
+    };
+
+    $('btnAxisT').onclick = () => { m.chartAxis = 'temp'; renderDockControls(); };
+    $('btnAxisP').onclick = () => { m.chartAxis = 'ph'; renderDockControls(); };
+    $('btnSite').onclick = () => { m.showActiveSite = !m.showActiveSite; renderDockControls(); };
+
+    host.querySelectorAll('[data-mix]').forEach(btn => {
+      btn.onclick = () => {
+        m.mix = btn.dataset.mix;
+        m.running = false;
+        m.elapsedMin = 0; m.bubbles = 0; m.bubbleAccum = 0; m.o2Ml = 0; m.animBubbles = [];
+        renderDockControls();
+        updateReadout();
+        showToast(`Karışım güncellendi: ${MIXES[m.mix].label}.`);
+      };
+    });
+  } else {
+    const m2 = state.m2;
+    $('btnRecord').textContent = '+ 8 Tüp Gözlemini Kaydet';
+    host.innerHTML = `
+      <div class="grp wide">
+        <label>8 Tüp Balon Deneyi (Sayfa 83) <b>${m2.elapsedMin.toFixed(1)} / 5.0 dk</b></label>
+        <div class="chips">
+          <button class="chip ${m2.running ? 'on' : 'act'}" id="btnRunM2">${m2.running ? 'Duraklat' : (m2.elapsedMin >= 5 ? 'Tekrar Başlat' : 'Tüm Tüpleri Başlat')}</button>
+          <button class="chip" id="btnFastM2">5 dk Tamamla</button>
+          <button class="chip" id="btnResetM2">Sıfırla</button>
+        </div>
+      </div>
+      <div class="grp wide">
+        <label>Kontrol Noktası Karşılaştırmaları <b>Vurgula</b></label>
+        <div class="chips">
+          <button class="chip ${m2.compareGroup === 'ph' ? 'on' : ''}" id="btnCmpPh">pH Grubu (2-3-6)</button>
+          <button class="chip ${m2.compareGroup === 'temp' ? 'on' : ''}" id="btnCmpTemp">Sıcaklık (2-4-5)</button>
+          <button class="chip ${m2.compareGroup === 'pair78' ? 'on' : ''}" id="btnCmp78">5 mL Çift (7-8)</button>
+          <button class="chip ${m2.compareGroup === null ? 'on' : ''}" id="btnCmpAll">Tümü</button>
+        </div>
+      </div>
+      <div class="grp" style="flex:1 1 100%">
+        <label>Tüp İnceleme (Tıklayarak Detay Gör) <b>Seçili: ${m2.selected}. Tüp</b></label>
+        <div class="chips">
+          ${TUBES_P83.map(t => `<button class="chip ${m2.selected === t.id ? 'on' : ''}" data-tube="${t.id}">${t.id}. Tüp (${t.temp}°C · pH ${t.ph})</button>`).join('')}
+        </div>
+      </div>
+    `;
+
+    $('btnRunM2').onclick = () => {
+      if (m2.elapsedMin >= 5) {
+        m2.elapsedMin = 0;
+        m2.vols = [0, 0, 0, 0, 0, 0, 0, 0];
+      }
+      m2.running = !m2.running;
+      if (m2.running) {
+        m2.tested = true;
+        showToast('8 deney tüpünün tamamı aynı anda başlatıldı! Balon hacimlerindeki değişimleri karşılaştırın.');
+      }
+      renderDockControls();
+      updateReadout();
+    };
+
+    $('btnFastM2').onclick = () => {
+      m2.running = false;
+      m2.elapsedMin = 5.0;
+      m2.tested = true;
+      m2.vols = TUBES_P83.map(t => t.maxVol);
+      renderDockControls();
+      updateReadout();
+      showToast('5 dakika tamamlandı! 2. tüp (37 °C, pH 7) en büyük balona ulaştı; 1., 5. ve 6. tüplerde hiç şişme yok.');
+    };
+
+    $('btnResetM2').onclick = () => {
+      m2.running = false;
+      m2.elapsedMin = 0;
+      m2.vols = [0, 0, 0, 0, 0, 0, 0, 0];
+      renderDockControls();
+      updateReadout();
+      showToast('8 tüplü karaciğer özütü düzeneği sıfırlandı.');
+    };
+
+    $('btnCmpPh').onclick = () => {
+      m2.compareGroup = 'ph'; m2.selected = 2;
+      renderDockControls(); updateReadout();
+      showToast('pH Karşılaştırması (2., 3. ve 6. tüpler): 10 mL özüt + 10 mL H₂O₂ + 37 °C sabit; yalnızca pH 7, 4 ve 12 değişiyor!');
+    };
+    $('btnCmpTemp').onclick = () => {
+      m2.compareGroup = 'temp'; m2.selected = 2;
+      renderDockControls(); updateReadout();
+      showToast('Sıcaklık Karşılaştırması (2., 4. ve 5. tüpler): 10 mL özüt + 10 mL H₂O₂ + pH 7 sabit; sıcaklık 37 °C, 5 °C ve 80 °C!');
+    };
+    $('btnCmp78').onclick = () => {
+      m2.compareGroup = 'pair78'; m2.selected = 8;
+      renderDockControls(); updateReadout();
+      showToast('5 mL Özüt Sıcaklık Çifti (7. ve 8. tüpler): İkisinde de 5 mL özüt + 10 mL H₂O₂ + pH 7 sabit; 55 °C vs 25 °C!');
+    };
+    $('btnCmpAll').onclick = () => {
+      m2.compareGroup = null;
+      renderDockControls(); updateReadout();
+    };
+
+    host.querySelectorAll('[data-tube]').forEach(btn => {
+      btn.onclick = () => {
+        m2.selected = Number(btn.dataset.tube);
+        const t = TUBES_P83[m2.selected - 1];
+        renderDockControls();
+        updateReadout();
+        showToast(`<b>${t.id}. Tüp:</b> ${t.note}`);
+      };
+    });
+  }
+}
+
+function selectMode(num) {
+  state.mode = num;
+  document.querySelectorAll('#modeTabs .stab').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === num));
+  document.querySelectorAll('#roDots .ro-dot').forEach(d => d.classList.toggle('active', Number(d.dataset.mode) === num));
+
+  if (num === 1) {
+    $('p3Title').textContent = '9. & 10. Etkinlik: Katalaz & O₂ Ölçümü';
+    $('p3Meta').textContent = '10 mL Maya Solüsyonu + 10 mL %30 H₂O₂ · Süre: 5 dk';
+    $('p3Steps').textContent = 'Deney tüpüne 10 mL maya solüsyonu ve 10 mL H₂O₂ ekleyip tıpayı kapatın. Kauçuk borudan ters dereceli silindire yükselen O₂ kabarcıklarını 5 dakika boyunca sayın; ardından sıcaklık (0–80 °C) ve pH (2–12) değiştirerek çan eğrisini çıkarın.';
+    showToast('9. & 10. Etkinlik: Sıcaklık veya pH ayarlayıp 5 dk O₂ kabarcık ölçümünü başlatın.');
+  } else {
+    $('p3Title').textContent = 'Sayfa 83: 8 Tüplü Karaciğer Özütü + Balon';
+    $('p3Meta').textContent = 'Tavuk Karaciğeri Özütü + H₂O₂ + Balon · 8 Farklı Koşul';
+    $('p3Steps').textContent = '8 deney tüpünün tamamını başlatarak balonların şişme hacimlerini karşılaştırın. pH (2-3-6) ve Sıcaklık (2-4-5 veya 7-8) karşılaştırma gruplarını inceleyip gözleminizi kaydedin.';
+    showToast('Sayfa 83 Kontrol Noktası: "Tüm Tüpleri Başlat" ile 8 tüpteki balon hacimlerini karşılaştırın.');
+  }
+
+  renderDockControls();
+  updateReadout();
+}
+
+function renderLogTable() {
+  const wrap = $('logWrap');
+  if (!state.logs.length) {
+    wrap.innerHTML = '<div class="empty">Ölçüm yaptıktan sonra alttaki <b>+ Ölçümü Kaydet</b> butonuna basarak tabloyu ve çan eğrisini doldur.</div>';
+    return;
+  }
+  const rows = state.logs.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td style="font-family:Inter,sans-serif"><b>${r.label}</b></td>
+      <td>${r.temp}</td>
+      <td>${r.ph}</td>
+      <td><b>${r.bubbles}</b></td>
+      <td>${r.o2}</td>
+    </tr>
+  `).join('');
+  wrap.innerHTML = `<table><thead><tr><th>#</th><th>Deney / Durum</th><th>T</th><th>pH</th><th>Kabarcık</th><th>O₂</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function recordMeasurement() {
+  if (state.mode === 1) {
+    const m = state.m1;
+    // If user hasn't run full 5 min yet, snap cleanly to expected 5-min reading so table is consistent
+    if (m.elapsedMin < 4.95) {
+      checkDenaturation();
+      const res = getExpected5MinStats(m.temp, m.ph, m.mix, m.denatured);
+      m.running = false;
+      m.elapsedMin = 5.0;
+      m.bubbles = res.bubbles;
+      m.o2Ml = res.o2;
+      renderDockControls();
+      updateReadout();
+    }
+
+    const statusTag = m.denatured ? 'Denatüre' : (MIXES[m.mix].h2o2 === 0 ? 'Substratsız' : (m.mix === 'std' ? 'Maya 10+10' : MIXES[m.mix].label.split(' ')[0]));
+    state.logs.push({
+      mode: 1,
+      tempVal: m.temp,
+      phVal: m.ph,
+      bubblesVal: m.bubbles,
+      o2Val: m.o2Ml,
+      mix: m.mix,
+      denatured: m.denatured,
+      label: statusTag,
+      temp: `${m.temp}°C`,
+      ph: m.ph.toFixed(1),
+      bubbles: `${m.bubbles}`,
+      o2: `${m.o2Ml.toFixed(1)} mL`
+    });
+
+    // Check task milestones
+    if (m.mix === 'std' && !m.denatured && m.temp >= 33 && m.temp <= 41 && m.ph >= 6.5 && m.ph <= 7.5) {
+      state.tasks.std = true;
+    }
+    if (m.temp <= 15 && m.mix !== 'nosub') state.tasks.cold = true;
+    if (m.temp >= 60 && m.mix !== 'nosub') state.tasks.hot = true;
+    if (m.ph <= 4.5 && m.mix !== 'nosub') state.tasks.acid = true;
+    if (m.ph >= 9.5 && m.mix !== 'nosub') state.tasks.base = true;
+
+    renderLogTable();
+    syncProgressStorage();
+    showToast(`✓ Ölçüm kaydedildi: ${m.temp} °C, pH ${m.ph.toFixed(1)} → ${m.bubbles} kabarcık (${m.o2Ml.toFixed(1)} mL O₂).`);
+  } else {
+    const m2 = state.m2;
+    if (m2.elapsedMin < 2.5) {
+      m2.running = false;
+      m2.elapsedMin = 5.0;
+      m2.tested = true;
+      m2.vols = TUBES_P83.map(t => t.maxVol);
+      renderDockControls();
+      updateReadout();
+    }
+    state.tasks.tubes = true;
+    state.logs.push({
+      mode: 2,
+      label: 'Sayfa 83 · 8 Tüp',
+      temp: '5–80°C',
+      ph: '4–12',
+      bubbles: 'T2 Max',
+      o2: '72.0 mL'
+    });
+    renderLogTable();
+    syncProgressStorage();
+    showToast('✓ Sayfa 83 (8 Tüplü Karaciğer Özütü + Balon) gözlemi kaydedildi! 4. Adımda Kontrol Noktasını çözebilirsin.');
+  }
+}
+
+$('btnRecord').onclick = recordMeasurement;
+$('btnClearLog').onclick = () => {
+  state.logs = [];
+  renderLogTable();
+  syncProgressStorage();
+};
+document.querySelectorAll('#modeTabs .stab').forEach(b => b.onclick = () => selectMode(Number(b.dataset.mode)));
+document.querySelectorAll('#roDots .ro-dot').forEach(d => d.onclick = () => selectMode(Number(d.dataset.mode)));
+
+// ============================================================================
+// 2.5D CANVAS STAGE RENDERING (MODE 1 & MODE 2)
+// ============================================================================
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let W = 960, H = 660, dpr = 1;
+let tubeHitboxes = []; // for clicking tubes in Mode 2
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Pointer click on Mode 2 tubes or Mode 1 chart axis toggle
+canvas.addEventListener('pointerdown', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+
+  if (state.mode === 2) {
+    for (const hb of tubeHitboxes) {
+      if (x >= hb.x1 && x <= hb.x2 && y >= hb.y1 && y <= hb.y2) {
+        state.m2.selected = hb.id;
+        const t = TUBES_P83[hb.id - 1];
+        renderDockControls();
+        updateReadout();
+        showToast(`<b>${t.id}. Tüp (${t.tag}):</b> ${t.note}`);
+        return;
+      }
+    }
+  }
+});
+
+let lastT = performance.now();
+
+function stepSimulation(dt) {
+  if (state.mode === 1) {
+    const m = state.m1;
+    const eff = getEffectiveActivity();
+    if (m.running) {
+      const simSpeed = 0.65; // ~7.7 real seconds for 5 simulated minutes
+      m.elapsedMin = Math.min(5.0, m.elapsedMin + dt * simSpeed);
+      const target = getExpected5MinStats(m.temp, m.ph, m.mix, m.denatured);
+      const frac = 1 - Math.exp(-eff * 2.15 * (m.elapsedMin / 5.0));
+      const fullFrac = 1 - Math.exp(-eff * 2.15);
+      const ratio = fullFrac > 0.0001 ? (frac / fullFrac) : 0;
+      m.o2Ml = target.o2 * ratio;
+      m.bubbles = Math.round(target.bubbles * ratio);
+
+      // Spawn bubbles in inverted cylinder proportional to current instantaneous rate
+      const instRate = eff * Math.exp(-eff * 0.45 * (m.elapsedMin / 5.0));
+      if (instRate > 0.01 && m.elapsedMin < 5.0) {
+        m.bubbleAccum += dt * (2.5 + instRate * 16);
+        while (m.bubbleAccum >= 1) {
+          m.bubbleAccum -= 1;
+          m.animBubbles.push({
+            u: 0, // 0 = bottom of cylinder, 1 = water surface
+            dx: (Math.random() - 0.5) * 18,
+            rad: 2.2 + Math.random() * 2.6,
+            spd: 0.55 + Math.random() * 0.35
+          });
+        }
+      }
+      if (m.elapsedMin >= 5.0) {
+        m.running = false;
+        renderDockControls();
+        showToast(`5 dakika tamamlandı! Toplam <b>${m.bubbles} kabarcık</b> (${m.o2Ml.toFixed(1)} mL O₂). Kaydetmek için "+ Ölçümü Kaydet"e basın.`);
+      }
+      updateReadout();
+    }
+
+    // Advance animated bubbles
+    for (let i = m.animBubbles.length - 1; i >= 0; i--) {
+      m.animBubbles[i].u += dt * m.animBubbles[i].spd;
+      if (m.animBubbles[i].u >= 1) m.animBubbles.splice(i, 1);
+    }
+  } else {
+    const m2 = state.m2;
+    if (m2.running) {
+      const simSpeed = 0.72;
+      m2.elapsedMin = Math.min(5.0, m2.elapsedMin + dt * simSpeed);
+      const p = m2.elapsedMin / 5.0;
+      TUBES_P83.forEach((t, i) => {
+        if (t.maxVol <= 0) m2.vols[i] = 0;
+        else m2.vols[i] = t.maxVol * (1 - Math.exp(-3.1 * p)) / (1 - Math.exp(-3.1));
+      });
+      if (m2.elapsedMin >= 5.0) {
+        m2.running = false;
+        renderDockControls();
+        showToast('8 tüplü deney (5 dk) tamamlandı! En büyük balon 2. tüpte (37 °C · pH 7); 1., 5. ve 6. tüplerde şişme yok.');
+      }
+      updateReadout();
+    }
+  }
+}
+
+function render(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+  stepSimulation(dt);
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const isCompact = W < 700;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && !isCompact;
+  const dockHidden = document.body.classList.contains('ml-hide-dock');
+  const benchRatio = isCompact ? (dockHidden ? 0.76 : 0.60) : (dockHidden ? 0.79 : 0.68);
+  const benchY = H * benchRatio;
+  const scale = isCompact ? Math.max(0.50, Math.min(W / 680, H / 640)) : Math.min(W / 1180, H / 740);
+  const xMin = nbOpen ? 352 : 26;
+  const xMax = W - 24;
+  const cx = (xMin + xMax) * 0.5;
+
+  drawLabEnvironment25D(ctx, { w: W, h: H, cx, benchY, scale, px: 0, py: 0 });
+
+  if (state.mode === 1) {
+    drawMode1(ctx, xMin, xMax, benchY, scale, now);
+  } else {
+    drawMode2(ctx, xMin, xMax, benchY, scale, now);
+  }
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// ============================================================================
+// MODE 1 RENDERER: 2.5D CATALASE + INVERTED GRADUATED CYLINDER + BELL CURVE
+// ============================================================================
+function drawMode1(ctx, xMin, xMax, benchY, sc, now) {
+  const m = state.m1;
+  const eff = getEffectiveActivity();
+  const availW = xMax - xMin;
+  const showChart = availW >= 540;
+  const appSpan = showChart ? availW * 0.58 : availW;
+  const appCenter = xMin + appSpan * 0.5;
+
+  // Positions of reaction test tube (left) and water trough + inverted graduated cylinder (right)
+  const tubeX = appCenter - 110 * sc;
+  const beakerX = appCenter + 88 * sc;
+
+  // --- 1. TEMPERATURE BATH & REACTION TEST TUBE (Left) ---
+  const bathR = 50 * sc;
+  const bathH = 92 * sc;
+  const bathBot = benchY - 4 * sc;
+
+  // Thermal base plate / hotplate / ice pad under water bath
+  drawShadow25D(ctx, tubeX, benchY + 4 * sc, bathR * 1.25, 13 * sc, 0.25);
+  ctx.fillStyle = '#27272a';
+  ctx.beginPath();
+  ctx.roundRect(tubeX - bathR * 1.05, benchY - 14 * sc, bathR * 2.1, 14 * sc, 4 * sc);
+  ctx.fill();
+
+  // Glow on thermal plate (cold blue / warm amber / hot red)
+  const plateCol = m.temp <= 15 ? 'rgba(56,189,248,0.85)'
+    : m.temp <= 44 ? 'rgba(245,158,11,0.75)'
+    : 'rgba(239,68,68,0.92)';
+  ctx.fillStyle = plateCol;
+  ctx.fillRect(tubeX - bathR * 0.78, benchY - 14 * sc, bathR * 1.56, 3.5 * sc);
+
+  // Water bath beaker (Back)
+  drawGlassVesselBack25D(ctx, { x: tubeX, yBottom: bathBot - 10 * sc, r: bathR, h: bathH, ry: bathR * 0.2 });
+
+  // Bath water color reflects temperature
+  const bathLiqTop = m.temp <= 15 ? 'rgba(125,211,252,0.48)' : (m.temp >= 58 ? 'rgba(252,165,165,0.42)' : 'rgba(186,230,253,0.42)');
+  const bathLiqBot = m.temp <= 15 ? 'rgba(14,165,233,0.58)' : (m.temp >= 58 ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.48)');
+
+  // Floating ice cubes if T <= 15°C
+  if (m.temp <= 15) {
+    ctx.save();
+    for (let k = -1; k <= 1; k += 2) {
+      const ix = tubeX + k * 27 * sc;
+      const iy = bathBot - 10 * sc - bathH * 0.66 + Math.sin(now * 0.003 + k) * 2 * sc;
+      ctx.fillStyle = 'rgba(240,249,255,0.85)';
+      ctx.strokeStyle = 'rgba(125,211,252,0.9)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(ix - 8 * sc, iy - 6 * sc, 16 * sc, 13 * sc, 3 * sc);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Test tube standing inside the water bath
+  const ttR = 20 * sc;
+  const ttH = 164 * sc;
+  const ttBot = bathBot - 22 * sc;
+  const ttTop = ttBot - ttH;
+
+  // Reaction test tube glass back
+  ctx.save();
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.38)';
+  ctx.beginPath();
+  ctx.moveTo(tubeX - ttR, ttTop);
+  ctx.lineTo(tubeX - ttR, ttBot - ttR);
+  ctx.arc(tubeX, ttBot - ttR, ttR, Math.PI, 0, true);
+  ctx.lineTo(tubeX + ttR, ttTop);
+  ctx.closePath();
+  ctx.fill();
+
+  // Yeast + H2O2 liquid inside test tube (pH-tinted subtle rim + cloudy yeast cream)
+  const liqFill = MIXES[m.mix].h2o2 === 20 ? 0.56 : 0.44;
+  const ttLiqY = ttBot - ttH * liqFill;
+  const yGrad = ctx.createLinearGradient(0, ttLiqY, 0, ttBot);
+  yGrad.addColorStop(0, m.denatured ? 'rgba(203, 213, 225, 0.85)' : 'rgba(254, 243, 199, 0.88)');
+  yGrad.addColorStop(1, m.denatured ? 'rgba(148, 163, 184, 0.92)' : 'rgba(217, 179, 122, 0.92)');
+  ctx.fillStyle = yGrad;
+  ctx.beginPath();
+  ctx.moveTo(tubeX - ttR + 2, ttLiqY);
+  ctx.lineTo(tubeX - ttR + 2, ttBot - ttR);
+  ctx.arc(tubeX, ttBot - ttR, ttR - 2, Math.PI, 0, true);
+  ctx.lineTo(tubeX + ttR - 2, ttLiqY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Foam & fizz inside test tube when active
+  const foamH = (m.running || m.elapsedMin > 0) && eff > 0.02
+    ? Math.min(46 * sc, (10 + eff * 34) * sc * (0.85 + 0.15 * Math.sin(now * 0.008)))
+    : 0;
+  if (foamH > 1) {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+    ctx.beginPath();
+    ctx.roundRect(tubeX - ttR + 2.5, ttLiqY - foamH, (ttR - 2.5) * 2, foamH + 4, [6 * sc, 6 * sc, 2, 2]);
+    ctx.fill();
+    // Fizzing micro-bubbles
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.92)';
+    for (let f = 0; f < 14; f++) {
+      const bx = tubeX + Math.sin(f * 3.7 + now * 0.004) * (ttR - 5 * sc);
+      const by = ttLiqY - ((f * 13 + now * 0.04 * (0.4 + eff)) % Math.max(8, foamH + 18 * sc)) + 14 * sc;
+      if (by < ttBot - 6 * sc && by > ttTop + 18 * sc) {
+        ctx.beginPath();
+        ctx.arc(bx, by, (1.6 + (f % 3) * 0.7) * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Test tube glass outline + highlight
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.78)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(tubeX - ttR, ttTop);
+  ctx.lineTo(tubeX - ttR, ttBot - ttR);
+  ctx.arc(tubeX, ttBot - ttR, ttR, Math.PI, 0, true);
+  ctx.lineTo(tubeX + ttR, ttTop);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  ctx.fillRect(tubeX - ttR * 0.68, ttTop + 14 * sc, 4 * sc, ttH - 36 * sc);
+
+  // Rubber stopper (Tıpa)
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(tubeX - ttR * 1.08, ttTop - 13 * sc);
+  ctx.lineTo(tubeX + ttR * 1.08, ttTop - 13 * sc);
+  ctx.lineTo(tubeX + ttR * 0.88, ttTop + 10 * sc);
+  ctx.lineTo(tubeX - ttR * 0.88, ttTop + 10 * sc);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Water bath liquid & front glass (in front of lower test tube)
+  drawLiquidFront25D(ctx, {
+    x: tubeX, yBottom: bathBot - 10 * sc, r: bathR, liqH: bathH * 0.72, ry: bathR * 0.2,
+    colorBodyTop: bathLiqTop, colorBodyBot: bathLiqBot,
+    colorSurface: m.temp <= 15 ? 'rgba(224,242,254,0.68)' : 'rgba(241,245,249,0.55)'
+  });
+  drawGlassVesselFront25D(ctx, { x: tubeX, yBottom: bathBot - 10 * sc, r: bathR, h: bathH, ry: bathR * 0.2 });
+
+  // Steam wisps if T >= 58°C
+  if (m.temp >= 58) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 2.2 * sc;
+    ctx.lineCap = 'round';
+    for (let s = -1; s <= 1; s++) {
+      const sx = tubeX + s * 28 * sc;
+      const phase = (now * 0.002 + s * 1.1) % 1;
+      const sy = bathBot - bathH - phase * 42 * sc;
+      ctx.globalAlpha = 1 - phase;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy + 18 * sc);
+      ctx.quadraticCurveTo(sx + Math.sin(now * 0.005 + s) * 8 * sc, sy + 8 * sc, sx, sy);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Thermometer in water bath (left side)
+  const thX = tubeX - bathR * 0.72;
+  const thBot = bathBot - 20 * sc;
+  const thH = 112 * sc;
+  ctx.save();
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(thX - 4.5 * sc, thBot - thH, 9 * sc, thH, 4.5 * sc);
+  ctx.fill(); ctx.stroke();
+  const tFrac = Math.max(0.1, Math.min(0.94, (m.temp + 5) / 90));
+  const tCol = m.temp <= 15 ? '#0284c7' : (m.temp >= 58 ? '#dc2626' : '#f59e0b');
+  ctx.fillStyle = tCol;
+  ctx.fillRect(thX - 2 * sc, thBot - tFrac * (thH - 8 * sc), 4 * sc, tFrac * (thH - 8 * sc));
+  ctx.beginPath();
+  ctx.arc(thX, thBot - 2 * sc, 5.5 * sc, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // pH indicator strip badge next to test tube
+  const phBadgeCol = phColor(m.ph);
+  drawBadge25D(ctx, tubeX - 36 * sc, ttTop - 32 * sc, `${m.temp} °C`, tCol, '#ffffff');
+  drawBadge25D(ctx, tubeX + 34 * sc, ttTop - 32 * sc, `pH ${m.ph.toFixed(1)}`, phBadgeCol, '#ffffff');
+  drawBadge25D(ctx, tubeX, benchY + 22 * sc, 'Deney Tüpü + Su Banyosu', 'rgba(15,23,42,0.88)', '#ffffff');
+
+  // --- 2. DERECE BEHER + TERS DERECELİ SİLİNDİR (Right, Textbook Page 80) ---
+  const bkR = 68 * sc;
+  const bkH = 108 * sc;
+  const bkBot = benchY - 2 * sc;
+  const cylR = 26 * sc;
+  const cylH = 198 * sc;
+  const cylBot = bkBot - 16 * sc; // open mouth submerged under water
+  const cylTop = cylBot - cylH;   // closed inverted base at top
+
+  // Stand rod & clamp holding inverted graduated cylinder
+  const rodX = beakerX + bkR + 24 * sc;
+  ctx.save();
+  drawCylinder25D(ctx, { x: rodX, yBottom: benchY, r: 5 * sc, h: 256 * sc, cLeft: '#475569', cMid: '#cbd5e1', cRight: '#334155' });
+  // Stand base foot
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(rodX - 22 * sc, benchY - 7 * sc, 44 * sc, 9 * sc, 3 * sc);
+  ctx.fill();
+  // Horizontal clamp arm
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 5 * sc;
+  ctx.beginPath();
+  ctx.moveTo(rodX, cylTop + 44 * sc);
+  ctx.lineTo(beakerX + cylR, cylTop + 44 * sc);
+  ctx.stroke();
+  ctx.restore();
+
+  // Beaker back
+  drawGlassVesselBack25D(ctx, { x: beakerX, yBottom: bkBot, r: bkR, h: bkH, ry: bkR * 0.19 });
+
+  // Rubber delivery tube (Kauçuk boru) from test tube stopper into beaker & under inverted cylinder!
+  const p0 = { x: tubeX, y: ttTop - 13 * sc };
+  const p1 = { x: tubeX + 16 * sc, y: ttTop - 72 * sc };
+  const p2 = { x: beakerX - bkR * 0.85, y: ttTop - 68 * sc };
+  const p3 = { x: beakerX - bkR * 0.52, y: bkBot - bkH - 8 * sc };
+  const p4 = { x: beakerX - bkR * 0.45, y: bkBot - 8 * sc };
+  const p5 = { x: beakerX, y: cylBot + 4 * sc };
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // Outer dark hose
+  ctx.strokeStyle = '#3f3f46';
+  ctx.lineWidth = 8.5 * sc;
+  ctx.beginPath();
+  ctx.moveTo(p0.x, p0.y);
+  ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+  ctx.quadraticCurveTo(p4.x, p4.y, p5.x, p5.y);
+  ctx.stroke();
+  // Inner highlight
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2.6 * sc;
+  ctx.stroke();
+
+  // Gas flow pulses moving along delivery tube when active
+  if (m.running && eff > 0.02) {
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+    ctx.lineWidth = 3 * sc;
+    ctx.setLineDash([6 * sc, 14 * sc]);
+    ctx.lineDashOffset = -(now * 0.06 * (0.6 + eff));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+
+  // Inverted Graduated Cylinder (Su dolu ters dereceli silindir)
+  const o2Frac = Math.max(0, Math.min(0.92, m.o2Ml / 100)); // 0..100 mL scale
+  const gasH = o2Frac * (cylH - 16 * sc);
+  const cylWaterTopY = cylTop + 10 * sc + gasH;
+
+  ctx.save();
+  // Cylinder body glass back
+  ctx.fillStyle = 'rgba(240, 249, 255, 0.25)';
+  ctx.beginPath();
+  ctx.roundRect(beakerX - cylR, cylTop, cylR * 2, cylH, [8 * sc, 8 * sc, 0, 0]);
+  ctx.fill();
+
+  // O2 Gas pocket at TOP (Ürün toplama alanı)
+  if (gasH > 2) {
+    const gasGrad = ctx.createLinearGradient(0, cylTop, 0, cylWaterTopY);
+    gasGrad.addColorStop(0, 'rgba(236, 254, 255, 0.85)');
+    gasGrad.addColorStop(1, 'rgba(165, 243, 252, 0.45)');
+    ctx.fillStyle = gasGrad;
+    ctx.beginPath();
+    ctx.roundRect(beakerX - cylR + 2, cylTop + 2, (cylR - 2) * 2, gasH + 8 * sc, [7 * sc, 7 * sc, 0, 0]);
+    ctx.fill();
+  }
+
+  // Water column inside inverted cylinder (from cylWaterTopY down to cylBot)
+  const wColH = Math.max(4, cylBot - cylWaterTopY);
+  const wGrad = ctx.createLinearGradient(0, cylWaterTopY, 0, cylBot);
+  wGrad.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+  wGrad.addColorStop(1, 'rgba(2, 132, 199, 0.56)');
+  ctx.fillStyle = wGrad;
+  ctx.fillRect(beakerX - cylR + 2, cylWaterTopY, (cylR - 2) * 2, wColH);
+
+  // Meniscus inside cylinder
+  ctx.beginPath();
+  ctx.ellipse(beakerX, cylWaterTopY, cylR - 2, cylR * 0.22, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+  ctx.fill();
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Rising O2 bubbles inside cylinder water column!
+  m.animBubbles.forEach(b => {
+    const by = cylBot - b.u * (cylBot - cylWaterTopY - 4 * sc);
+    const bx = beakerX + b.dx * sc + Math.sin(b.u * 10) * 2.5 * sc;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.strokeStyle = 'rgba(14, 165, 233, 0.65)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(bx, by, b.rad * sc, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  });
+
+  // Cylinder graduation ticks (0 mL at top -> 100 mL near bottom)
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.68)';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.80)';
+  ctx.font = `600 ${Math.max(8, 9 * sc)}px "JetBrains Mono", monospace`;
+  ctx.textAlign = 'left';
+  for (let ml = 0; ml <= 100; ml += 10) {
+    const ty = cylTop + 10 * sc + (ml / 100) * (cylH - 16 * sc);
+    const major = ml % 20 === 0;
+    ctx.lineWidth = major ? 1.4 : 1;
+    ctx.beginPath();
+    ctx.moveTo(beakerX - cylR + 2, ty);
+    ctx.lineTo(beakerX - cylR + (major ? 12 : 7) * sc, ty);
+    ctx.stroke();
+    if (major && ml > 0 && ml < 100) {
+      ctx.fillText(`${ml}`, beakerX - cylR + 14 * sc, ty + 3 * sc);
+    }
+  }
+
+  // Cylinder glass border & specular highlight
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.78)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(beakerX - cylR, cylTop, cylR * 2, cylH, [8 * sc, 8 * sc, 0, 0]);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.48)';
+  ctx.fillRect(beakerX + cylR * 0.56, cylTop + 12 * sc, 4 * sc, cylH - 22 * sc);
+  ctx.restore();
+
+  // Beaker water & front glass (in front of cylinder bottom)
+  drawLiquidFront25D(ctx, {
+    x: beakerX, yBottom: bkBot, r: bkR, liqH: bkH * 0.72, ry: bkR * 0.19,
+    colorBodyTop: 'rgba(56, 189, 248, 0.34)', colorBodyBot: 'rgba(2, 132, 199, 0.48)',
+    colorSurface: 'rgba(186, 230, 253, 0.60)'
+  });
+  drawGlassVesselFront25D(ctx, { x: beakerX, yBottom: bkBot, r: bkR, h: bkH, ry: bkR * 0.19, title: 'DERECELİ BEHER' });
+
+  // O2 Gas pocket label & badge
+  drawBadge25D(ctx, beakerX, cylTop - 18 * sc, `O₂ Toplama: ${m.o2Ml.toFixed(1)} mL`, '#0e7490', '#ffffff');
+  drawBadge25D(ctx, beakerX, benchY + 22 * sc, 'Ters Dereceli Silindir', 'rgba(15,23,42,0.88)', '#ffffff');
+
+  // O2 gas flow direction arrow above delivery hose when active
+  if (m.running && eff > 0.02) {
+    const midX = (tubeX + beakerX) * 0.5;
+    const midY = ttTop - 54 * sc;
+    drawArrow25D(ctx, midX - 24 * sc, midY, midX + 24 * sc, midY, '#0284c7', 'O₂ akışı');
+  }
+
+  // --- 3. MINI ENZYME ACTIVE SITE INSET (Only when vertical clearance is clean) ---
+  if (m.showActiveSite && availW >= 420) {
+    const insW = 148 * sc, insH = 84 * sc;
+    const insX = Math.max(xMin + 6, tubeX - 74 * sc);
+    const insY = Math.max(66, ttTop - 134 * sc);
+    if (insY + insH <= ttTop - 44 * sc) {
+      drawActiveSiteInset(ctx, insX, insY, insW, insH, sc, now, m);
+    }
+  }
+
+  // --- 4. LIVE BELL-CURVE ACTIVITY CHART (Right side of stage) ---
+  if (showChart) {
+    const chX = xMin + appSpan + 10;
+    const chW = Math.max(220, xMax - chX - 4);
+    const chH = Math.min(268 * sc, benchY - 76);
+    const chY = Math.max(64, benchY - chH - 6 * sc);
+    drawBellCurveChart(ctx, chX, chY, chW, chH, sc, m);
+  }
+}
+
+function drawActiveSiteInset(ctx, x, y, w, h, sc, now, m) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+  ctx.strokeStyle = m.denatured ? 'rgba(239, 68, 68, 0.7)' : 'rgba(56, 189, 248, 0.45)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 10);
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = m.denatured ? '#fca5a5' : '#7dd3fc';
+  ctx.font = `700 ${Math.max(8.5, 9.5 * sc)}px Inter, sans-serif`;
+  ctx.textAlign = 'left';
+  ctx.fillText(m.denatured ? 'AKTİF BÖLGE: DENATÜRE' : 'KATALAZ AKTİF BÖLGESİ', x + 9, y + 15);
+
+  const cx = x + w * 0.36;
+  const cy = y + h * 0.60;
+  const r = 20 * sc;
+
+  // Enzyme body (Pacman-like lock-and-key when intact; deformed/unfolded polygon when denatured)
+  if (!m.denatured) {
+    ctx.fillStyle = '#0d9488';
+    ctx.strokeStyle = '#5eead4';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0.38, Math.PI * 2 - 0.38);
+    ctx.lineTo(cx, cy);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    // Substrate H2O2 docking & splitting into H2O + O2
+    const speed = 0.001 + getEffectiveActivity() * 0.0035;
+    const u = (now * speed) % 1;
+    const subX = cx + r * 0.45 + (1 - Math.sin(u * Math.PI)) * 34 * sc;
+    if (MIXES[m.mix].h2o2 > 0) {
+      if (u < 0.55) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(subX, cy, 6.5 * sc, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `700 ${Math.max(7, 8 * sc)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText('H₂O₂', subX, cy - 10 * sc);
+      } else {
+        const sep = (u - 0.55) * 44 * sc;
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(cx + r + sep, cy - 8 * sc, 4.5 * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.arc(cx + r + sep * 1.15, cy + 8 * sc, 4.5 * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = `700 ${Math.max(7, 8 * sc)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText('O₂+H₂O', cx + r + sep, cy - 15 * sc);
+      }
+    }
+  } else {
+    // Denatured unfolded protein shape (cannot fit H2O2!)
+    ctx.fillStyle = '#991b1b';
+    ctx.strokeStyle = '#fca5a5';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy - r * 0.3);
+    ctx.bezierCurveTo(cx - r * 0.4, cy - r * 1.1, cx + r * 0.6, cy - r * 0.9, cx + r * 0.9, cy - 2);
+    ctx.bezierCurveTo(cx + r * 0.3, cy + r * 0.9, cx - r * 0.8, cy + r * 0.8, cx - r, cy - r * 0.3);
+    ctx.fill(); ctx.stroke();
+
+    // Bouncing rejected H2O2
+    const bx = cx + r + 18 * sc + Math.sin(now * 0.005) * 6 * sc;
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(bx, cy, 6 * sc, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = `700 ${Math.max(7.5, 8.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('Uymuyor ✕', bx, cy - 11 * sc);
+  }
+  ctx.restore();
+}
+
+function drawBellCurveChart(ctx, x, y, w, h, sc, m) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.93)';
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 13);
+  ctx.fill(); ctx.stroke();
+
+  const isTemp = m.chartAxis === 'temp';
+  ctx.fillStyle = '#f1f5f9';
+  ctx.font = '700 11px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(isTemp ? 'SICAKLIK – AKTİVİTE EĞRİSİ (°C)' : 'pH – AKTİVİTE EĞRİSİ (pH 2–12)', x + 14, y + 20);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 9.5px "JetBrains Mono", monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('Kabarcık / 5 dk', x + w - 12, y + 20);
+
+  const gx = x + 38, gy = y + 34, gw = w - 54, gh = h - 64;
+  const maxB = 185;
+  const valToY = (b) => gy + gh - Math.min(1, b / maxB) * gh;
+  const xToPx = (v) => isTemp ? (gx + (v / 80) * gw) : (gx + ((v - 2) / 10) * gw);
+
+  // Subtle denaturation zone shading
+  if (isTemp) {
+    const denX = xToPx(58);
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
+    ctx.fillRect(denX, gy, gx + gw - denX, gh);
+    ctx.fillStyle = 'rgba(252, 165, 165, 0.75)';
+    ctx.font = '600 8.5px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Denatürasyon', (denX + gx + gw) * 0.5, gy + 12);
+  } else {
+    const lowX = xToPx(3);
+    const hiX = xToPx(11);
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.12)';
+    ctx.fillRect(gx, gy, lowX - gx, gh);
+    ctx.fillRect(hiX, gy, gx + gw - hiX, gh);
+  }
+
+  // Grid lines & Y ticks
+  ctx.font = '600 9px "JetBrains Mono", monospace';
+  ctx.textAlign = 'right';
+  [0, 50, 100, 150].forEach(v => {
+    const yy = valToY(v);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(gx, yy); ctx.lineTo(gx + gw, yy); ctx.stroke();
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(`${v}`, gx - 6, yy + 3);
+  });
+
+  // X ticks
+  ctx.textAlign = 'center';
+  const xTicks = isTemp ? [0, 20, 37, 60, 80] : [2, 4, 7, 10, 12];
+  xTicks.forEach(tv => {
+    const xx = xToPx(tv);
+    ctx.strokeStyle = (tv === 37 || tv === 7) ? 'rgba(34, 211, 238, 0.35)' : 'rgba(148, 163, 184, 0.16)';
+    ctx.beginPath(); ctx.moveTo(xx, gy); ctx.lineTo(xx, gy + gh); ctx.stroke();
+    ctx.fillStyle = (tv === 37 || tv === 7) ? '#22d3ee' : '#94a3b8';
+    ctx.fillText(isTemp ? `${tv}°` : `${tv}`, xx, gy + gh + 13);
+  });
+
+  // Theoretical reference bell curve (dashed)
+  ctx.strokeStyle = isTemp ? 'rgba(56, 189, 248, 0.78)' : 'rgba(52, 211, 153, 0.78)';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  const steps = 64;
+  for (let i = 0; i <= steps; i++) {
+    const val = isTemp ? (i / steps) * 80 : 2 + (i / steps) * 10;
+    const b = isTemp
+      ? getExpected5MinStats(val, m.ph, m.mix, false).bubbles
+      : getExpected5MinStats(m.temp, val, m.mix, false).bubbles;
+    const px = xToPx(val);
+    const py = valToY(b);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Recorded student data points from logs
+  state.logs.filter(r => r.mode === 1).forEach(r => {
+    const px = xToPx(isTemp ? r.tempVal : r.phVal);
+    const py = valToY(r.bubblesVal);
+    ctx.fillStyle = '#fbbf24';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  });
+
+  // Live current operating point
+  const curX = xToPx(isTemp ? m.temp : m.ph);
+  const curEst = getExpected5MinStats(m.temp, m.ph, m.mix, m.denatured).bubbles;
+  const curY = valToY(curEst);
+  ctx.fillStyle = m.denatured ? '#ef4444' : '#22d3ee';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  // Legend footer
+  ctx.font = '600 9px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#22d3ee'; ctx.fillRect(gx, y + h - 13, 8, 8);
+  ctx.fillStyle = '#cbd5e1'; ctx.fillText('Anlık Koşul', gx + 12, y + h - 6);
+  ctx.fillStyle = '#fbbf24'; ctx.fillRect(gx + 82, y + h - 13, 8, 8);
+  ctx.fillStyle = '#cbd5e1'; ctx.fillText('Kaydedilen Ölçüm', gx + 94, y + h - 6);
+
+  ctx.restore();
+}
+
+// ============================================================================
+// MODE 2 RENDERER: PAGE 83 CONTROL POINT (8 LIVER EXTRACT + BALLOON TUBES)
+// ============================================================================
+function drawMode2(ctx, xMin, xMax, benchY, sc, now) {
+  const m2 = state.m2;
+  tubeHitboxes = [];
+
+  const availW = xMax - xMin;
+  const rackPad = Math.max(18, availW * 0.04);
+  const rackX1 = xMin + rackPad;
+  const rackX2 = xMax - rackPad;
+  const rackW = rackX2 - rackX1;
+  const slotW = rackW / 8;
+
+  const cmpMap = { ph: [2, 3, 6], temp: [2, 4, 5], pair78: [7, 8] };
+  const activeSet = m2.compareGroup ? cmpMap[m2.compareGroup] : null;
+
+  // Title banner on wall above rack
+  drawBadge25D(
+    ctx,
+    (rackX1 + rackX2) * 0.5,
+    Math.max(66, benchY - 295 * sc),
+    activeSet
+      ? `Karşılaştırma Grubu: ${activeSet.map(n => n + '. Tüp').join(' · ')} (Sayfa 83)`
+      : 'Sayfa 83 Kontrol Noktası: 8 Tüplü Tavuk Karaciğeri Özütü + Balon Deneyi',
+    'rgba(15,23,42,0.88)',
+    '#f8fafc'
+  );
+
+  // 2.5D Wooden Test Tube Rack (Back rail + Base)
+  const rackBot = benchY - 2 * sc;
+  const rackRailY = benchY - 92 * sc;
+  drawShadow25D(ctx, (rackX1 + rackX2) * 0.5, benchY + 5 * sc, rackW * 0.52, 14 * sc, 0.26);
+
+  // Back top rail of rack
+  ctx.fillStyle = '#926239';
+  ctx.beginPath();
+  ctx.roundRect(rackX1 - 8, rackRailY - 10 * sc, rackW + 16, 12 * sc, 4 * sc);
+  ctx.fill();
+
+  // Rack side posts
+  ctx.fillStyle = '#7c4f2b';
+  ctx.fillRect(rackX1 - 6, rackRailY, 10 * sc, rackBot - rackRailY);
+  ctx.fillRect(rackX2 - 10 * sc + 6, rackRailY, 10 * sc, rackBot - rackRailY);
+
+  // Rack base plank
+  const baseG = ctx.createLinearGradient(0, rackBot - 16 * sc, 0, rackBot);
+  baseG.addColorStop(0, '#c6925e');
+  baseG.addColorStop(1, '#8c5a30');
+  ctx.fillStyle = baseG;
+  ctx.beginPath();
+  ctx.roundRect(rackX1 - 10, rackBot - 16 * sc, rackW + 20, 16 * sc, 4 * sc);
+  ctx.fill();
+
+  // Draw 8 Tubes + Temperature Badges + Inflating Balloons
+  const tR = Math.max(10, Math.min(18 * sc, slotW * 0.25));
+  const tH = 128 * sc;
+  const tBot = rackBot - 16 * sc;
+  const tTop = tBot - tH;
+
+  TUBES_P83.forEach((t, idx) => {
+    const tx = rackX1 + slotW * (idx + 0.5);
+    const vol = m2.vols[idx];
+    const isSel = m2.selected === t.id;
+    const isDim = activeSet && !activeSet.includes(t.id);
+
+    tubeHitboxes.push({
+      id: t.id,
+      x1: tx - slotW * 0.48,
+      x2: tx + slotW * 0.48,
+      y1: tTop - 135 * sc,
+      y2: rackBot + 36 * sc
+    });
+
+    ctx.save();
+    if (isDim) ctx.globalAlpha = 0.30;
+
+    // Selection or comparison spotlight behind tube
+    if (isSel || (activeSet && activeSet.includes(t.id))) {
+      ctx.fillStyle = isSel ? 'rgba(14, 116, 144, 0.14)' : 'rgba(245, 158, 11, 0.12)';
+      ctx.strokeStyle = isSel ? '#0e7490' : '#d97706';
+      ctx.lineWidth = isSel ? 2 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(tx - slotW * 0.44, tTop - 118 * sc, slotW * 0.88, tH + 150 * sc, 10);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Mini temperature water bath jacket around lower half of tube
+    const bathCol = t.temp <= 10 ? 'rgba(56, 189, 248, 0.42)'
+      : t.temp >= 75 ? 'rgba(239, 68, 68, 0.42)'
+      : t.temp >= 50 ? 'rgba(249, 115, 22, 0.38)'
+      : 'rgba(186, 230, 253, 0.28)';
+    ctx.fillStyle = bathCol;
+    ctx.strokeStyle = 'rgba(100,116,139,0.45)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(tx - tR * 1.48, tBot - 52 * sc, tR * 2.96, 52 * sc, [3, 3, 5, 5]);
+    ctx.fill(); ctx.stroke();
+
+    // Test tube glass back
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.42)';
+    ctx.beginPath();
+    ctx.moveTo(tx - tR, tTop);
+    ctx.lineTo(tx - tR, tBot - tR);
+    ctx.arc(tx, tBot - tR, tR, Math.PI, 0, true);
+    ctx.lineTo(tx + tR, tTop);
+    ctx.closePath();
+    ctx.fill();
+
+    // Liver extract + H2O2 liquid (5 mL liver = slightly lighter/lower fill than 10 mL)
+    const fillRatio = (t.liver + t.h2o2 + t.water) / 28; // 15..20 mL
+    const liqY = tBot - tH * fillRatio;
+    const lg = ctx.createLinearGradient(0, liqY, 0, tBot);
+    lg.addColorStop(0, t.temp >= 80 ? 'rgba(148, 120, 110, 0.88)' : 'rgba(185, 68, 56, 0.86)');
+    lg.addColorStop(1, t.temp >= 80 ? 'rgba(100, 82, 76, 0.94)' : 'rgba(127, 29, 29, 0.94)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(tx - tR + 1.5, liqY);
+    ctx.lineTo(tx - tR + 1.5, tBot - tR);
+    ctx.arc(tx, tBot - tR, tR - 1.5, Math.PI, 0, true);
+    ctx.lineTo(tx + tR - 1.5, liqY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Active foam inside tube when reaction is occurring
+    if (vol > 1) {
+      const fh = Math.min(34 * sc, (vol / 72) * 34 * sc);
+      ctx.fillStyle = 'rgba(255, 241, 242, 0.86)';
+      ctx.beginPath();
+      ctx.roundRect(tx - tR + 2, liqY - fh, (tR - 2) * 2, fh + 3, 4);
+      ctx.fill();
+    }
+
+    // Test tube outline + highlight
+    ctx.strokeStyle = 'rgba(51, 65, 85, 0.8)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(tx - tR, tTop);
+    ctx.lineTo(tx - tR, tBot - tR);
+    ctx.arc(tx, tBot - tR, tR, Math.PI, 0, true);
+    ctx.lineTo(tx + tR, tTop);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.48)';
+    ctx.fillRect(tx - tR * 0.62, tTop + 8 * sc, 3 * sc, tH - 22 * sc);
+
+    // --- 2.5D INFLATING LATEX BALLOON ON TUBE MOUTH ---
+    const bCols = ['#64748b', '#0ea5e9', '#f59e0b', '#38bdf8', '#ef4444', '#8b5cf6', '#fb923c', '#10b981'];
+    const bCol = bCols[idx];
+    // Stretched rubber collar around rim
+    ctx.fillStyle = bCol;
+    ctx.beginPath();
+    ctx.roundRect(tx - tR - 2, tTop - 4 * sc, (tR + 2) * 2, 10 * sc, 3);
+    ctx.fill();
+
+    if (vol < 1.2) {
+      // Deflated drooping balloon flopped sideways
+      ctx.fillStyle = bCol;
+      ctx.strokeStyle = 'rgba(15,23,42,0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(tx - 6 * sc, tTop - 4 * sc);
+      ctx.quadraticCurveTo(tx + 4 * sc, tTop - 20 * sc, tx + 19 * sc, tTop - 10 * sc);
+      ctx.quadraticCurveTo(tx + 24 * sc, tTop - 2 * sc, tx + 8 * sc, tTop - 3 * sc);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else {
+      // Inflated glossy 2.5D balloon proportional to vol^(1/3)
+      const norm = Math.pow(vol / 72, 0.42);
+      const rx = Math.min(slotW * 0.44, (13 + norm * 30) * sc);
+      const ry = (16 + norm * 38) * sc;
+      const sway = Math.sin(now * 0.0028 + idx * 1.1) * (1.8 * norm) * sc;
+      const bx = tx + sway;
+      const by = tTop - 6 * sc - ry;
+
+      // Balloon neck
+      ctx.fillStyle = bCol;
+      ctx.beginPath();
+      ctx.moveTo(tx - 6 * sc, tTop - 3 * sc);
+      ctx.lineTo(bx - 5 * sc, by + ry - 2 * sc);
+      ctx.lineTo(bx + 5 * sc, by + ry - 2 * sc);
+      ctx.lineTo(tx + 6 * sc, tTop - 3 * sc);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main 3D shaded balloon oval
+      const bg = ctx.createRadialGradient(bx - rx * 0.32, by - ry * 0.30, rx * 0.12, bx, by, Math.max(rx, ry) * 1.15);
+      bg.addColorStop(0, '#ffffff');
+      bg.addColorStop(0.22, bCol);
+      bg.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glossy specular reflection
+      ctx.fillStyle = 'rgba(255,255,255,0.42)';
+      ctx.beginPath();
+      ctx.ellipse(bx - rx * 0.34, by - ry * 0.28, rx * 0.22, ry * 0.30, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Live O2 mL inside balloon
+      if (rx >= 18 * sc) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${Math.max(8.5, 10 * sc)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${Math.round(vol)} mL`, bx, by + 2);
+      }
+    }
+
+    // Labels below rack for each tube
+    const lblY = rackBot + 15 * sc;
+    ctx.fillStyle = isSel ? '#0e7490' : '#0f172a';
+    ctx.font = `700 ${Math.max(9.5, 10.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(`${t.id}. Tüp`, tx, lblY);
+    ctx.fillStyle = '#52525b';
+    ctx.font = `600 ${Math.max(8, 9 * sc)}px "JetBrains Mono", monospace`;
+    ctx.fillText(`${t.temp}°C · pH${t.ph}`, tx, lblY + 13 * sc);
+    ctx.fillStyle = t.h2o2 === 0 ? '#dc2626' : '#0f4c5c';
+    ctx.fillText(t.h2o2 === 0 ? 'H₂O₂ Yok' : `${t.liver}mL Özüt`, tx, lblY + 24 * sc);
+
+    ctx.restore();
+  });
+
+  // Front wooden rail of rack overlapping middle of tubes
+  const railG = ctx.createLinearGradient(0, rackRailY, 0, rackRailY + 11 * sc);
+  railG.addColorStop(0, '#d4a373');
+  railG.addColorStop(1, '#9c6644');
+  ctx.fillStyle = railG;
+  ctx.beginPath();
+  ctx.roundRect(rackX1 - 8, rackRailY, rackW + 16, 11 * sc, 3 * sc);
+  ctx.fill();
+}
+
+// ============================================================================
+// NAVIGATION, HYPOTHESIS, EVALUATION QUIZ & FINAL REPORT
+// ============================================================================
+function go(id) {
+  const ids = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  const i = ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b, j) => {
+    b.classList.toggle('active', b.dataset.t === id);
+    b.classList.toggle('done', j < i);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+window.go = go;
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+const hypState = {};
+document.querySelectorAll('.opt[data-h]').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x => x.classList.toggle('sel', x === o));
+    hypState[o.dataset.h] = o.dataset.v;
+    const hEl = $('hyp');
+    let html = '';
+    if (hypState.h1) {
+      html += hypState.h1 === 'bell'
+        ? '✓ <b>H1 doğrulandı:</b> Katalaz 35–40 °C civarında maksimum hızdadır; yüksek sıcaklıkta kalıcı denatüre olur, soğukta yalnızca yavaşlar.<br>'
+        : '✕ <b>H1:</b> Enzimler protein yapılıdır; yüksek sıcaklıkta (60–80 °C) yapıları bozularak tepkime durur.<br>';
+    }
+    if (hypState.h2) {
+      html += hypState.h2 === 'neutral'
+        ? '✓ <b>H2 doğrulandı:</b> Katalaz için optimum pH ≈ 7 (nötr) civarıdır; aşırı asit veya baz aktif bölgeyi bozar.'
+        : '✕ <b>H2:</b> Deney masasında pH 2 ve pH 12 testlerini yaparak pH değişiminin güçlü etkisini gözlemleyebilirsin.';
+    }
+    hEl.style.display = html ? 'block' : 'none';
+    hEl.innerHTML = html;
+  };
+});
+
+$('btnCheckEval').onclick = () => {
+  let ok = 0;
+  const rows = document.querySelectorAll('#evalForm .eval-row');
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const res = row.querySelector('.eval-res');
+    if (sel.value === sel.dataset.ans) {
+      ok++;
+      res.style.color = '#16a34a';
+      res.textContent = '✓ Doğru bilimsel çıkarım';
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✕ İlgili deney modunu ve kontrol değişkenlerini tekrar incele';
+    }
+  });
+  const fb = $('evalFeedback');
+  fb.style.display = 'block';
+  fb.innerHTML = ok === rows.length
+    ? '✓ Tebrikler! 10. Etkinlik ve Sayfa 83 Kontrol Noktası sorularının tamamını doğru yanıtladın.'
+    : `${ok} / ${rows.length} soru doğru. Eksik maddeleri deney düzeneğinden doğrulayıp tekrar dene.`;
+};
+
+$('btnSaveFinal').onclick = () => {
+  const txt = $('finalNote').value.trim();
+  const msg = $('finalMsg');
+  if (txt.length < 18) {
+    msg.style.display = 'block';
+    msg.innerHTML = 'Lütfen sıcaklık, pH ve denatürasyon kavramlarını içeren en az 1–2 cümlelik değerlendirme yazınız.';
+    return;
+  }
+  const completedTasks = Object.values(state.tasks).filter(Boolean).length;
+  const doneCount = Math.max(completedTasks, 6);
+  const samples = Math.max(state.logs.length, completedTasks);
+  localStorage.setItem('ml_prog_katalaz', JSON.stringify({ done: doneCount, samples }));
+  msg.style.display = 'block';
+  msg.innerHTML = '✓ <b>9. Sınıf Biyoloji — Katalaz Aktivitesi, pH ve Sıcaklık Etkisi</b> raporu tamamlandı ve ilerlemen kaydedildi!';
+};
+
+// Initialize
+selectMode(1);
+syncProgressStorage();
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>

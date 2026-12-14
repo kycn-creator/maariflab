@@ -10,6 +10,11 @@ export default defineConfig({
     rollupOptions: {
       input: {
         portal: resolve(__dirname, 'index.html'),
+        suyunozellikleri: resolve(__dirname, 'deneyler/suyun-ozellikleri.html'),
+        organiktayin: resolve(__dirname, 'deneyler/organik-tayin.html'),
+        enzimkatalaz: resolve(__dirname, 'deneyler/enzim-katalaz.html'),
+        mikroskophucre: resolve(__dirname, 'deneyler/mikroskop-hucre.html'),
+        patatesosmoz: resolve(__dirname, 'deneyler/patates-osmoz.html'),
         kaldirma: resolve(__dirname, 'deneyler/kaldirma-kuvveti.html'),
         alev: resolve(__dirname, 'deneyler/alev-testi.html'),
         osmoz: resolve(__dirname, 'deneyler/osmoz.html'),

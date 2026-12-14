@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Difüzyon ve Ozmoz (Patates &amp; Seçici Geçirgen Zar)</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:255px}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.15s;white-space:nowrap}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;overflow:hidden;background:#e9e4da}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.35deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#0e7490;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#0f4c5c;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(14,116,144,.18);padding-bottom:6px;gap:8px}
+.ro-dots{display:flex;gap:4px;align-items:center;padding-right:42px}
+.ro-dot{width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:700;display:grid;place-items:center;background:#e7e5e4;color:#57534e;font-family:'JetBrains Mono',monospace;cursor:pointer;border:0;transition:.15s}
+.ro-dot.active{background:#0f172a;color:#fff}
+.ro-dot.done{background:#16a34a;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.84);border:1px dashed #cbbba0;border-radius:8px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917;font-variant-numeric:tabular-nums}
+.tile b em{font-size:10px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.3px;color:#334155;text-align:center;padding:7px 8px;border-radius:6px;background:#ecfeff;border:1px solid #a5f3fc;border-left:3.5px solid #0e7490;line-height:1.45}
+.eq b{color:#0f172a}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:12.5px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+/* ---------- Alt Kontrol Paneli: 2 Mod Sekmesi + Kontroller ---------- */
+#dock{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 13px;display:flex;flex-direction:column;gap:9px;
+  max-width:calc(100% - 28px);min-width:min(680px, calc(100% - 28px));width:min(840px, calc(100% - 28px));
+}
+.station-tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;
+  border-bottom:1px solid var(--line);
+}
+.station-tabs::-webkit-scrollbar{display:none}
+.stab{
+  border:1px solid var(--line);background:var(--sub);color:var(--txt);
+  padding:6px 12px;border-radius:8px;font-size:11.8px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  transition:.16s;flex:1 0 auto;justify-content:center;
+}
+.stab:hover{background:#eae6dd}
+.stab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stab .num{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(15,23,42,.08);color:#334155}
+.stab.active .num{background:rgba(255,255,255,.18);color:#fff}
+.stab .chk{width:15px;height:15px;border-radius:50%;display:none;place-items:center;background:#16a34a;color:#fff;font-size:9px;font-weight:800}
+.stab.done .chk{display:grid}
+
+#dock .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl-area{flex:1;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;min-width:260px}
+.grp{flex:1;min-width:150px}
+.grp.wide{flex:1.5;min-width:210px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px;gap:6px}
+.grp label b{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:11.5px;text-transform:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 9px;border-radius:8px;font-size:11.8px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.14s}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.chip.act{border-color:#0f172a;background:#0f172a;color:#fff}
+.chip.act:hover{background:#1e293b}
+.chip.warn{border-color:#d97706;background:#fffbeb;color:#b45309}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px;color:#fff;cursor:pointer;background:#0e7490;white-space:nowrap;flex-shrink:0}
+.rec:hover{background:#0c5f75}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100%";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.5px;line-height:1.6;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 10px;font-weight:700}
+h3{font-size:13px;font-weight:700;margin:14px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46;font-weight:600}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.8px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea, select.tbl-sel{
+  width:100%;padding:7px 9px;background:#fff;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12.5px;
+}
+textarea{margin-top:7px;min-height:74px;resize:vertical}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:11.2px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter,sans-serif;font-weight:700;color:var(--mut);font-size:10px;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 4px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:12.5px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0}
+.st-box{border-left:3.5px solid #0e7490;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 12px;margin-bottom:10px}
+.st-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0e7490;font-weight:700;margin-bottom:4px}
+.eval-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.eval-row label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.eval-res{font-size:11.5px;margin-top:4px;font-weight:600}
+.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.chk-pill{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:600;color:#52525b}
+.chk-pill.done{border-color:#86efac;background:#f0fdf4;color:#15803d}
+.chk-pill i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.legend-note{font-size:11px;color:#57534e;margin-top:6px;background:#fafaf9;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+@media (max-width:768px){
+  .ctx{grid-template-columns:1fr}
+  .chk-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="/logo.svg" alt="MaarifLab">
+    <span class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>Maarif<em>Lab</em></b></span>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="suyun-ozellikleri.html">Biyoloji · Suyun Özellikleri (6 Deney · 9. Sınıf)</option>
+    <option value="organik-tayin.html">Biyoloji · Organik Moleküllerin Tayini (9. Sınıf)</option>
+    <option value="enzim-katalaz.html">Biyoloji · Katalaz Enzimi: Sıcaklık &amp; pH (9. Sınıf)</option>
+    <option value="mikroskop-hucre.html">Biyoloji · Işık Mikroskobu: Prokaryot &amp; Ökaryot (9. Sınıf)</option>
+    <option value="patates-osmoz.html" selected>Biyoloji · Difüzyon ve Ozmoz: Patates &amp; Zar (9. Sınıf)</option>
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: U-Borusu Osmoz (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="egik-atis.html">Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">Kimya · Modern Atom &amp; Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">Biyoloji · Sinir Sistemi &amp; İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <div class="steps" id="steps">
+    <button class="active" data-t="p1"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Değerlendirme</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="readout" class="float">
+      <div class="ro-title">
+        <span id="roModeTitle">I. Patates &amp; Terazi</span>
+        <div class="ro-dots" id="roDots">
+          <button class="ro-dot active" data-chk="capA" title="Kap A · Saf Su (%0 Hipotonik)">A</button>
+          <button class="ro-dot" data-chk="capB" title="Kap B · İzotonik (%0.9 Tuz)">B</button>
+          <button class="ro-dot" data-chk="capC" title="Kap C · Tuzlu Su (Hipertonik)">C</button>
+          <button class="ro-dot" data-chk="funnel" title="Sayfa 123 · Beher &amp; Huni Düzeneği">H</button>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small id="k1">Seçili Kap</small><b id="v1">Kap A <em>%0.0</em></b></div>
+        <div class="tile"><small id="k2">Bekletme Süresi</small><b id="v2">0 <em>dk</em></b></div>
+        <div class="tile"><small id="k3">Patates Kütlesi</small><b id="v3">10.00 <em>g</em></b></div>
+        <div class="tile"><small id="k4">Sertlik (1–5)</small><b id="v4">2 · Sert</b></div>
+      </div>
+      <div class="eq" id="roEq">
+        <b>Ozmoz:</b> Su, az yoğun (hipotonik) ortamdan çok yoğun (hipertonik) ortama seçici geçirgen zardan geçer
+      </div>
+    </div>
+
+    <div id="toast" class="float">I. Mod: Süreyi ilerletin, Kap A/B/C seçip patates şeridini dijital hassas terazide tartarak veriyi kaydedin.</div>
+    <div id="hint" class="float">Kaplara veya hassas teraziye tıklayarak patatesi tartabilirsiniz</div>
+
+    <div id="dock" class="float">
+      <div class="station-tabs" id="modeTabs" role="tablist" aria-label="Deney Bölümleri">
+        <button class="stab active" data-mode="1"><span class="num">I</span>Patates &amp; Hassas Terazi (s. 121–122) <span class="chk">✓</span></button>
+        <button class="stab" data-mode="2"><span class="num">II</span>Beher &amp; Huni Seçici Zar (s. 123) <span class="chk">✓</span></button>
+      </div>
+      <div class="row">
+        <div class="ctl-area" id="modeControls"></div>
+        <button class="rec" id="btnRecord">+ Tartımı Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- ADIM 1: BAĞLAM -->
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam · 9. Sınıf Biyoloji · 2. Tema (s. 120–123)</div>
+      <h2>3. Etkinlik: Difüzyon ve Ozmoz</h2>
+      <div class="card hl">
+        <b>Salataya Tuz Döküldüğünde Neden Sulanır?</b> Tuz, sebze hücrelerinin dışında yüksek derişimli (<b>hipertonik</b>) bir ortam oluşturur. Su molekülleri, hücre zarının seçici geçirgen yapısından geçerek az yoğun (hipotonik) hücre içinden çok yoğun (hipertonik) dış ortama doğru <b>ozmoz</b> ile çıkar. Benzer şekilde tuzlanarak bekletilen soğan su kaybederek yumuşarken, saf suda bekletilen patates su alarak şişer ve sertleşir.
+      </div>
+      <h3>Araştırma Sorusu</h3>
+      <div class="card">Hipotonik (%0 saf su), izotonik (%0.9 tuz) ve hipertonik (%5–%25 tuz) ortamlarda farklı sürelerde bekletilen soyulmuş patateslerin <b>ağırlığında</b> ve <b>dokusal sertliğinde</b> nasıl değişimler oluşur? Seçici geçirgen zarla ayrılmış şeker çözeltilerinde sıvı seviyesi nasıl değişir?</div>
+      <h3>Araç Gereç ve Malzemeler (Sayfa 121 &amp; 123)</h3>
+      <div class="card">
+        <ul>
+          <li><b>Patates Deneyi:</b> Soyulmuş özdeş patates şeritleri (10.00 g), saf su, sofra tuzu (NaCl), 3 şeffaf kap (beher), <b>dijital hassas terazi</b> (0.01 g hassasiyet).</li>
+          <li><b>Kontrol Noktası (s. 123):</b> %5 şeker çözeltili 3 beher, %2 · %20 · %50 şeker çözeltili 3 ters huni ve ağızlarına gerili <b>seçici geçirgen (yarı geçirgen) zar</b>.</li>
+        </ul>
+      </div>
+      <h3>Anahtar Kavramlar</h3>
+      <div class="pills">
+        <span class="pill">Pasif Taşıma</span>
+        <span class="pill">Difüzyon</span>
+        <span class="pill">Ozmoz</span>
+        <span class="pill">Hipotonik</span>
+        <span class="pill">İzotonik (%0.9)</span>
+        <span class="pill">Hipertonik</span>
+        <span class="pill">Turgor Basıncı</span>
+        <span class="pill">Plazmoliz</span>
+        <span class="pill">Seçici Geçirgen Zar</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('p2')">Hipotez &amp; Değişkenlere Geç →</button>
+    </div>
+
+    <!-- ADIM 2: HİPOTEZ -->
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez &amp; Değişkenler (Sayfa 121–122)</div>
+      <h2>Deney Öncesi Tahminini Oluştur</h2>
+      <p class="muted">Ders kitabındaki 3. Etkinlik ve Sayfa 123 Kontrol Noktası için beklediğin bilimsel sonuçları seç:</p>
+
+      <h3>H1. Farklı Tuz Derişimlerinde Patates Kütlesi ve Sertliği</h3>
+      <div class="opt" data-h="h1" data-v="osm">Saf suda (hipotonik) patates içine su alarak ağırlaşır ve turgor ile sertleşir; %0.9 tuzda (izotonik) kütlesi sabit kalır; yoğun tuzlu suda (hipertonik) su kaybederek hafifler ve plazmoliz ile yumuşar.</div>
+      <div class="opt" data-h="h1" data-v="rev">Tuzlu sudaki patates çok fazla su emerek ağırlaşıp sertleşir; saf sudaki patates ise su kaybederek büzüşür.</div>
+
+      <h3>H2. Sayfa 123: %5 Şekerli Beherlerde A (%2), B (%20), C (%50) Hunileri</h3>
+      <div class="opt" data-h="h2" data-v="fun">Seçici geçirgen zardan yalnızca su geçer: A hunisinde (%2 &lt; %5) sıvı seviyesi alçalır; B (%20) yükselir; C (%50) en yüksek ozmotik fark nedeniyle en fazla yükselir.</div>
+      <div class="opt" data-h="h2" data-v="eq">Şeker molekülleri zardan serbestçe geçtiği için A, B ve C hunilerinin tamamında sıvı seviyesi hiç değişmez.</div>
+
+      <div id="hyp" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <h3>Deneysel Değişkenler (Sayfa 122 · Madde 4 &amp; 8)</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#fef3c7;color:#92400e">BAĞIMSIZ</span><div>Ortamın tuz derişimi (%) ve patatesin bekletilme süresi (dk) — Mod II'de huni/beher şeker derişimi</div></div>
+        <div class="var"><span style="background:#dbeafe;color:#1e40af">BAĞIMLI</span><div>Patateslerin ağırlıkları (g) ve doku sertlik derecesi (1–5) — Mod II'de hunideki sıvı yüksekliği (Δh)</div></div>
+        <div class="var"><span style="background:#dcfce7;color:#166534">KONTROL</span><div>Taze soyulmuş özdeş patates şeritleri (10.00 g), taze çözeltiler, eşit hacim (150 mL), sabit sıcaklık (22 °C)</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p1')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p3')">Deney Masasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: UYGULAMA VE VERİ TABLOSU -->
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Uygulama &amp; Deney Sonuç Tablosu (s. 122–123)</div>
+      <h2 id="p3Title">Mod I · Patates &amp; Hassas Terazi</h2>
+      <div class="st-box">
+        <div class="st-meta" id="p3Meta">Malzemeler: Patates, saf su, sofra tuzu, 3 şeffaf kap, hassas terazi</div>
+        <p id="p3Steps" style="font-size:12.6px;color:#1e293b;margin:0"></p>
+      </div>
+
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button class="chip on" data-jump-mode="1" style="flex:1">Mod I · Patates &amp; Terazi</button>
+        <button class="chip" data-jump-mode="2" style="flex:1">Mod II · Beher &amp; Huni (s.123)</button>
+      </div>
+
+      <h3>Deney Görevleri (<span id="doneCount">0</span> / 4 Tamamlandı)</h3>
+      <div class="chk-grid" id="chkGrid">
+        <div class="chk-pill" data-task="capA"><span>Kap A (%0 Saf Su)</span><i>Bekliyor</i></div>
+        <div class="chk-pill" data-task="capB"><span>Kap B (%0.9 İzotonik)</span><i>Bekliyor</i></div>
+        <div class="chk-pill" data-task="capC"><span>Kap C (Hipertonik)</span><i>Bekliyor</i></div>
+        <div class="chk-pill" data-task="funnel"><span>Beher &amp; Huni (s.123)</span><i>Bekliyor</i></div>
+      </div>
+
+      <h3>Sayfa 122 · Patates Deney Sonuç Tablosu</h3>
+      <div id="obsWrap">
+        <div class="empty">Bekletme süresini ilerletip <b>Terazide Tart</b> ve <b>+ Tartımı Kaydet</b> butonuna basarak her ortamın kütlesini ve sertlik derecesini kaydet.</div>
+      </div>
+      <div class="legend-note">
+        <b>*Sertlik derecesi (MEB s. 122):</b> 1. Çok sert, 2. Sert, 3. Orta, 4. Yumuşak, 5. Çok yumuşak
+      </div>
+
+      <div id="funnelLogWrap" style="display:none;margin-top:11px">
+        <h3>Sayfa 123 · Beher &amp; Huni Gözlem Kaydı</h3>
+        <div style="border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden">
+          <table>
+            <thead><tr><th>Huni</th><th>Huni %</th><th>Beher %</th><th>Δh</th><th>Sonuç</th></tr></thead>
+            <tbody id="funnelLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="p3Note" class="card hl" style="display:none;margin-top:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p2')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p4')">Analiz &amp; Kontrol Noktasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: ANALİZ & SAYFA 123 KONTROL NOKTASI -->
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Analiz &amp; Sayfa 123 Kontrol Noktası</div>
+      <h2>Verileri Yorumla ve Soruları Yanıtla</h2>
+      <p class="muted">Patates deneyi (Madde 11) ve Sayfa 123 Beher–Huni seçici geçirgen zar sorularını deney sonuçlarına göre yanıtla:</p>
+
+      <div id="evalForm" style="margin-top:8px">
+        <div class="eval-row">
+          <label>1. Saf su (%0) kabındaki patatesin kütlesinin artıp "1. Çok sert" hâle gelmesinin nedeni nedir?</label>
+          <select class="tbl-sel" data-ans="hipo_turgor">
+            <option value="">Seçiniz…</option>
+            <option value="hipo_turgor">Ortam hipotoniktir; su ozmozla patates hücrelerine girerek kofulu şişirir (turgor basıncı artar).</option>
+            <option value="hiper_plaz">Ortam hipertoniktir; hücreler su kaybederek büzüşür (plazmoliz).</option>
+            <option value="izo_denge">Ortam izotoniktir; hücreye net su girişi olmaz.</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>2. Tuzlu su (%20) kabındaki patatesin hafiflemesi ve yumuşaması nasıl açıklanır?</label>
+          <select class="tbl-sel" data-ans="hiper_plaz">
+            <option value="">Seçiniz…</option>
+            <option value="hipo_turgor">Turgor basıncı arttığı için hücre duvarı genişlemiştir.</option>
+            <option value="hiper_plaz">Ortam hipertoniktir; su ozmozla hücre dışına çıkar, zar çeperden ayrılır (plazmoliz).</option>
+            <option value="aktif">Patates hücreleri ATP harcayarak aktif taşıma ile su üretmiştir.</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>3. Sayfa 123 Kontrol Noktası — Deney düzeneğindeki bağımsız ve bağımlı değişkenler hangileridir?</label>
+          <select class="tbl-sel" data-ans="var_ok">
+            <option value="">Seçiniz…</option>
+            <option value="var_ok">Bağımsız: Hunilerdeki şeker derişimi (%2, %20, %50) · Bağımlı: Huni borusundaki sıvı yüksekliği</option>
+            <option value="var_no1">Bağımsız: Beher sayısı · Bağımlı: Yarı geçirgen zarın kalınlığı</option>
+            <option value="var_no2">Bağımsız: Sıvı yüksekliği · Bağımlı: Beherlerdeki %5 şeker derişimi</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>4. A Hunisi (Huni %2 şeker, Beher %5 şeker): Sıvı yüksekliği nasıl değişir?</label>
+          <select class="tbl-sel" data-ans="a_down">
+            <option value="">Seçiniz…</option>
+            <option value="a_up">Artar — su beherden huniye geçer.</option>
+            <option value="a_down">Azalır — huni içi az yoğun olduğundan su ozmozla huniden %5'lik behere geçer.</option>
+            <option value="a_same">Değişmez — başlangıç hacimleri eşittir.</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row" style="border-bottom:none">
+          <label>5. B (%20) ve C (%50) Hunileri (%5 şekerli beherlerde): Hangisinde sıvı daha çok yükselir?</label>
+          <select class="tbl-sel" data-ans="c_most">
+            <option value="">Seçiniz…</option>
+            <option value="b_most">B hunisinde daha çok yükselir, çünkü %20'lik çözelti daha akışkandır.</option>
+            <option value="c_most">Her ikisinde de yükselir; C hunisi (%50) en yüksek derişim farkına (ozmotik basınca) sahip olduğu için en fazla C yükselir.</option>
+            <option value="both_down">Her ikisinde de su behere geçer ve sıvı seviyesi alçalır.</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+      </div>
+
+      <button class="btn acc" style="width:100%;margin-top:8px" id="btnCheckEval">Yanıtları Kontrol Et</button>
+      <div id="evalFeedback" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p3')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p5')">Günlük Hayat &amp; Rapora Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: GÜNLÜK HAYAT & RAPOR -->
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Değerlendirme &amp; Günlük Hayat (Sayfa 123)</div>
+      <h2>Difüzyon ve Ozmozun Yaşamdaki Örnekleri</h2>
+      <div class="ctx">
+        <div class="card"><b>Diyaliz Makinesi</b><div class="muted">Böbrek yetmezliğinde kan, seçici geçirgen zardan geçerken üre ve fazla iyonlar difüzyonla diyaliz sıvısına geçip temizlenir.</div></div>
+        <div class="card"><b>Sebzelerin Buruşması</b><div class="muted">Kuru ortamda veya tuzlanan salatada bitki hücreleri su kaybeder (plazmoliz), yaprak ve dokular pörsür; suya konunca deplazmolizle canlanır.</div></div>
+        <div class="card"><b>Çiçek Kokusu &amp; Çay</b><div class="muted">Koku ve çay pigmenti molekülleri yüksek derişimden düşük derişime ATP harcamadan basit difüzyonla yayılır.</div></div>
+        <div class="card"><b>Fizyolojik Serum (%0.9)</b><div class="muted">Kan plazmasıyla izotonik olan %0.9 NaCl çözeltisi, damardan verildiğinde alyuvarların büzüşmesini veya patlamasını önler.</div></div>
+      </div>
+
+      <h3>Bilimsel Çıkarım Raporun (Sayfa 123 · Değerlendirme)</h3>
+      <p class="muted">Patates ve seçici geçirgen zar deneylerinden hareketle suyun farklı ortamlardaki yer değiştirme yönünü ve günlük yaşamdan bir örneği (diyaliz, sebzelerin buruşması veya çiçek kokusu) kısaca açıkla:</p>
+      <textarea id="finalNote" placeholder="Örneğin: Hipotonik saf suda patates ozmozla su alıp turgor kazanarak ağırlaştı; hipertonik tuzlu suda ise su kaybedip plazmolize uğradı. Günlük yaşamda diyaliz makinesi de seçici geçirgen zarla atıkların difüzyonla kandan ayrılmasını sağlar…"></textarea>
+      <button class="btn acc" style="width:100%" id="btnSaveFinal">Etkinlik Raporunu Tamamla ✓</button>
+      <div id="finalMsg" class="card hl" style="display:none;margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawGlassVesselBack25D,
+  drawLiquidBack25D,
+  drawLiquidFront25D,
+  drawGlassVesselFront25D,
+  drawCylinder25D,
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ============================================================================
+// SCIENTIFIC MODELS & EXPERIMENT STATE (MEB 9. Sınıf Biyoloji s. 116–123)
+// ============================================================================
+const INITIAL_MASS = 10.00; // g (taze soyulmuş özdeş patates şeridi)
+
+const MODE_INFO = {
+  1: {
+    roTitle: 'I. Patates & Terazi',
+    title: 'Mod I · Patates & Hassas Terazi (s. 121–122)',
+    meta: 'Malzemeler: Patates, saf su, sofra tuzu, 3 şeffaf kap, hassas terazi (0.01 g)',
+    steps: 'Soyulmuş özdeş 10.00 g patates şeritlerini saf su (%0), izotonik (%0.9) ve hipertonik tuzlu su (%5–%25) kaplarında bekletiniz. Bekletme süresini (0–45 dk) ilerletip her kaptaki patatesi dijital hassas terazide tartarak ağırlık ve sertlik değişimini tabloya kaydediniz.',
+    eq: '<b>Ozmoz:</b> Su, az yoğun (hipotonik) ortamdan çok yoğun (hipertonik) ortama seçici geçirgen zardan geçer',
+    hint: 'Kaplara veya hassas teraziye tıklayarak patatesi tartabilirsiniz',
+    recLabel: '+ Tartımı Kaydet'
+  },
+  2: {
+    roTitle: 'II. Beher & Huni',
+    title: 'Mod II · Beher & Huni Seçici Zar (s. 123)',
+    meta: 'Kontrol Noktası (s. 123): %5 şekerli 3 beher · A (%2), B (%20), C (%50) ters huniler · Yarı geçirgen zar',
+    steps: 'İçinde %5 şeker çözeltisi bulunan 3 behere ağızları seçici geçirgen zarla kapalı A (%2), B (%20) ve C (%50) ters hunileri daldırılmıştır. Ozmozu başlatıp her hunideki sıvı kolonu yüksekliğinin (Δh) nasıl değiştiğini gözlemleyiniz ve isterseniz derişimleri değiştirerek dengeyi test ediniz.',
+    eq: '<b>Sayfa 123:</b> Seçici geçirgen zar suya geçirgen, büyük şeker moleküllerine geçirimsizdir → Δh ∝ (C_huni − C_beher)',
+    hint: 'A, B veya C düzeneğine tıklayarak derişimlerini inceleyip değiştirebilirsiniz',
+    recLabel: '+ Huni Gözlemini Kaydet'
+  }
+};
+
+const state = {
+  mode: 1, // 1 = Potato & Precision Balance, 2 = Beaker & Funnel Membrane (p. 123)
+  tasks: { capA: false, capB: false, capC: false, funnel: false },
+  potatoLogs: [], // rows for p.122 table
+  funnelLogs: [], // rows for p.123 table
+
+  // Mode 1: Potato strips in 3 transparent beakers + 2.5D Digital Balance
+  m1: {
+    activeBeaker: 0, // 0 = A (0%), 1 = B (0.9%), 2 = C (adjustable hypertonic)
+    saltC: 20,       // % NaCl in Beaker C (5..25%)
+    minutes: 0,      // 0..45 dk
+    running: false,
+    onScale: false,  // true when activeBeaker strip is placed on balance pan
+    scaleAnim: 0,    // 0 (in beaker) .. 1 (resting on pan)
+    displayMass: 0,  // smoothly settles digital LCD reading
+    scaleBeakerIdx: 0,
+    drips: []
+  },
+
+  // Mode 2: Page 123 Beaker & Inverted Funnel with Selectively Permeable Membrane
+  m2: {
+    activeFunnel: 1, // 0 = A, 1 = B, 2 = C
+    beakerSugar: 5,  // % sugar in all 3 beakers (textbook default: %5)
+    funnels: [
+      { id: 'A', sugar: 2 },
+      { id: 'B', sugar: 20 },
+      { id: 'C', sugar: 50 }
+    ],
+    minutes: 0,      // 0..30 dk
+    running: false
+  }
+};
+
+// Compute potato physics for beaker idx (0, 1, 2) at given minutes and saltC
+function getPotatoMetrics(idx, mins = state.m1.minutes, saltC = state.m1.saltC) {
+  const conc = idx === 0 ? 0.0 : (idx === 1 ? 0.9 : saltC);
+  const t = Math.max(0, Math.min(45, mins));
+  let dm = 0;
+  if (idx === 0) {
+    // Hipotonik (%0 saf su): turgor, su girişi
+    dm = 1.88 * (1 - Math.exp(-t / 17.5));
+  } else if (idx === 1) {
+    // İzotonik (%0.9 tuz): dinamik denge
+    dm = Math.sin(t * 0.25) * 0.02 * (t > 0 ? 1 : 0);
+  } else {
+    // Hipertonik (%5..%25 tuz): plazmoliz, su çıkışı
+    const drive = Math.pow(Math.max(0, (conc - 0.9) / 19.1), 0.72);
+    dm = -2.62 * drive * (1 - Math.exp(-t / 15.5));
+  }
+  const mass = +(INITIAL_MASS + dm).toFixed(2);
+  const delta = +(mass - INITIAL_MASS).toFixed(2);
+  const pct = +((delta / INITIAL_MASS) * 100).toFixed(1);
+
+  // Stiffness scale verbatim from MEB p. 122:
+  // 1. Çok sert, 2. Sert, 3. Orta, 4. Yumuşak, 5. Çok yumuşak
+  let stiffNum = 2;
+  let stiffTxt = '2 · Sert';
+  if (delta >= 0.75) { stiffNum = 1; stiffTxt = '1 · Çok sert'; }
+  else if (delta >= -0.25) { stiffNum = 2; stiffTxt = '2 · Sert'; }
+  else if (delta >= -0.95) { stiffNum = 3; stiffTxt = '3 · Orta'; }
+  else if (delta >= -1.70) { stiffNum = 4; stiffTxt = '4 · Yumuşak'; }
+  else { stiffNum = 5; stiffTxt = '5 · Çok yumuşak'; }
+
+  const envType = idx === 0 ? 'Hipotonik' : (idx === 1 ? 'İzotonik' : 'Hipertonik');
+  const cellState = idx === 0
+    ? (t < 4 ? 'Normal' : 'Turgor')
+    : (idx === 1 ? 'Denge' : (t < 4 ? 'Normal' : 'Plazmoliz'));
+  const code = idx === 0 ? 'Kap A' : (idx === 1 ? 'Kap B' : 'Kap C');
+  const label = idx === 0 ? 'Saf Su (%0)' : (idx === 1 ? 'İzotonik (%0.9)' : `Tuzlu Su (%${conc})`);
+
+  // Normalized cellular swelling (-1 = severe plasmolysis, 0 = isotonic, +1 = full turgor)
+  const turgorIndex = Math.max(-1, Math.min(1, delta / 1.9));
+  return { idx, code, label, conc, mass, delta, pct, stiffNum, stiffTxt, envType, cellState, turgorIndex };
+}
+
+// Compute funnel liquid column height change Δh (cm) for Mode 2
+function getFunnelMetrics(idx, mins = state.m2.minutes) {
+  const f = state.m2.funnels[idx];
+  const cFun = f.sugar;
+  const cBek = state.m2.beakerSugar;
+  const diff = cFun - cBek;
+  const maxDh = Math.sign(diff) * Math.min(9.2, 1.35 * Math.pow(Math.abs(diff), 0.48));
+  const progress = 1 - Math.exp(-Math.max(0, mins) / 9.2);
+  const dh = +(maxDh * progress).toFixed(2);
+  const flowDir = Math.abs(diff) < 0.1
+    ? 'Denge (Net akış yok)'
+    : (diff > 0 ? 'Beher → Huni' : 'Huni → Beher');
+  const trend = Math.abs(diff) < 0.1
+    ? 'Sabit'
+    : (diff > 0 ? 'Yükselir' : 'Alçalır');
+  const eqReached = mins >= 26 || Math.abs(diff) < 0.1;
+  return { id: f.id, cFun, cBek, diff, dh, maxDh, flowDir, trend, eqReached };
+}
+
+function showToast(msg) {
+  $('toast').innerHTML = msg;
+}
+
+function saveProgress() {
+  const doneCount = Object.values(state.tasks).filter(Boolean).length;
+  const samples = state.potatoLogs.length + state.funnelLogs.length;
+  localStorage.setItem('ml_prog_patates', JSON.stringify({ done: doneCount, samples }));
+}
+
+function updateTaskBadges() {
+  const doneCount = Object.values(state.tasks).filter(Boolean).length;
+  $('doneCount').textContent = doneCount;
+
+  // Header readout dots
+  document.querySelectorAll('#roDots .ro-dot').forEach(dot => {
+    const key = dot.dataset.chk;
+    dot.classList.toggle('done', !!state.tasks[key]);
+    const isAct = (state.mode === 1 && ((key === 'capA' && state.m1.activeBeaker === 0) || (key === 'capB' && state.m1.activeBeaker === 1) || (key === 'capC' && state.m1.activeBeaker === 2)))
+      || (state.mode === 2 && key === 'funnel');
+    dot.classList.toggle('active', isAct);
+  });
+
+  // Mode tabs checkmarks
+  const m1Done = state.tasks.capA && state.tasks.capB && state.tasks.capC;
+  const m2Done = state.tasks.funnel;
+  document.querySelector('.stab[data-mode="1"]').classList.toggle('done', m1Done);
+  document.querySelector('.stab[data-mode="2"]').classList.toggle('done', m2Done);
+
+  // Panel 3 task pills
+  document.querySelectorAll('#chkGrid .chk-pill').forEach(pill => {
+    const k = pill.dataset.task;
+    const ok = !!state.tasks[k];
+    pill.classList.toggle('done', ok);
+    pill.querySelector('i').textContent = ok ? '✓ Kaydedildi' : 'Bekliyor';
+  });
+
+  const note = $('p3Note');
+  if (doneCount >= 4) {
+    note.style.display = 'block';
+    note.innerHTML = '✓ <b>4/4 deney görevi tamamlandı!</b> Şimdi <b>4. Adım (Analiz)</b> bölümüne geçip patates ve Sayfa 123 huni sorularını yanıtlayabilirsin.';
+  }
+}
+
+function updateMetrics() {
+  if (state.mode === 1) {
+    const m = getPotatoMetrics(state.m1.activeBeaker);
+    $('k1').textContent = 'Seçili Ortam';
+    $('v1').innerHTML = `${m.code} <em>%${m.conc.toFixed(m.conc === 0.9 ? 1 : 0)}</em>`;
+    $('k2').textContent = 'Bekletme Süresi';
+    $('v2').innerHTML = `${Math.round(state.m1.minutes)} <em>dk</em>`;
+    $('k3').textContent = state.m1.onScale ? 'Terazi Okuması' : 'Patates Kütlesi';
+    const sign = m.delta > 0 ? '+' : '';
+    const mCol = m.delta > 0.15 ? '#15803d' : (m.delta < -0.15 ? '#b45309' : '#1c1917');
+    $('v3').innerHTML = `<span style="color:${mCol}">${m.mass.toFixed(2)}</span> <em>g (${sign}${m.delta.toFixed(2)})</em>`;
+    $('k4').textContent = 'Sertlik · Durum';
+    $('v4').innerHTML = `${m.stiffNum} <em>${m.cellState}</em>`;
+  } else {
+    const fm = getFunnelMetrics(state.m2.activeFunnel);
+    $('k1').textContent = 'Seçili Düzenek';
+    $('v1').innerHTML = `Huni ${fm.id} <em>%${fm.cFun}</em>`;
+    $('k2').textContent = 'Beher · Süre';
+    $('v2').innerHTML = `%${fm.cBek} <em>· ${Math.round(state.m2.minutes)} dk</em>`;
+    $('k3').textContent = 'Sıvı Değişimi (Δh)';
+    const sign = fm.dh > 0 ? '+' : '';
+    const hCol = fm.dh > 0.1 ? '#0e7490' : (fm.dh < -0.1 ? '#dc2626' : '#1c1917');
+    $('v3').innerHTML = `<span style="color:${hCol}">${sign}${fm.dh.toFixed(1)}</span> <em>cm</em>`;
+    $('k4').textContent = 'Net Su Yönü';
+    $('v4').innerHTML = fm.flowDir.replace(' (Net akış yok)', '');
+  }
+  updateTaskBadges();
+}
+
+function selectMode(modeNum) {
+  state.mode = modeNum;
+  const info = MODE_INFO[modeNum];
+  $('roModeTitle').textContent = info.roTitle;
+  $('roEq').innerHTML = info.eq;
+  $('hint').textContent = info.hint;
+  $('p3Title').textContent = info.title;
+  $('p3Meta').textContent = info.meta;
+  $('p3Steps').textContent = info.steps;
+  $('btnRecord').textContent = info.recLabel;
+
+  document.querySelectorAll('#modeTabs .stab').forEach(b => b.classList.toggle('active', Number(b.dataset.mode) === modeNum));
+  document.querySelectorAll('[data-jump-mode]').forEach(b => b.classList.toggle('on', Number(b.dataset.jumpMode) === modeNum));
+
+  if (modeNum === 1) {
+    showToast('Mod I: Süreyi ilerletin, Kap A/B/C seçip patatesi hassas terazide tartarak deney tablosuna kaydedin.');
+  } else {
+    showToast('Mod II (Sayfa 123): %5 şekerli beherlerde A (%2), B (%20) ve C (%50) hunilerinin sıvı yüksekliğini izleyin.');
+  }
+  renderControls();
+  updateMetrics();
+}
+
+function renderControls() {
+  const host = $('modeControls');
+  if (state.mode === 1) {
+    const d = state.m1;
+    host.innerHTML = `
+      <div class="grp wide">
+        <label>Patates Kabı &amp; Dijital Terazi <b>${d.onScale ? 'Terazide' : 'Kap İçinde'}</b></label>
+        <div class="chips">
+          <button class="chip ${d.activeBeaker === 0 ? 'on' : ''}" id="m1CapA">Kap A · %0</button>
+          <button class="chip ${d.activeBeaker === 1 ? 'on' : ''}" id="m1CapB">Kap B · %0.9</button>
+          <button class="chip ${d.activeBeaker === 2 ? 'on' : ''}" id="m1CapC">Kap C · %${d.saltC}</button>
+          <button class="chip ${d.onScale ? 'warn' : 'act'}" id="m1Weigh">${d.onScale ? 'Kaba Geri Koy' : 'Terazide Tart'}</button>
+          <button class="chip ${d.running ? 'on' : ''}" id="m1Play">${d.running ? 'Duraklat' : 'Süreyi Başlat'}</button>
+          <button class="chip" id="m1Reset">Sıfırla</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Bekletme Süresi <b id="m1MinLbl">${Math.round(d.minutes)} dk</b></label>
+        <input type="range" id="m1Min" min="0" max="45" step="1" value="${Math.round(d.minutes)}">
+      </div>
+      <div class="grp">
+        <label>Kap C Tuz Derişimi <b id="m1SaltLbl">%${d.saltC}</b></label>
+        <input type="range" id="m1Salt" min="5" max="25" step="1" value="${d.saltC}">
+      </div>`;
+
+    const pickBeaker = (idx) => {
+      d.activeBeaker = idx;
+      if (d.onScale) {
+        d.scaleBeakerIdx = idx;
+        d.scaleAnim = 0.25;
+        d.displayMass = 0;
+      }
+      const m = getPotatoMetrics(idx);
+      showToast(`${m.code} (${m.label} · ${m.envType}) seçildi — kütle: <b>${m.mass.toFixed(2)} g</b> (${m.stiffTxt}).`);
+      renderControls();
+      updateMetrics();
+    };
+    $('m1CapA').onclick = () => pickBeaker(0);
+    $('m1CapB').onclick = () => pickBeaker(1);
+    $('m1CapC').onclick = () => pickBeaker(2);
+    $('m1Weigh').onclick = () => toggleWeigh();
+    $('m1Play').onclick = () => {
+      if (d.onScale) {
+        d.onScale = false;
+      }
+      if (!d.running && d.minutes >= 45) d.minutes = 0;
+      d.running = !d.running;
+      if (d.running) showToast('Bekletme süresi ilerliyor — 3 kaptaki patates şeritlerinde ozmozu canlı izleyin.');
+      renderControls();
+      updateMetrics();
+    };
+    $('m1Reset').onclick = () => {
+      d.minutes = 0;
+      d.running = false;
+      d.onScale = false;
+      d.scaleAnim = 0;
+      d.displayMass = 0;
+      showToast('Patates şeritleri taze 10.00 g başlangıç durumuna (0 dk) sıfırlandı.');
+      renderControls();
+      updateMetrics();
+    };
+    $('m1Min').oninput = (e) => {
+      d.minutes = Number(e.target.value);
+      d.running = false;
+      $('m1MinLbl').textContent = `${Math.round(d.minutes)} dk`;
+      updateMetrics();
+    };
+    $('m1Salt').oninput = (e) => {
+      d.saltC = Number(e.target.value);
+      $('m1SaltLbl').textContent = `%${d.saltC}`;
+      const cBtn = $('m1CapC');
+      if (cBtn) cBtn.textContent = `Kap C · %${d.saltC}`;
+      updateMetrics();
+    };
+  } else {
+    const d = state.m2;
+    const af = d.funnels[d.activeFunnel];
+    host.innerHTML = `
+      <div class="grp wide">
+        <label>Huni Seçimi &amp; Zaman <b>Aktif: Huni ${af.id}</b></label>
+        <div class="chips">
+          <button class="chip ${d.activeFunnel === 0 ? 'on' : ''}" id="m2A">A (%${d.funnels[0].sugar})</button>
+          <button class="chip ${d.activeFunnel === 1 ? 'on' : ''}" id="m2B">B (%${d.funnels[1].sugar})</button>
+          <button class="chip ${d.activeFunnel === 2 ? 'on' : ''}" id="m2C">C (%${d.funnels[2].sugar})</button>
+          <button class="chip act" id="m2Play">${d.running ? 'Duraklat' : 'Ozmozu Başlat'}</button>
+          <button class="chip" id="m2Preset" title="Sayfa 123 varsayılan değerleri">Kitap (s.123)</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Huni ${af.id} Şeker <b id="m2FunLbl">%${af.sugar}</b></label>
+        <input type="range" id="m2FunRng" min="0" max="60" step="1" value="${af.sugar}">
+      </div>
+      <div class="grp">
+        <label>Beher Şeker <b id="m2BekLbl">%${d.beakerSugar}</b> · Süre <b id="m2MinLbl">${Math.round(d.minutes)} dk</b></label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="range" id="m2BekRng" min="0" max="30" step="1" value="${d.beakerSugar}" title="Beher şeker derişimi (%)">
+          <input type="range" id="m2MinRng" min="0" max="30" step="1" value="${Math.round(d.minutes)}" title="Ozmoz süresi (dk)">
+        </div>
+      </div>`;
+
+    const pickF = (idx) => {
+      d.activeFunnel = idx;
+      const fm = getFunnelMetrics(idx);
+      showToast(`Huni ${fm.id} (%${fm.cFun} şeker / Beher %${fm.cBek}): Net su yönü <b>${fm.flowDir}</b>, Δh = <b>${fm.dh > 0 ? '+' : ''}${fm.dh.toFixed(1)} cm</b>.`);
+      renderControls();
+      updateMetrics();
+    };
+    $('m2A').onclick = () => pickF(0);
+    $('m2B').onclick = () => pickF(1);
+    $('m2C').onclick = () => pickF(2);
+    $('m2Play').onclick = () => {
+      if (!d.running && d.minutes >= 30) d.minutes = 0;
+      d.running = !d.running;
+      if (d.running) showToast('Yarı geçirgen zardan ozmoz başladı — A alçalırken B ve C hunilerinde sıvı yükseliyor!');
+      renderControls();
+      updateMetrics();
+    };
+    $('m2Preset').onclick = () => {
+      d.beakerSugar = 5;
+      d.funnels[0].sugar = 2;
+      d.funnels[1].sugar = 20;
+      d.funnels[2].sugar = 50;
+      d.minutes = 0;
+      d.running = true;
+      showToast('Sayfa 123 değerleri yüklendi (Beher %5 · A:%2, B:%20, C:%50) ve ozmoz başlatıldı.');
+      renderControls();
+      updateMetrics();
+    };
+    $('m2FunRng').oninput = (e) => {
+      af.sugar = Number(e.target.value);
+      $('m2FunLbl').textContent = `%${af.sugar}`;
+      const btnId = d.activeFunnel === 0 ? 'm2A' : (d.activeFunnel === 1 ? 'm2B' : 'm2C');
+      const bEl = $(btnId);
+      if (bEl) bEl.textContent = `${af.id} (%${af.sugar})`;
+      updateMetrics();
+    };
+    $('m2BekRng').oninput = (e) => {
+      d.beakerSugar = Number(e.target.value);
+      $('m2BekLbl').textContent = `%${d.beakerSugar}`;
+      updateMetrics();
+    };
+    $('m2MinRng').oninput = (e) => {
+      d.minutes = Number(e.target.value);
+      d.running = false;
+      $('m2MinLbl').textContent = `${Math.round(d.minutes)} dk`;
+      updateMetrics();
+    };
+  }
+}
+
+function toggleWeigh() {
+  const d = state.m1;
+  d.onScale = !d.onScale;
+  if (d.onScale) {
+    d.running = false;
+    d.scaleBeakerIdx = d.activeBeaker;
+    d.displayMass = 0;
+    const m = getPotatoMetrics(d.activeBeaker);
+    // Add subtle water droplets dripping during lift
+    for (let i = 0; i < 4; i++) {
+      d.drips.push({ t: i * 0.14, xOff: (i - 1.5) * 9 });
+    }
+    showToast(`${m.code} patates şeridi hassas terazi kefesine yerleştirildi → <b>${m.mass.toFixed(2)} g</b> (${m.stiffTxt}). Kaydetmek için "+ Tartımı Kaydet"e basın.`);
+  } else {
+    showToast('Patates şeridi tekrar çözelti kabına bırakıldı.');
+  }
+  renderControls();
+  updateMetrics();
+}
+
+function renderTables() {
+  if (state.potatoLogs.length) {
+    const rows = state.potatoLogs.map(r => {
+      const sign = r.delta > 0 ? '+' : '';
+      const col = r.delta > 0.15 ? '#15803d' : (r.delta < -0.15 ? '#b45309' : '#334155');
+      return `<tr>
+        <td><b>${r.code}</b> (%${r.conc})</td>
+        <td>${r.min} dk</td>
+        <td>${INITIAL_MASS.toFixed(2)}</td>
+        <td style="color:${col}"><b>${r.mass.toFixed(2)}</b></td>
+        <td style="color:${col}">${sign}${r.delta.toFixed(2)}</td>
+        <td style="font-family:Inter,sans-serif">${r.stiffNum} (${r.stiffShort})</td>
+      </tr>`;
+    }).join('');
+    $('obsWrap').innerHTML = `
+      <div style="max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:#fff">
+        <table>
+          <thead><tr><th>Ortam</th><th>Süre</th><th>İlk (g)</th><th>Son (g)</th><th>Δm</th><th>Sertlik*</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+  if (state.funnelLogs.length) {
+    $('funnelLogWrap').style.display = 'block';
+    $('funnelLogBody').innerHTML = state.funnelLogs.map(r => {
+      const sign = r.dh > 0 ? '+' : '';
+      const col = r.dh > 0.1 ? '#0e7490' : (r.dh < -0.1 ? '#dc2626' : '#334155');
+      return `<tr>
+        <td><b>${r.id}</b></td>
+        <td>%${r.cFun}</td>
+        <td>%${r.cBek}</td>
+        <td style="color:${col}"><b>${sign}${r.dh.toFixed(1)} cm</b></td>
+        <td style="font-family:Inter,sans-serif">${r.trend}</td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function recordFinding() {
+  if (state.mode === 1) {
+    const d = state.m1;
+    if (d.minutes < 5) {
+      showToast('Önce bekletme süresini en az <b>5 dk</b> ilerletin (veya "Süreyi Başlat"a basın), sonra tartıp kaydedin.');
+      return;
+    }
+    if (!d.onScale) {
+      d.onScale = true;
+      d.scaleBeakerIdx = d.activeBeaker;
+      d.running = false;
+      renderControls();
+    }
+    const m = getPotatoMetrics(d.activeBeaker);
+    const key = d.activeBeaker === 0 ? 'capA' : (d.activeBeaker === 1 ? 'capB' : 'capC');
+    state.tasks[key] = true;
+
+    const stiffShort = ['Çok sert', 'Sert', 'Orta', 'Yumuşak', 'Çok yum.'][m.stiffNum - 1];
+    state.potatoLogs.push({
+      code: m.code,
+      conc: m.conc,
+      min: Math.round(d.minutes),
+      mass: m.mass,
+      delta: m.delta,
+      stiffNum: m.stiffNum,
+      stiffShort
+    });
+    renderTables();
+    updateMetrics();
+    saveProgress();
+    showToast(`✓ <b>${m.code} (${Math.round(d.minutes)} dk)</b> tartımı kaydedildi: ${m.mass.toFixed(2)} g (${m.stiffTxt}).`);
+  } else {
+    const d = state.m2;
+    if (d.minutes < 5) {
+      showToast('Önce "Ozmozu Başlat"a basın veya süreyi en az <b>5 dk</b> ilerleterek sıvı seviyesi değişimini gözlemleyin.');
+      return;
+    }
+    state.tasks.funnel = true;
+    state.funnelLogs = [0, 1, 2].map(i => getFunnelMetrics(i));
+    renderTables();
+    updateMetrics();
+    saveProgress();
+    showToast('✓ Sayfa 123 A, B ve C huni gözlemleri laboratuvar tablosuna kaydedildi!');
+  }
+}
+
+// ============================================================================
+// 2.5D CANVAS STAGE RENDERING (Direct <canvas id="scene"> + rAF + dpr)
+// ============================================================================
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let W = 960, H = 660, dpr = 1;
+
+// Interactive hitboxes updated each frame
+const hitBoxes = {
+  beakers: [], // [{ idx, x, y, r, h }]
+  scale: null, // { x, y, w, h }
+  funnels: []  // [{ idx, x, y, r, h }]
+};
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+canvas.addEventListener('pointerdown', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const py = e.clientY - r.top;
+
+  if (state.mode === 1) {
+    // Check digital balance hit
+    if (hitBoxes.scale) {
+      const s = hitBoxes.scale;
+      if (px >= s.x && px <= s.x + s.w && py >= s.y && py <= s.y + s.h) {
+        toggleWeigh();
+        return;
+      }
+    }
+    // Check beaker hits
+    for (const b of hitBoxes.beakers) {
+      if (px >= b.x - b.r && px <= b.x + b.r && py >= b.y - b.h - 12 && py <= b.y + 18) {
+        if (state.m1.activeBeaker === b.idx) {
+          toggleWeigh();
+        } else {
+          state.m1.activeBeaker = b.idx;
+          if (state.m1.onScale) {
+            state.m1.scaleBeakerIdx = b.idx;
+            state.m1.scaleAnim = 0.25;
+            state.m1.displayMass = 0;
+          }
+          const m = getPotatoMetrics(b.idx);
+          showToast(`${m.code} (${m.label}) seçildi — tartmak için tekrar kaba veya hassas teraziye tıklayın.`);
+          renderControls();
+          updateMetrics();
+        }
+        return;
+      }
+    }
+  } else {
+    for (const f of hitBoxes.funnels) {
+      if (px >= f.x - f.r && px <= f.x + f.r && py >= f.y - f.h && py <= f.y + 22) {
+        state.m2.activeFunnel = f.idx;
+        const fm = getFunnelMetrics(f.idx);
+        showToast(`Huni ${fm.id} (%${fm.cFun} şeker / Beher %${fm.cBek}) seçildi: ${fm.flowDir} (Δh = ${fm.dh > 0 ? '+' : ''}${fm.dh.toFixed(1)} cm).`);
+        renderControls();
+        updateMetrics();
+        return;
+      }
+    }
+  }
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const py = e.clientY - r.top;
+  let hover = false;
+  if (state.mode === 1) {
+    if (hitBoxes.scale) {
+      const s = hitBoxes.scale;
+      if (px >= s.x && px <= s.x + s.w && py >= s.y && py <= s.y + s.h) hover = true;
+    }
+    for (const b of hitBoxes.beakers) {
+      if (px >= b.x - b.r && px <= b.x + b.r && py >= b.y - b.h - 12 && py <= b.y + 18) hover = true;
+    }
+  } else {
+    for (const f of hitBoxes.funnels) {
+      if (px >= f.x - f.r && px <= f.x + f.r && py >= f.y - f.h && py <= f.y + 22) hover = true;
+    }
+  }
+  canvas.style.cursor = hover ? 'pointer' : 'default';
+});
+
+let lastT = performance.now();
+
+function render(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+
+  // --- Physics & Animation Updates ---
+  if (state.mode === 1) {
+    const d = state.m1;
+    if (d.running) {
+      d.minutes = Math.min(45, d.minutes + dt * 3.8);
+      const rng = $('m1Min');
+      const lbl = $('m1MinLbl');
+      if (rng) rng.value = Math.round(d.minutes);
+      if (lbl) lbl.textContent = `${Math.round(d.minutes)} dk`;
+      updateMetrics();
+      if (d.minutes >= 45) {
+        d.running = false;
+        renderControls();
+        showToast('45 dakikalık bekletme tamamlandı! Kap A (turgor), Kap B (izotonik) ve Kap C (plazmoliz) patateslerini terazide tartın.');
+      }
+    }
+    const targetScale = d.onScale ? 1 : 0;
+    d.scaleAnim += (targetScale - d.scaleAnim) * Math.min(1, dt * 7.5);
+    const targetMass = d.onScale && d.scaleAnim > 0.72
+      ? getPotatoMetrics(d.scaleBeakerIdx).mass
+      : 0;
+    d.displayMass += (targetMass - d.displayMass) * Math.min(1, dt * 9);
+    d.drips = d.drips.filter(dr => {
+      dr.t += dt * 1.4;
+      return dr.t < 1;
+    });
+  } else {
+    const d = state.m2;
+    if (d.running) {
+      d.minutes = Math.min(30, d.minutes + dt * 2.8);
+      const rng = $('m2MinRng');
+      const lbl = $('m2MinLbl');
+      if (rng) rng.value = Math.round(d.minutes);
+      if (lbl) lbl.textContent = `${Math.round(d.minutes)} dk`;
+      updateMetrics();
+      if (d.minutes >= 30) {
+        d.running = false;
+        renderControls();
+        showToast('Ozmotik dengeye ulaşıldı! A alçaldı, B yükseldi, C en yüksek seviyeye ulaştı — "+ Huni Gözlemini Kaydet"e basın.');
+      }
+    }
+  }
+
+  // --- Draw Scene ---
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const isCompact = W < 700;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && !isCompact;
+  const dockHidden = document.body.classList.contains('ml-hide-dock');
+  const benchRatio = isCompact ? (dockHidden ? 0.76 : 0.62) : (dockHidden ? 0.78 : 0.71);
+  const benchY = H * benchRatio;
+
+  const leftSafe = nbOpen ? 350 : 22;
+  const rightSafe = W - 22;
+  const availW = Math.max(260, rightSafe - leftSafe);
+  const cx = leftSafe + availW * 0.5;
+  const envScale = isCompact ? Math.max(0.54, Math.min(W / 680, H / 640)) : Math.min(W / 1180, H / 740);
+
+  drawLabEnvironment25D(ctx, { w: W, h: H, cx, benchY, scale: envScale, px: 0, py: 0 });
+
+  if (state.mode === 1) {
+    drawMode1PotatoLab(ctx, leftSafe, rightSafe, benchY, now);
+  } else {
+    drawMode2FunnelLab(ctx, leftSafe, rightSafe, benchY, now);
+  }
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// ============================================================================
+// MODE 1 RENDERER: 3 TRANSPARENT BEAKERS + POTATO STRIPS + 2.5D DIGITAL BALANCE + PLANT CELL INSET
+// ============================================================================
+function drawPotatoStrip(ctx, x, y, w, h, turgorIdx, horizontal = false) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (horizontal) ctx.rotate(-Math.PI / 2);
+
+  // Swelling / shrinkage factor from turgor vs plasmolysis
+  const sw = w * (1 + turgorIdx * 0.12);
+  const sh = h * (1 + turgorIdx * 0.08);
+  const bend = turgorIdx < -0.15 ? (-turgorIdx) * 8.5 : 0; // flaccid sag in hypertonic
+
+  // Color shifts: crisp pale cream-gold in turgor -> duller darker ochre in plasmolysis
+  const colFront = turgorIdx > 0.2 ? '#fef0c7' : (turgorIdx < -0.25 ? '#d4b47c' : '#f3dfa8');
+  const colSide = turgorIdx > 0.2 ? '#e7c985' : (turgorIdx < -0.25 ? '#ab8852' : '#d2b475');
+  const colEdge = turgorIdx < -0.25 ? '#855f2e' : '#a47d43';
+
+  // Side 2.5D depth bevel
+  const dx = sw * 0.24;
+  const dy = -sw * 0.14;
+  ctx.beginPath();
+  ctx.moveTo(sw * 0.5, -sh * 0.5);
+  ctx.quadraticCurveTo(sw * 0.5 + bend, 0, sw * 0.5, sh * 0.5);
+  ctx.lineTo(sw * 0.5 + dx, sh * 0.5 + dy);
+  ctx.quadraticCurveTo(sw * 0.5 + dx + bend, dy, sw * 0.5 + dx, -sh * 0.5 + dy);
+  ctx.closePath();
+  ctx.fillStyle = colSide;
+  ctx.fill();
+  ctx.strokeStyle = colEdge;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Top face
+  ctx.beginPath();
+  ctx.moveTo(-sw * 0.5, -sh * 0.5);
+  ctx.lineTo(-sw * 0.5 + dx, -sh * 0.5 + dy);
+  ctx.lineTo(sw * 0.5 + dx, -sh * 0.5 + dy);
+  ctx.lineTo(sw * 0.5, -sh * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = '#fff9e6';
+  ctx.fill();
+  ctx.stroke();
+
+  // Front body (slightly curved when plasmolyzed/soft)
+  ctx.beginPath();
+  ctx.moveTo(-sw * 0.5, -sh * 0.5);
+  ctx.lineTo(sw * 0.5, -sh * 0.5);
+  ctx.quadraticCurveTo(sw * 0.5 + bend, 0, sw * 0.5, sh * 0.5);
+  ctx.lineTo(-sw * 0.5, sh * 0.5);
+  ctx.quadraticCurveTo(-sw * 0.5 + bend, 0, -sw * 0.5, -sh * 0.5);
+  ctx.closePath();
+  const pg = ctx.createLinearGradient(-sw * 0.5, 0, sw * 0.5, 0);
+  pg.addColorStop(0, '#fff7dc');
+  pg.addColorStop(0.55, colFront);
+  pg.addColorStop(1, colSide);
+  ctx.fillStyle = pg;
+  ctx.fill();
+  ctx.strokeStyle = colEdge;
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  // Subtle parenchyma/starch speckles + wrinkle lines if plasmolyzed
+  ctx.fillStyle = 'rgba(133, 95, 46, 0.22)';
+  for (let i = -2; i <= 2; i++) {
+    ctx.beginPath();
+    ctx.arc(((i * 7) % 5) * (sw * 0.08) + bend * 0.35, i * (sh * 0.16), 1.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (turgorIdx < -0.3) {
+    ctx.strokeStyle = 'rgba(120, 74, 24, 0.35)';
+    ctx.lineWidth = 1;
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(-sw * 0.32, i * sh * 0.22);
+      ctx.quadraticCurveTo(bend * 0.4, i * sh * 0.22 + 3, sw * 0.32, i * sh * 0.22 - 1);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawDigitalBalance25D(ctx, x, benchY, sc, massDisplay, isWeighing, stable, activeMetrics) {
+  const bw = 152 * sc;
+  const bh = 58 * sc;
+  const baseY = benchY + 6 * sc;
+
+  // Ambient shadow
+  drawShadow25D(ctx, x, baseY + 4 * sc, bw * 0.60, 14 * sc, 0.28);
+
+  // Rubber feet
+  ctx.fillStyle = '#09090b';
+  ctx.fillRect(x - bw * 0.42, baseY - 2 * sc, 14 * sc, 5 * sc);
+  ctx.fillRect(x + bw * 0.42 - 14 * sc, baseY - 2 * sc, 14 * sc, 5 * sc);
+
+  // Top slanted deck (2.5D perspective trapezoid)
+  const topY = baseY - bh * 0.72;
+  const backY = topY - 24 * sc;
+  ctx.beginPath();
+  ctx.moveTo(x - bw * 0.44, backY);
+  ctx.lineTo(x + bw * 0.44, backY);
+  ctx.lineTo(x + bw * 0.50, topY);
+  ctx.lineTo(x - bw * 0.50, topY);
+  ctx.closePath();
+  const topG = ctx.createLinearGradient(0, backY, 0, topY);
+  topG.addColorStop(0, '#f1f5f9');
+  topG.addColorStop(1, '#cbd5e1');
+  ctx.fillStyle = topG;
+  ctx.fill();
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Front angled display housing
+  ctx.beginPath();
+  ctx.roundRect(x - bw * 0.50, topY, bw, bh * 0.72, [4 * sc, 4 * sc, 8 * sc, 8 * sc]);
+  const bodyG = ctx.createLinearGradient(0, topY, 0, baseY);
+  bodyG.addColorStop(0, '#334155');
+  bodyG.addColorStop(0.55, '#1e293b');
+  bodyG.addColorStop(1, '#0f172a');
+  ctx.fillStyle = bodyG;
+  ctx.fill();
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  // Backlit LCD screen
+  const lcdX = x - bw * 0.41;
+  const lcdY = topY + 7 * sc;
+  const lcdW = bw * 0.62;
+  const lcdH = bh * 0.46;
+  ctx.fillStyle = '#062c22';
+  ctx.beginPath();
+  ctx.roundRect(lcdX, lcdY, lcdW, lcdH, 4 * sc);
+  ctx.fill();
+  ctx.strokeStyle = '#14b8a6';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  // LCD Mass text
+  ctx.fillStyle = isWeighing ? '#5eead4' : '#2dd4bf';
+  ctx.font = `700 ${Math.max(11, Math.round(14.5 * sc))}px "JetBrains Mono", monospace`;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`${massDisplay.toFixed(2)} g`, lcdX + lcdW - 6 * sc, lcdY + lcdH * 0.54);
+
+  // Stability dot
+  ctx.fillStyle = stable && isWeighing ? '#22c55e' : '#64748b';
+  ctx.beginPath();
+  ctx.arc(lcdX + 7 * sc, lcdY + 7 * sc, 2.6 * sc, 0, Math.PI * 2);
+  ctx.fill();
+
+  // TARE button on right of LCD
+  const btnX = lcdX + lcdW + 7 * sc;
+  const btnW = bw * 0.17;
+  ctx.fillStyle = '#0e7490';
+  ctx.beginPath();
+  ctx.roundRect(btnX, lcdY + 2 * sc, btnW, lcdH - 4 * sc, 4 * sc);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = `700 ${Math.max(7.5, Math.round(8.2 * sc))}px Inter, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('TARE', btnX + btnW * 0.5, lcdY + lcdH * 0.52);
+
+  // Stainless steel weighing pan (depresses slightly under potato weight)
+  const depress = isWeighing ? Math.min(3.5, massDisplay * 0.28) * sc : 0;
+  const panY = backY + 11 * sc + depress;
+  const panR = bw * 0.36;
+  const panRy = 10 * sc;
+
+  // Pan stem
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(x - 7 * sc, panY, 14 * sc, 11 * sc - depress);
+
+  // Pan rim cylinder
+  drawCylinder25D(ctx, {
+    x,
+    yBottom: panY + 4 * sc,
+    r: panR,
+    h: 6 * sc,
+    ry: panRy,
+    cLeft: '#94a3b8',
+    cMid: '#f8fafc',
+    cRight: '#64748b',
+    cTop: '#e2e8f0',
+    stroke: 'rgba(15,23,42,0.35)'
+  });
+
+  // Top label under balance
+  drawBadge25D(
+    ctx,
+    x,
+    baseY + 18 * sc,
+    isWeighing ? `Hassas Terazi · ${activeMetrics.code}` : 'Dijital Hassas Terazi (0.01 g)',
+    isWeighing ? 'rgba(14,116,144,0.92)' : 'rgba(15,23,42,0.84)',
+    '#ffffff'
+  );
+
+  return { panCenterX: x, panCenterY: panY - 6 * sc, hit: { x: x - bw * 0.52, y: panY - 34 * sc, w: bw * 1.04, h: baseY - (panY - 34 * sc) + 24 * sc } };
+}
+
+function drawPlantCellInset(ctx, cx, cy, rad, m, now) {
+  ctx.save();
+
+  // Outer brass/dark microscope eyepiece bezel
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 6;
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad + 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#1e293b';
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad + 3, 0, Math.PI * 2);
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Illuminated microscope lens field
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+  ctx.clip();
+
+  const fieldG = ctx.createRadialGradient(cx - rad * 0.2, cy - rad * 0.2, 6, cx, cy, rad);
+  fieldG.addColorStop(0, '#f8fafc');
+  fieldG.addColorStop(0.75, m.idx === 2 ? '#fef3c7' : '#ecfeff');
+  fieldG.addColorStop(1, '#cbd5e1');
+  ctx.fillStyle = fieldG;
+  ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+  // External Na+/Cl- salt dots if hypertonic
+  if (m.conc > 1) {
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.55)';
+    const nDots = Math.min(26, Math.round(m.conc * 1.1));
+    for (let i = 0; i < nDots; i++) {
+      const ang = (i * 2.3999) + now * 0.0003;
+      const dist = rad * (0.72 + (i % 3) * 0.08);
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Rigid Cellulose Cell Wall (outer green rounded rect — constant shape, slight turgor bulge)
+  const cwW = rad * 1.24 * (1 + Math.max(0, m.turgorIndex) * 0.05);
+  const cwH = rad * 0.94 * (1 + Math.max(0, m.turgorIndex) * 0.05);
+  ctx.fillStyle = '#dcfce7';
+  ctx.strokeStyle = '#15803d';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.roundRect(cx - cwW * 0.5, cy - cwH * 0.5, cwW, cwH, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner wall outline
+  ctx.strokeStyle = '#86efac';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(cx - cwW * 0.5 + 3.5, cy - cwH * 0.5 + 3.5, cwW - 7, cwH - 7, 11);
+  ctx.stroke();
+
+  // Plasma Membrane & Cytoplasm (shrinks inward away from corners during plasmolysis!)
+  const shrink = m.turgorIndex < 0 ? (-m.turgorIndex) * 0.34 : 0;
+  const pmW = (cwW - 10) * (1 - shrink);
+  const pmH = (cwH - 10) * (1 - shrink);
+  const pinch = shrink * 10; // concave plasmolysis curve!
+
+  ctx.beginPath();
+  const xL = cx - pmW * 0.5, xR = cx + pmW * 0.5;
+  const yT = cy - pmH * 0.5, yB = cy + pmH * 0.5;
+  ctx.moveTo(xL + 8, yT);
+  ctx.quadraticCurveTo(cx, yT + pinch, xR - 8, yT);
+  ctx.quadraticCurveTo(xR, yT, xR, yT + 8);
+  ctx.quadraticCurveTo(xR - pinch, cy, xR, yB - 8);
+  ctx.quadraticCurveTo(xR, yB, xR - 8, yB);
+  ctx.quadraticCurveTo(cx, yB - pinch, xL + 8, yB);
+  ctx.quadraticCurveTo(xL, yB, xL, yB - 8);
+  ctx.quadraticCurveTo(xL + pinch, cy, xL, yT + 8);
+  ctx.quadraticCurveTo(xL, yT, xL + 8, yT);
+  ctx.closePath();
+  ctx.fillStyle = '#fef9c3';
+  ctx.fill();
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Central Vacuole (huge in turgor, medium in isotonic, small in plasmolysis)
+  const vacScale = 0.54 + m.turgorIndex * 0.28; // ~0.26..0.82
+  const vW = pmW * Math.max(0.32, Math.min(0.84, vacScale));
+  const vH = pmH * Math.max(0.32, Math.min(0.80, vacScale));
+  ctx.beginPath();
+  ctx.ellipse(cx - pmW * 0.04, cy, vW * 0.5, vH * 0.5, 0, 0, Math.PI * 2);
+  const vacG = ctx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, vW * 0.6);
+  vacG.addColorStop(0, 'rgba(186, 230, 253, 0.92)');
+  vacG.addColorStop(1, 'rgba(14, 165, 233, 0.52)');
+  ctx.fillStyle = vacG;
+  ctx.fill();
+  ctx.strokeStyle = '#0284c7';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Nucleus pushed to side
+  ctx.fillStyle = '#7c3aed';
+  ctx.beginPath();
+  ctx.ellipse(cx + pmW * 0.30, cy - pmH * 0.16, 6.5, 4.8, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Potato starch granules (amyloplasts)
+  ctx.fillStyle = '#a16207';
+  [[-0.31, 0.20], [0.26, 0.24], [-0.28, -0.24]].forEach(([ox, oy]) => {
+    ctx.beginPath();
+    ctx.ellipse(cx + pmW * ox, cy + pmH * oy, 3.2, 2.2, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Animated H2O osmotic arrows
+  const pulse = Math.sin(now * 0.005) * 3;
+  if (m.idx === 0 && state.m1.minutes > 0) {
+    // Water entering
+    drawArrow25D(ctx, cx - rad * 0.85, cy, cx - cwW * 0.5 - 4 + pulse, cy, '#0284c7');
+    drawArrow25D(ctx, cx + rad * 0.85, cy, cx + cwW * 0.5 + 4 - pulse, cy, '#0284c7');
+  } else if (m.idx === 2 && state.m1.minutes > 0) {
+    // Water leaving
+    drawArrow25D(ctx, cx - pmW * 0.45, cy, cx - rad * 0.86 - pulse, cy, '#dc2626');
+    drawArrow25D(ctx, cx + pmW * 0.45, cy, cx + rad * 0.86 + pulse, cy, '#dc2626');
+  } else if (m.idx === 1 && state.m1.minutes > 0) {
+    // Balanced arrows
+    drawArrow25D(ctx, cx - rad * 0.82, cy - 7, cx - cwW * 0.5 - 3, cy - 7, '#0e7490');
+    drawArrow25D(ctx, cx - cwW * 0.5 - 3, cy + 7, cx - rad * 0.82, cy + 7, '#0e7490');
+  }
+
+  // Labels inside lens
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '700 8.5px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Koful', cx - pmW * 0.04, cy + 3);
+  ctx.fillStyle = '#15803d';
+  ctx.fillText('Çeper', cx, cy - cwH * 0.5 - 5);
+
+  ctx.restore(); // end circular clip
+
+  // Title & Status Badges around eyepiece
+  drawBadge25D(ctx, cx, cy - rad - 14, `Patates Hücresi (400×) · ${m.code}`, 'rgba(15,23,42,0.88)', '#f8fafc');
+  const stBg = m.cellState === 'Turgor' ? '#15803d' : (m.cellState === 'Plazmoliz' ? '#b45309' : '#0e7490');
+  drawBadge25D(ctx, cx, cy + rad + 13, m.cellState.toUpperCase(), stBg, '#ffffff');
+  ctx.restore();
+}
+
+function drawMode1PotatoLab(ctx, leftSafe, rightSafe, benchY, now) {
+  const availW = rightSafe - leftSafe;
+  const sc = Math.max(0.56, Math.min(availW / 560, H / 650, 1.08));
+
+  // Horizontal layout: 3 beakers on left-center + Digital Balance on right
+  const beakerR = 44 * sc;
+  const beakerH = 128 * sc;
+  const liqH = 92 * sc;
+  const gap = 104 * sc;
+  const groupW = gap * 2 + beakerR * 2 + 178 * sc;
+  const startX = leftSafe + Math.max(beakerR + 8, (availW - groupW) * 0.5 + beakerR);
+  const balanceX = startX + gap * 2 + beakerR + 100 * sc;
+
+  const d = state.m1;
+  const activeM = getPotatoMetrics(d.activeBeaker);
+  const scaleM = getPotatoMetrics(d.scaleBeakerIdx);
+
+  // Draw Digital Precision Balance first (get pan coords for strip transfer!)
+  const balInfo = drawDigitalBalance25D(
+    ctx,
+    balanceX,
+    benchY,
+    sc,
+    d.displayMass,
+    d.onScale && d.scaleAnim > 0.65,
+    Math.abs(d.displayMass - scaleM.mass) < 0.05,
+    scaleM
+  );
+  hitBoxes.scale = balInfo.hit;
+
+  // Draw 3 Transparent Beakers (Kap A, Kap B, Kap C)
+  hitBoxes.beakers = [];
+  let activeBeakerCoords = { x: startX, y: benchY - liqH * 0.5 };
+  let liftingStripInfo = null;
+
+  for (let i = 0; i < 3; i++) {
+    const bx = startX + i * gap;
+    const by = benchY + 6 * sc;
+    const m = getPotatoMetrics(i);
+    const isSel = i === d.activeBeaker;
+
+    hitBoxes.beakers.push({ idx: i, x: bx, y: by, r: beakerR + 6, h: beakerH });
+    if (isSel) activeBeakerCoords = { x: bx, y: by - liqH * 0.55 };
+
+    // Active highlight ring under selected beaker
+    if (isSel) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(14, 116, 144, 0.85)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.ellipse(bx, by + 4 * sc, beakerR * 1.15, beakerR * 0.28, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Beaker liquid colors (pure clear blue -> slightly denser salt-amber sheen)
+    const cBodyTop = i === 0 ? 'rgba(125, 211, 252, 0.30)' : (i === 1 ? 'rgba(103, 232, 249, 0.34)' : 'rgba(253, 224, 71, 0.24)');
+    const cBodyBot = i === 0 ? 'rgba(56, 189, 248, 0.44)' : (i === 1 ? 'rgba(14, 165, 233, 0.48)' : 'rgba(217, 119, 6, 0.36)');
+    const cSurf = i === 0 ? 'rgba(224, 242, 254, 0.62)' : (i === 1 ? 'rgba(207, 250, 254, 0.64)' : 'rgba(254, 243, 199, 0.58)');
+
+    drawGlassVesselBack25D(ctx, { x: bx, yBottom: by, r: beakerR, h: beakerH });
+    drawLiquidBack25D(ctx, { x: bx, yBottom: by, r: beakerR, liqH, colorTop: cSurf });
+
+    // Potato strip inside beaker unless currently lifted to balance
+    const isThisOnScale = (i === d.scaleBeakerIdx) && d.scaleAnim > 0.02;
+    const stripX = bx;
+    const stripY = by - liqH * 0.48;
+    if (!isThisOnScale) {
+      drawPotatoStrip(ctx, stripX, stripY, 20 * sc, 56 * sc, m.turgorIndex, false);
+    } else {
+      liftingStripInfo = { fromX: stripX, fromY: stripY, m };
+    }
+
+    // Dissolved salt particles in Kap B & Kap C
+    if (i > 0) {
+      const count = i === 1 ? 8 : Math.round(10 + d.saltC * 1.2);
+      ctx.fillStyle = i === 1 ? 'rgba(255,255,255,0.65)' : 'rgba(254,243,199,0.85)';
+      for (let k = 0; k < count; k++) {
+        const px = bx + Math.sin(k * 2.1 + now * 0.0011) * (beakerR * 0.72);
+        const py = by - 10 * sc - ((k * 17 + now * 0.008) % Math.max(10, liqH - 18 * sc));
+        ctx.beginPath();
+        ctx.arc(px, py, (i === 2 ? 1.9 : 1.3) * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Mini osmotic flow arrows inside beaker while immersed and t > 0
+    if (!isThisOnScale && d.minutes > 0) {
+      const shift = Math.sin(now * 0.005) * 3 * sc;
+      if (i === 0) {
+        drawArrow25D(ctx, bx - beakerR * 0.72, stripY, bx - 15 * sc + shift, stripY, '#0284c7');
+        drawArrow25D(ctx, bx + beakerR * 0.72, stripY, bx + 15 * sc - shift, stripY, '#0284c7');
+      } else if (i === 2) {
+        drawArrow25D(ctx, bx - 14 * sc, stripY, bx - beakerR * 0.78 - shift, stripY, '#dc2626');
+        drawArrow25D(ctx, bx + 14 * sc, stripY, bx + beakerR * 0.78 + shift, stripY, '#dc2626');
+      }
+    }
+
+    drawLiquidFront25D(ctx, {
+      x: bx, yBottom: by, r: beakerR, liqH,
+      colorBodyTop: cBodyTop, colorBodyBot: cBodyBot, colorSurface: cSurf
+    });
+
+    drawGlassVesselFront25D(ctx, {
+      x: bx, yBottom: by, r: beakerR, h: beakerH,
+      title: m.code,
+      ticks: [
+        { h: liqH * 0.45, major: false },
+        { h: liqH * 0.90, major: true, label: '150' }
+      ]
+    });
+
+    // Bottom beaker label & live mass tag
+    const badgeBg = isSel ? 'rgba(14,116,144,0.94)' : 'rgba(15,23,42,0.82)';
+    const subTxt = i === 0 ? '%0 Saf Su' : (i === 1 ? '%0.9 İzotonik' : `%${d.saltC} Tuzlu`);
+    drawBadge25D(ctx, bx, by + 18 * sc, subTxt, badgeBg, '#ffffff');
+    drawBadge25D(ctx, bx, by - beakerH - 18 * sc, `${m.mass.toFixed(2)} g`, 'rgba(255,255,255,0.92)', i === 0 ? '#15803d' : (i === 2 ? '#b45309' : '#334155'));
+  }
+
+  // Draw potato strip animating onto or sitting on the digital balance pan
+  if (liftingStripInfo) {
+    const u = Math.max(0, Math.min(1, d.scaleAnim));
+    const ease = u * u * (3 - 2 * u);
+    const sx = liftingStripInfo.fromX + (balInfo.panCenterX - liftingStripInfo.fromX) * ease;
+    const arcY = Math.sin(ease * Math.PI) * 115 * sc;
+    const sy = liftingStripInfo.fromY + (balInfo.panCenterY - liftingStripInfo.fromY) * ease - arcY;
+
+    // Water drips falling during lift
+    d.drips.forEach(dr => {
+      ctx.fillStyle = `rgba(56, 189, 248, ${1 - dr.t})`;
+      ctx.beginPath();
+      ctx.arc(sx + dr.xOff * sc, sy + 14 * sc + dr.t * 42 * sc, 2.5 * sc, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    drawPotatoStrip(ctx, sx, sy, 20 * sc, 56 * sc, liftingStripInfo.m.turgorIndex, ease > 0.62);
+  }
+
+  // Plant cell microscope cross-section inset (top-right wall, safely below #hint)
+  const microR = Math.max(42, Math.min(64 * sc, availW * 0.12));
+  const microX = rightSafe - microR - 14;
+  const microY = Math.max(66 + microR, Math.min(benchY - beakerH - 54 * sc, 138));
+  if (microY + microR < benchY - 60 * sc && availW > 330) {
+    // Dashed leader line from active beaker to microscope lens
+    ctx.save();
+    ctx.strokeStyle = 'rgba(14, 116, 144, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(activeBeakerCoords.x, activeBeakerCoords.y - 26 * sc);
+    ctx.lineTo(microX - microR * 0.72, microY + microR * 0.55);
+    ctx.stroke();
+    ctx.restore();
+
+    drawPlantCellInset(ctx, microX, microY, microR, activeM, now);
+  }
+}
+
+// ============================================================================
+// MODE 2 RENDERER: SAYFA 123 KONTROL NOKTASI — 3 BEAKER & INVERTED FUNNEL SETUPS
+// ============================================================================
+function drawMode2FunnelLab(ctx, leftSafe, rightSafe, benchY, now) {
+  const availW = rightSafe - leftSafe;
+  const sc = Math.max(0.56, Math.min(availW / 540, H / 640, 1.06));
+
+  const beakerR = 54 * sc;
+  const beakerH = 122 * sc;
+  const liqH = 84 * sc;
+  const spacing = Math.min(188 * sc, Math.max(124 * sc, availW / 3.15));
+  const cx = leftSafe + availW * 0.5;
+
+  const d = state.m2;
+  hitBoxes.funnels = [];
+
+  for (let i = 0; i < 3; i++) {
+    const fx = cx + (i - 1) * spacing;
+    const by = benchY + 8 * sc;
+    const fm = getFunnelMetrics(i);
+    const isSel = i === d.activeFunnel;
+
+    // Retort stand rod behind beaker
+    const rodX = fx - beakerR - 12 * sc;
+    const standTopY = by - beakerH - 134 * sc;
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(rodX - 3 * sc, standTopY, 6 * sc, beakerH + 134 * sc);
+    // Clamp arm holding funnel stem
+    const clampY = by - beakerH - 58 * sc;
+    ctx.fillStyle = '#475569';
+    ctx.beginPath();
+    ctx.roundRect(rodX - 5 * sc, clampY - 4 * sc, fx - rodX + 10 * sc, 8 * sc, 3);
+    ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.roundRect(rodX - 7 * sc, clampY - 7 * sc, 14 * sc, 14 * sc, 3);
+    ctx.fill();
+
+    // Hitbox for clicking this setup
+    hitBoxes.funnels.push({ idx: i, x: fx, y: by, r: beakerR + 12, h: beakerH + 145 * sc });
+
+    // Selection ring
+    if (isSel) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(14, 116, 144, 0.88)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.ellipse(fx, by + 4 * sc, beakerR * 1.12, beakerR * 0.25, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Beaker back + beaker liquid (%5 sugar default)
+    const bekAlpha = Math.min(0.55, 0.24 + fm.cBek * 0.012);
+    const bekTop = `rgba(186, 230, 253, ${bekAlpha})`;
+    const bekBot = `rgba(56, 189, 248, ${bekAlpha + 0.14})`;
+    const bekSurf = `rgba(224, 242, 254, 0.62)`;
+
+    drawGlassVesselBack25D(ctx, { x: fx, yBottom: by, r: beakerR, h: beakerH });
+    drawLiquidBack25D(ctx, { x: fx, yBottom: by, r: beakerR, liqH, colorTop: bekSurf });
+
+    // --- Inverted Thistle Funnel inside Beaker ---
+    const bellY = by - 22 * sc; // membrane bottom mouth inside liquid
+    const bellR = beakerR * 0.56;
+    const neckY = by - 68 * sc;
+    const stemR = 8.5 * sc;
+    const stemTopY = by - beakerH - 126 * sc;
+    const h0Y = by - liqH; // Initial liquid level (aligned with beaker surface)
+
+    // Convert Δh (cm, -3..+9.2) to pixels along stem
+    const pxPerCm = 11.2 * sc;
+    const colTopY = Math.max(stemTopY + 8 * sc, Math.min(neckY - 4 * sc, h0Y - fm.dh * pxPerCm));
+
+    // Funnel sugar solution color (deeper golden-amber at higher sugar %)
+    const sugIntensity = Math.min(1, fm.cFun / 55);
+    const funCol = `rgba(${Math.round(56 + sugIntensity * 185)}, ${Math.round(189 - sugIntensity * 65)}, ${Math.round(248 - sugIntensity * 210)}, 0.72)`;
+    const funColTop = `rgba(${Math.round(125 + sugIntensity * 125)}, ${Math.round(211 - sugIntensity * 30)}, ${Math.round(252 - sugIntensity * 170)}, 0.88)`;
+
+    // Funnel liquid body (conical bell + vertical stem column)
+    ctx.beginPath();
+    ctx.moveTo(fx - bellR + 2, bellY);
+    ctx.lineTo(fx - stemR + 1.5, neckY);
+    ctx.lineTo(fx - stemR + 1.5, colTopY);
+    ctx.lineTo(fx + stemR - 1.5, colTopY);
+    ctx.lineTo(fx + stemR - 1.5, neckY);
+    ctx.lineTo(fx + bellR - 2, bellY);
+    ctx.closePath();
+    ctx.fillStyle = funCol;
+    ctx.fill();
+
+    // Meniscus at top of funnel column
+    ctx.beginPath();
+    ctx.ellipse(fx, colTopY, stemR - 1.5, 3 * sc, 0, 0, Math.PI * 2);
+    ctx.fillStyle = funColTop;
+    ctx.fill();
+
+    // Animated H2O molecules crossing the selectively permeable membrane + Sugar molecules bouncing off
+    const tSec = now * 0.001;
+    if (Math.abs(fm.diff) > 0.1 && d.minutes > 0) {
+      const dir = fm.diff > 0 ? -1 : 1; // -1 = up into funnel, +1 = down into beaker
+      for (let mIdx = 0; mIdx < 5; mIdx++) {
+        const phase = (tSec * 0.9 + mIdx * 0.2) % 1;
+        const mx = fx + (mIdx - 2) * (bellR * 0.34);
+        const my = bellY + (dir === -1 ? (1 - phase) * 26 * sc - 13 * sc : phase * 26 * sc - 13 * sc);
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.arc(mx, my, 2.6 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // Large sugar hexagons inside funnel bell (blocked by membrane!)
+    const nSug = Math.max(2, Math.min(9, Math.round(fm.cFun / 6)));
+    ctx.fillStyle = '#d97706';
+    for (let sIdx = 0; sIdx < nSug; sIdx++) {
+      const sx = fx + Math.sin(sIdx * 1.9 + tSec * 1.3) * (bellR * 0.55);
+      const sy = bellY - 8 * sc - Math.abs(Math.cos(sIdx * 1.3 + tSec * 1.5)) * 24 * sc;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.2 * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Selectively Permeable Membrane stretched across inverted funnel mouth
+    ctx.beginPath();
+    ctx.ellipse(fx, bellY, bellR, 6.5 * sc, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.52)';
+    ctx.fill();
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Red rubber band tying membrane around funnel rim
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(fx - bellR + 1, bellY - 4 * sc);
+    ctx.lineTo(fx + bellR - 1, bellY - 4 * sc);
+    ctx.stroke();
+
+    // Glass Funnel Outline (bell + stem)
+    ctx.strokeStyle = 'rgba(71, 85, 105, 0.78)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(fx - bellR, bellY);
+    ctx.lineTo(fx - stemR, neckY);
+    ctx.lineTo(fx - stemR, stemTopY);
+    ctx.moveTo(fx + bellR, bellY);
+    ctx.lineTo(fx + stemR, neckY);
+    ctx.lineTo(fx + stemR, stemTopY);
+    ctx.stroke();
+
+    // Funnel top opening ellipse
+    ctx.beginPath();
+    ctx.ellipse(fx, stemTopY, stemR, 3 * sc, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.8)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Stem glass highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.52)';
+    ctx.fillRect(fx - stemR * 0.65, stemTopY + 4, 2.5 * sc, neckY - stemTopY - 8);
+
+    // Baseline h0 marker + stem scale ticks
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(fx + stemR + 2, h0Y);
+    ctx.lineTo(fx + stemR + 12 * sc, h0Y);
+    ctx.stroke();
+    ctx.fillStyle = '#dc2626';
+    ctx.font = `700 ${Math.max(8, Math.round(9 * sc))}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'left';
+    ctx.fillText('h₀', fx + stemR + 14 * sc, h0Y + 3);
+
+    // Liquid front & Glass beaker front
+    drawLiquidFront25D(ctx, {
+      x: fx, yBottom: by, r: beakerR, liqH,
+      colorBodyTop: bekTop, colorBodyBot: bekBot, colorSurface: bekSurf
+    });
+    drawGlassVesselFront25D(ctx, {
+      x: fx, yBottom: by, r: beakerR, h: beakerH,
+      ticks: [{ h: liqH, major: true, label: `%${fm.cBek}` }]
+    });
+
+    // Osmotic direction arrow beside stem when active & t > 0
+    if (d.minutes > 0 && Math.abs(fm.dh) >= 0.2) {
+      const arrX = fx - stemR - 14 * sc;
+      if (fm.dh > 0) {
+        drawArrow25D(ctx, arrX, h0Y, arrX, colTopY, '#0e7490');
+      } else {
+        drawArrow25D(ctx, arrX, h0Y, arrX, colTopY + 8 * sc, '#dc2626');
+      }
+    }
+
+    // Top Δh live badge & Bottom Setup Label
+    const dhSign = fm.dh > 0 ? '+' : '';
+    const dhBg = fm.dh > 0.15 ? 'rgba(14,116,144,0.92)' : (fm.dh < -0.15 ? 'rgba(220,38,38,0.90)' : 'rgba(51,65,85,0.88)');
+    drawBadge25D(ctx, fx, stemTopY - 14 * sc, `${fm.id}: ${dhSign}${fm.dh.toFixed(1)} cm`, dhBg, '#ffffff');
+    drawBadge25D(
+      ctx,
+      fx,
+      by + 19 * sc,
+      `Huni ${fm.id} (%${fm.cFun}) · Beher %${fm.cBek}`,
+      isSel ? 'rgba(14,116,144,0.95)' : 'rgba(15,23,42,0.84)',
+      '#ffffff'
+    );
+  }
+
+  // Membrane legend badge near top-right if space permits
+  if (availW > 380) {
+    drawBadge25D(ctx, leftSafe + availW * 0.5, benchY - beakerH - 160 * sc, 'Kesikli sarı hat = Yarı Geçirgen Zar (Su geçer, şeker geçemez)', 'rgba(15,23,42,0.78)', '#fef3c7');
+  }
+}
+
+// ============================================================================
+// NAVIGATION, HYPOTHESIS, EVALUATION (p.123) & PROGRESS SAVE
+// ============================================================================
+function go(id) {
+  const ids = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  const i = ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b, j) => {
+    b.classList.toggle('active', b.dataset.t === id);
+    b.classList.toggle('done', j < i);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+window.go = go;
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+document.querySelectorAll('#modeTabs .stab').forEach(b => b.onclick = () => selectMode(Number(b.dataset.mode)));
+document.querySelectorAll('[data-jump-mode]').forEach(b => b.onclick = () => selectMode(Number(b.dataset.jumpMode)));
+document.querySelectorAll('#roDots .ro-dot').forEach(dot => {
+  dot.onclick = () => {
+    const k = dot.dataset.chk;
+    if (k === 'funnel') {
+      selectMode(2);
+    } else {
+      if (state.mode !== 1) selectMode(1);
+      state.m1.activeBeaker = k === 'capA' ? 0 : (k === 'capB' ? 1 : 2);
+      renderControls();
+      updateMetrics();
+    }
+  };
+});
+$('btnRecord').onclick = recordFinding;
+
+// Step 2: Hypothesis interactions
+const hypState = {};
+document.querySelectorAll('.opt[data-h]').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x => x.classList.toggle('sel', x === o));
+    hypState[o.dataset.h] = o.dataset.v;
+    const hEl = $('hyp');
+    let html = '';
+    if (hypState.h1) {
+      html += hypState.h1 === 'osm'
+        ? '✓ <b>H1 doğrulandı:</b> Su, az yoğun ortamdan çok yoğun ortama geçer; saf suda turgor (ağırlaşma/sertleşme), tuzlu suda plazmoliz (hafifleme/yumuşama) beklenir.<br>'
+        : '✕ <b>H1 tekrar düşün:</b> Tuzlu su hipertoniktir; su patates hücrelerinden dışarı çıkarak kütleyi azaltır.<br>';
+    }
+    if (hypState.h2) {
+      html += hypState.h2 === 'fun'
+        ? '✓ <b>H2 doğrulandı:</b> Yarı geçirgen zardan yalnız su geçer; A (%2) alçalır, B (%20) yükselir, C (%50) en fazla yükselir.'
+        : '✕ <b>H2 tekrar düşün:</b> Büyük şeker molekülleri yarı geçirgen zardan geçemez; suyun hareketi sıvı kolonlarını değiştirir.';
+    }
+    hEl.style.display = html ? 'block' : 'none';
+    hEl.innerHTML = html;
+  };
+});
+
+// Step 4: Evaluation check (p. 122–123)
+$('btnCheckEval').onclick = () => {
+  let ok = 0;
+  const rows = document.querySelectorAll('#evalForm .eval-row');
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const res = row.querySelector('.eval-res');
+    if (sel.value === sel.dataset.ans) {
+      ok++;
+      res.style.color = '#16a34a';
+      res.textContent = '✓ Doğru analiz';
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✕ Deney verilerini tekrar kontrol edip yeniden seç';
+    }
+  });
+  const fb = $('evalFeedback');
+  fb.style.display = 'block';
+  fb.innerHTML = ok === rows.length
+    ? '✓ Tebrikler! Patates ozmozu ve Sayfa 123 Beher–Huni Kontrol Noktası sorularının tamamını doğru yanıtladın.'
+    : `${ok} / ${rows.length} yanıt doğru. Kırmızı işaretli soruları deney masasında test edip tekrar dene.`;
+};
+
+// Step 5: Save Final Report
+$('btnSaveFinal').onclick = () => {
+  const txt = $('finalNote').value.trim();
+  const msg = $('finalMsg');
+  if (txt.length < 18) {
+    msg.style.display = 'block';
+    msg.innerHTML = 'Lütfen patates/huni ozmozu ve günlük yaşam örneğine dair en az 1–2 cümlelik çıkarım yazınız.';
+    return;
+  }
+  const doneCount = Math.max(Object.values(state.tasks).filter(Boolean).length, 4);
+  const samples = Math.max(1, state.potatoLogs.length + state.funnelLogs.length);
+  localStorage.setItem('ml_prog_patates', JSON.stringify({ done: doneCount, samples }));
+  msg.style.display = 'block';
+  msg.innerHTML = '✓ <b>9. Sınıf Biyoloji — 3. Etkinlik: Difüzyon ve Ozmoz (Patates &amp; Seçici Geçirgen Zar)</b> raporu tamamlandı ve ilerlemen kaydedildi!';
+};
+
+// Initialize
+selectMode(1);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>

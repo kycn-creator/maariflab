@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Organik Moleküllerin Tayini</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:255px}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.15s;white-space:nowrap}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;overflow:hidden;background:#e9e4da}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.35deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#0e7490;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#0f4c5c;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(14,116,144,.18);padding-bottom:6px;gap:8px}
+.ro-dots{display:flex;gap:4px;align-items:center;padding-right:42px}
+.ro-dot{width:19px;height:17px;border-radius:9px;font-size:9px;font-weight:700;display:grid;place-items:center;background:#e7e5e4;color:#57534e;font-family:'JetBrains Mono',monospace;cursor:pointer;border:0;transition:.15s}
+.ro-dot.active{background:#0f172a;color:#fff}
+.ro-dot.done{background:#16a34a;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.84);border:1px dashed #cbbba0;border-radius:8px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:13.8px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.3px;color:#1c1917;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b em{font-size:10px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.3px;color:#334155;text-align:center;padding:7px 8px;border-radius:6px;background:#ecfeff;border:1px solid #a5f3fc;border-left:3.5px solid #0e7490;line-height:1.45}
+.eq b{color:#0f172a}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:8px 28px 8px 14px;font-size:12.5px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+/* ---------- Alt Kontrol Paneli: 3 İstasyon + Kontroller ---------- */
+#dock{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 13px;display:flex;flex-direction:column;gap:9px;
+  max-width:calc(100% - 28px);min-width:680px;width:min(850px, calc(100% - 28px));
+}
+.station-tabs{
+  display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;
+  border-bottom:1px solid var(--line);
+}
+.station-tabs::-webkit-scrollbar{display:none}
+.stab{
+  border:1px solid var(--line);background:var(--sub);color:var(--txt);
+  padding:6px 11px;border-radius:8px;font-size:11.8px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:.16s;flex:1 0 auto;justify-content:center;
+}
+.stab:hover{background:#eae6dd}
+.stab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stab .num{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:1px 5px;border-radius:5px;background:rgba(15,23,42,.08);color:#334155}
+.stab.active .num{background:rgba(255,255,255,.18);color:#fff}
+.stab .chk{width:14px;height:14px;border-radius:50%;display:none;place-items:center;background:#16a34a;color:#fff;font-size:9px;font-weight:800}
+.stab.done .chk{display:grid}
+
+#dock .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl-area{flex:1;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;min-width:260px}
+.grp{flex:1;min-width:205px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px;gap:6px}
+.grp label b{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:11px;text-transform:none;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:5.5px 9px;border-radius:8px;font-size:11.8px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:.14s}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.chip.act{border-color:#0f172a;background:#0f172a;color:#fff}
+.chip.act:hover{background:#1e293b}
+.chip.heat{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.chip.heat.on{border-color:#b91c1c;background:#dc2626;color:#fff}
+.chip .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.chip .mk{font-size:10px;color:#16a34a;font-weight:800}
+.rec{border:0;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px;color:#fff;cursor:pointer;background:#0e7490;white-space:nowrap;flex-shrink:0}
+.rec:hover{background:#0c5f75}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100%";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.5px;line-height:1.6;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 10px;font-weight:700}
+h3{font-size:13px;font-weight:700;margin:14px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.card.ok{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+.card.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46;font-weight:600}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.8px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+textarea, select.tbl-sel{
+  width:100%;padding:7px 9px;background:#fff;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12.5px;
+}
+textarea{margin-top:7px;min-height:72px;resize:vertical}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:11.2px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter,sans-serif;font-weight:700;color:var(--mut);font-size:10.3px;text-align:left;padding:6px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:12.5px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0}
+.st-box{border-left:3.5px solid #0e7490;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 12px;margin-bottom:10px}
+.st-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0e7490;font-weight:700;margin-bottom:4px}
+.eval-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.eval-row label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.eval-res{font-size:11.5px;margin-top:4px;font-weight:600}
+
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle;margin-right:4px;border:1px solid rgba(15,23,42,.18)}
+.grid16{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 10px}
+.gcell{background:#f8fafc;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-size:10.5px;line-height:1.25;color:#1e293b}
+.gcell b{font-family:'JetBrains Mono',monospace;color:#0e7490;display:block;font-size:10px}
+.m-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.m-chk{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-weight:600}
+.m-chk input{accent-color:#0e7490;width:15px;height:15px}
+.prog-strip{display:flex;gap:4px;margin:6px 0 10px;flex-wrap:wrap}
+.pbadge{font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
+.pbadge.done{background:#dcfce7;color:#166534;border-color:#86efac}
+
+@media (max-width: 900px){
+  #dock{min-width:0;width:calc(100% - 20px)}
+  #hint{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="/logo.svg" alt="MaarifLab">
+    <span class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>Maarif<em>Lab</em></b></span>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="suyun-ozellikleri.html">Biyoloji · Suyun Özellikleri (6 Deney · 9. Sınıf)</option>
+    <option value="organik-tayin.html" selected>Biyoloji · Organik Moleküllerin Tayini (9. Sınıf)</option>
+    <option value="enzim-katalaz.html">Biyoloji · Katalaz Enzimi: Sıcaklık &amp; pH (9. Sınıf)</option>
+    <option value="mikroskop-hucre.html">Biyoloji · Işık Mikroskobu: Prokaryot &amp; Ökaryot (9. Sınıf)</option>
+    <option value="patates-osmoz.html">Biyoloji · Difüzyon ve Ozmoz: Patates &amp; Zar (9. Sınıf)</option>
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: U-Borusu Osmoz (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="egik-atis.html">Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">Kimya · Modern Atom &amp; Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">Biyoloji · Sinir Sistemi &amp; İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <div class="steps" id="steps">
+    <button class="active" data-t="p1"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Değerlendirme</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="readout" class="float">
+      <div class="ro-title">
+        <span id="roStationTitle">I. Tüp Standı</span>
+        <div class="ro-dots" id="roDots">
+          <button class="ro-dot active" data-st="1" title="I. Tüp Standı & Su Banyosu">I</button>
+          <button class="ro-dot" data-st="2" title="II. Petri Kabı & Yağ Kâğıdı">II</button>
+          <button class="ro-dot" data-st="3" title="III. Bilinmeyen Besin X">III</button>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small id="k1">Besin Örneği</small><b id="v1">Patates</b></div>
+        <div class="tile"><small id="k2">Su Banyosu</small><b id="v2">22.0 <em>°C</em></b></div>
+        <div class="tile"><small id="k3">Son Ayıraç</small><b id="v3">Hazır</b></div>
+        <div class="tile"><small id="k4">Gözlem</small><b id="v4">Bekleniyor</b></div>
+      </div>
+      <div class="eq" id="roEq">
+        <b>Lugol:</b> Mavi-mor &nbsp;|&nbsp; <b>Benedict+Isı:</b> Kiremit &nbsp;|&nbsp; <b>Biüret:</b> Mor
+      </div>
+    </div>
+
+    <div id="toast" class="float"><span id="toastText">Besin seçin, deney tüplerine veya ayıraç düğmelerine tıklayarak renk değişimlerini gözlemleyin.</span></div>
+    <div id="hint" class="float">Tüplere veya reaktif şişelerine doğrudan tıklayabilirsiniz</div>
+
+    <div id="dock" class="float">
+      <div class="station-tabs" id="stationTabs" role="tablist" aria-label="Deney İstasyonları">
+        <button class="stab active" data-st="1"><span class="num">I</span>Tüp Standı &amp; Su Banyosu <span class="chk">✓</span></button>
+        <button class="stab" data-st="2"><span class="num">II</span>Petri Kabı &amp; Yağ Kâğıdı <span class="chk">✓</span></button>
+        <button class="stab" data-st="3"><span class="num">III</span>Bilinmeyen Besin X <span class="chk">✓</span></button>
+      </div>
+      <div class="row">
+        <div class="ctl-area" id="stationControls"></div>
+        <button class="rec" id="btnRecord">+ Bulguyu Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- ADIM 1: BAĞLAM -->
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam · 9. Sınıf Biyoloji (Sayfa 74–75)</div>
+      <h2>8. Etkinlik: Organik Moleküllerin Tayini</h2>
+      <div class="card hl">
+        <b>Besinlerin İçeriği Nasıl Anlaşılır?</b> Tüketilen gıdaların bileşimini ve kalitesini (örneğin saf zeytinyağının saflığını veya süt ürünlerinin içeriğini) belirlemek için <b>ayıraç (indikatör)</b> molekülleri kullanılır. Ayıraçlar hedef organik molekülle etkileşime girerek özgül <b>renk değişimi</b> veya çökelti oluşturur.
+      </div>
+
+      <h3>Organik Moleküllerin Ayıraçları (Sayfa 75 Tablosu)</h3>
+      <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:10px">
+        <table>
+          <thead><tr><th>Molekül</th><th>Ayıraç</th><th>Oluşan Renk</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nişasta</b></td><td>İyot (Lugol)</td><td><span class="swatch" style="background:#312e81"></span>Mavi-mor</td></tr>
+            <tr><td><b>Glikojen</b></td><td>İyot (Lugol)</td><td><span class="swatch" style="background:#991b1b"></span>Kahverengi-kırmızı</td></tr>
+            <tr><td><b>Glikoz / Fruktoz</b></td><td>Benedict / Fehling (+Isı)</td><td><span class="swatch" style="background:#b91c1c"></span>Kiremit kırmızısı</td></tr>
+            <tr><td><b>Proteinler</b></td><td>Biüret reaktifi</td><td><span class="swatch" style="background:#7e22ce"></span>Mor / Menekşe</td></tr>
+            <tr><td><b>Yağlar (Lipit)</b></td><td>Sudan III / Yağ Kâğıdı</td><td><span class="swatch" style="background:#dc2626"></span>Kırmızı / Şeffaf leke</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Maarif Modeli Öğrenme Çıktıları</h3>
+      <div class="card">
+        <ul>
+          <li>Besinlerin yapısında <b>karbohidrat (nişasta, glikoz), lipit ve protein</b> varlığını ayıraçlarla niteliksel olarak tayin eder.</li>
+          <li>Benedict/Fehling tepkimesinde <b>sıcak su banyosu</b> gereksinimini ve <b>saf su kontrol grubunun</b> bilimsel önemini açıklar.</li>
+          <li>Elde ettiği renk ve leke gözlemleriyle <b>Bilinmeyen Besin X</b>'in organik içeriğini kanıta dayalı belirler.</li>
+        </ul>
+      </div>
+
+      <h3>Anahtar Kavramlar</h3>
+      <div class="pills">
+        <span class="pill">Ayıraç (İndikatör)</span>
+        <span class="pill">Lugol (İyot)</span>
+        <span class="pill">Benedict &amp; Fehling</span>
+        <span class="pill">Biüret Reaktifi</span>
+        <span class="pill">Sudan III</span>
+        <span class="pill">Yağ Kâğıdı Testi</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('p2')">Hipotez &amp; Tahmine Geç →</button>
+    </div>
+
+    <!-- ADIM 2: HİPOTEZ -->
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez &amp; Tahmin (Sayfa 76)</div>
+      <h2>Besinlerin İçeriğini Tahmin Et</h2>
+      <p class="muted">Ders kitabı Sayfa 76'daki gibi patates, ekmek, elma/üzüm suyu, yumurta, süt ve zeytinyağının hangi organik molekülleri taşıdığını ve ayıraçlarla ne göstereceğini tahmin et:</p>
+
+      <h3>H1. Karbohidrat Tayini ve Isıtma Koşulu</h3>
+      <div class="opt" data-h="h1" data-v="ok">Nişasta (patates, ekmek) oda sıcaklığında Lugol ile mavi-mor renk verir; indirgen şekerler (üzüm suyu, elma) ise Benedict/Fehling ile ancak sıcak su banyosunda ısıtıldığında kiremit kırmızısına döner.</div>
+      <div class="opt" data-h="h1" data-v="no">Tüm karbohidratlar (hem nişasta hem glikoz) soğuk ortamda tek bir ayıraçla aynı rengi verir; ısıtmaya gerek yoktur.</div>
+
+      <h3>H2. Çok Bileşenli Besinler ve Negatif Kontrol</h3>
+      <div class="opt" data-h="h2" data-v="multi">Süt gibi bir besin birden fazla organik molekül grubunu (şeker, protein ve yağ) birlikte içerebilir; saf su ise hiçbir organik molekül içermediğinden tüm ayıraçlarda negatif kontrol görevi görür.</div>
+      <div class="opt" data-h="h2" data-v="single">Her besin yalnızca tek bir organik molekül türü içerir ve saf su bütün ayıraçlarla renk değiştirir.</div>
+
+      <h3>H3. Yağ Kâğıdı (Süzgeç Kâğıdı) Testi</h3>
+      <div class="opt" data-h="h3" data-v="oil">Yağ içeren besinler (zeytinyağı, ceviz, süt) süzgeç kâğıdı kuruduğunda bile ışığı geçiren kalıcı yarı saydam leke bırakır; saf su ise buharlaşarak iz bırakmaz.</div>
+      <div class="opt" data-h="h3" data-v="water">Su da yağ gibi kuruduktan sonra kâğıtta kalıcı şeffaf leke bırakır; bu yüzden kurutma adımı gereksizdir.</div>
+
+      <div id="hyp" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <h3>Deneysel Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#fef3c7;color:#92400e">BAĞIMSIZ</span><div>Test edilen besin örneği ve damlatılan ayıraç türü (Lugol, Benedict/Fehling, Biüret, Sudan III)</div></div>
+        <div class="var"><span style="background:#dbeafe;color:#1e40af">BAĞIMLI</span><div>Oluşan renk değişimi, kiremit kırmızısı çökelti, yağ halkası veya şeffaf leke</div></div>
+        <div class="var"><span style="background:#dcfce7;color:#166534">KONTROL</span><div>Eşit özüt ve ayıraç hacmi, saf su kontrol grubu ve 92 °C sıcak su banyosu</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p1')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p3')">Deney Masasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: DENEY & GÖZLEM TABLOSU -->
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Laboratuvar Uygulaması (Sayfa 76–77)</div>
+      <h2 id="p3Title">I. Tüp Standı &amp; Sıcak Su Banyosu</h2>
+      <div class="st-box">
+        <div class="st-meta" id="p3Meta">4 Borosilikat Tüp · Lugol · Benedict/Fehling · Biüret · Sudan III</div>
+        <p id="p3Steps" style="font-size:12.6px;color:#1e293b;margin:0"></p>
+      </div>
+
+      <!-- Bilinmeyen Besin X Teşhis Kutusu (İstasyon III aktifken görünür) -->
+      <div id="mysteryBox" class="card warn" style="display:none">
+        <b>Bilinmeyen Besin X (<span id="mysCode">X-1</span>) Teşhis Formu</b>
+        <p class="muted" style="margin-top:3px">Önce 4 ayıracı damlatıp su banyosunu (92 °C) açın ve yağ kâğıdı testini uygulayın. Ardından tespit ettiğiniz organik molekülleri işaretleyin:</p>
+        <div class="m-checks">
+          <label class="m-chk"><input type="checkbox" id="mxStarch"> Nişasta (Lugol)</label>
+          <label class="m-chk"><input type="checkbox" id="mxSugar"> Glikoz/Şeker (Benedict)</label>
+          <label class="m-chk"><input type="checkbox" id="mxProtein"> Protein (Biüret)</label>
+          <label class="m-chk"><input type="checkbox" id="mxLipid"> Lipit/Yağ (Sudan/Kâğıt)</label>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn acc" style="flex:1;margin-top:2px" id="btnCheckMystery">Teşhisi Doğrula</button>
+          <button class="btn ghost" style="margin-top:2px" id="btnNextMystery">Yeni Örnek X</button>
+        </div>
+        <div id="mysteryFeedback" style="font-size:12px;margin-top:7px;font-weight:600"></div>
+      </div>
+
+      <h3>Tamamlanan Temel Görevler (<span id="savedCount">0</span> / 6)</h3>
+      <div class="prog-strip" id="progStrip">
+        <span class="pbadge" data-m="starch">1. Nişasta</span>
+        <span class="pbadge" data-m="sugar">2. Glikoz+Isı</span>
+        <span class="pbadge" data-m="protein">3. Protein</span>
+        <span class="pbadge" data-m="multi">4. Süt (Çoklu)</span>
+        <span class="pbadge" data-m="lipid">5. Lipit/Kâğıt</span>
+        <span class="pbadge" data-m="mystery">6. Besin X</span>
+      </div>
+
+      <h3>Sayfa 77 Gözlem ve Bulgular Tablosu (<span id="sampleCount">0</span> Kayıt)</h3>
+      <div id="obsWrap">
+        <div class="empty">Seçili besine ayıraç damlatıp gözlemini yaptıktan sonra alttaki <b>+ Bulguyu Kaydet</b> düğmesine bas.</div>
+      </div>
+
+      <div id="p3Note" class="card ok" style="display:none;margin-top:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p2')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p4')">Analiz (Sayfa 78 Grid) →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: SAYFA 78 KONTROL NOKTASI (YAPILANDIRILMIŞ GRİD) -->
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Sayfa 78 Kontrol Noktası (Yapılandırılmış Grid)</div>
+      <h2>Besinler, Ayıraçlar ve Renk Eşleştirme</h2>
+      <p class="muted">Ders kitabı Sayfa 78'deki harflendirilmiş 16 kutucuğu inceleyip aşağıdaki 6 soruyu yanıtla:</p>
+
+      <div class="grid16" aria-label="Sayfa 78 Yapılandırılmış Grid">
+        <div class="gcell"><b>A</b>Ayçiçeği yağı</div>
+        <div class="gcell"><b>B</b>Makarna</div>
+        <div class="gcell"><b>C</b>Nohut</div>
+        <div class="gcell"><b>Ç</b>Et</div>
+        <div class="gcell"><b>D</b>Ceviz</div>
+        <div class="gcell"><b>E</b>Kuyruk yağı</div>
+        <div class="gcell"><b>F</b>Patates</div>
+        <div class="gcell"><b>G</b>Süt</div>
+        <div class="gcell"><b>Ğ</b>İyot</div>
+        <div class="gcell"><b>H</b>Bakla</div>
+        <div class="gcell"><b>I</b>Sudan III</div>
+        <div class="gcell"><b>İ</b>Yumurta</div>
+        <div class="gcell"><b>J</b>Eter</div>
+        <div class="gcell"><b>K</b>Biüret</div>
+        <div class="gcell"><b>L</b>Benedict çöz.</div>
+        <div class="gcell"><b>M</b>Fehling çöz.</div>
+      </div>
+
+      <div id="evalForm">
+        <div class="eval-row">
+          <label>1. Hangi kutucuklardaki besinler protein açısından zengindir?</label>
+          <select class="tbl-sel" data-ans="q1_ok">
+            <option value="">Kutucuk grubunu seçiniz…</option>
+            <option value="q1_no1">A, E, F (Ayçiçeği yağı, Kuyruk yağı, Patates)</option>
+            <option value="q1_ok">C, Ç, G, H, İ (Nohut, Et, Süt, Bakla, Yumurta)</option>
+            <option value="q1_no2">B, F, J (Makarna, Patates, Eter)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>2. Hangi kutucuklardaki ayıraçlar karbohidratlarla renk değişimi gösterir?</label>
+          <select class="tbl-sel" data-ans="q2_ok">
+            <option value="">Kutucuk grubunu seçiniz…</option>
+            <option value="q2_ok">Ğ, L, M (İyot, Benedict çözeltisi, Fehling çözeltisi)</option>
+            <option value="q2_no1">I, J, K (Sudan III, Eter, Biüret)</option>
+            <option value="q2_no2">I, K (Sudan III, Biüret)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>3. Hangi kutucuktaki ayıraç yağlarla kırmızı/turuncu renk verir?</label>
+          <select class="tbl-sel" data-ans="q3_ok">
+            <option value="">Kutucuk seçiniz…</option>
+            <option value="q3_no1">Ğ (İyot / Lugol)</option>
+            <option value="q3_no2">K (Biüret)</option>
+            <option value="q3_ok">I (Sudan III)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>4. Hangi kutucuklardaki besinler karbohidrat (nişasta/şeker) içerir?</label>
+          <select class="tbl-sel" data-ans="q4_ok">
+            <option value="">Kutucuk grubunu seçiniz…</option>
+            <option value="q4_ok">B, C, F, G, H (Makarna, Nohut, Patates, Süt, Bakla)</option>
+            <option value="q4_no1">A, E, Ç (Ayçiçeği yağı, Kuyruk yağı, Et)</option>
+            <option value="q4_no2">A, D, E (Ayçiçeği yağı, Ceviz, Kuyruk yağı)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>5. Hangi kutucuklardaki ayıraçlar proteinlerle renk değişimi gösterir? (Sayfa 75)</label>
+          <select class="tbl-sel" data-ans="q5_ok">
+            <option value="">Kutucuk grubunu seçiniz…</option>
+            <option value="q5_no1">Ğ, I (İyot, Sudan III)</option>
+            <option value="q5_ok">K, M (Biüret → mor; Fehling → menekşe rengi)</option>
+            <option value="q5_no2">J, L (Eter, Benedict)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row" style="border-bottom:none">
+          <label>6. Hangi kutucuklardaki ayıraçlar indirgen şekerlerle ısıtılınca kiremit kırmızısı verir?</label>
+          <select class="tbl-sel" data-ans="q6_ok">
+            <option value="">Kutucuk grubunu seçiniz…</option>
+            <option value="q6_no1">Ğ, K (İyot, Biüret)</option>
+            <option value="q6_ok">L, M (Benedict çözeltisi, Fehling çözeltisi)</option>
+            <option value="q6_no2">I, J (Sudan III, Eter)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+      </div>
+
+      <button class="btn acc" style="width:100%;margin-top:8px" id="btnCheckEval">Kontrol Noktasını Puanla</button>
+      <div id="evalFeedback" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p3')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p5')">Günlük Hayat &amp; Rapora Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: DEĞERLENDİRME & RAPOR -->
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Değerlendirme &amp; Endüstriyel Transfer (Sayfa 74–77)</div>
+      <h2>Ayıraçların Günlük Yaşam ve Endüstrideki Rolü</h2>
+      <div class="ctx">
+        <div class="card"><b>Zeytinyağı &amp; Gıda Güvenliği</b><div class="muted">Basit ayıraç ve yağ testleri gıdaların saflığını doğrulayıp tüketici farkındalığını artırır.</div></div>
+        <div class="card"><b>Gıda Endüstrisi</b><div class="muted">Ürünlerdeki nişasta içeriğini Lugol, protein miktarını ise Biüret testiyle kalite kontrol eder.</div></div>
+        <div class="card"><b>İlaç &amp; Kozmetik</b><div class="muted">İlaç bileşenlerinin saflığı ve kozmetik formüllerin doğruluğu ayıraç analizleriyle test edilir.</div></div>
+        <div class="card"><b>Çevre &amp; Atık Su Analizi</b><div class="muted">Endüstriyel atık sulardaki zararlı organik bileşiklerin tespiti ve izlenmesinde kullanılır.</div></div>
+      </div>
+
+      <h3>Deney Raporu Sonuç Değerlendirmesi</h3>
+      <p class="muted">Yaptığın deneylere dayanarak bir besinde birden fazla organik molekül bulunmasını (ör. süt veya Besin X) ve saf su kontrol grubunun neden gerekli olduğunu 1–2 cümleyle açıkla:</p>
+      <textarea id="finalNote" placeholder="Örneğin: Süt örneğinde hem Benedict ile kiremit kırmızısı, hem Biüret ile mor hem de Sudan III/yağ kâğıdı ile pozitif sonuç aldık. Saf su kontrolü, renk değişiminin yalnızca organik molekülden kaynaklandığını kanıtlar…"></textarea>
+      <button class="btn acc" style="width:100%" id="btnSaveFinal">Etkinlik Raporunu Tamamla ✓</button>
+      <div id="finalMsg" class="card ok" style="display:none;margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawGlassVesselBack25D,
+  drawLiquidBack25D,
+  drawLiquidFront25D,
+  drawGlassVesselFront25D,
+  drawReagentBottle25D,
+  drawBadge25D,
+  drawArrow25D,
+  drawCylinder25D
+} from '../src/lab/canvas25d.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ============================================================================
+// TEXTBOOK SCIENCE DATA (MEB 9. Sınıf Biyoloji, Sayfa 74–78)
+// ============================================================================
+const FOODS = {
+  patates: {
+    id: 'patates', name: 'Patates', short: 'Patates',
+    desc: 'Nişasta bakımından zengin yumru özütü',
+    baseRGBA: [242, 236, 212, 0.88],
+    petriKind: 'patates',
+    has: { starch: true, sugar: false, protein: false, lipid: false }
+  },
+  ekmek: {
+    id: 'ekmek', name: 'Ekmek', short: 'Ekmek',
+    desc: 'Buğday unu kaynaklı nişasta özütü',
+    baseRGBA: [236, 222, 192, 0.88],
+    petriKind: 'ekmek',
+    has: { starch: true, sugar: false, protein: false, lipid: false }
+  },
+  uzum: {
+    id: 'uzum', name: 'Üzüm Suyu / Elma', short: 'Üzüm / Elma',
+    desc: 'Glikoz ve fruktoz (indirgen şeker) içeren meyve özütü',
+    baseRGBA: [232, 210, 172, 0.72],
+    petriKind: 'elma',
+    has: { starch: false, sugar: true, protein: false, lipid: false }
+  },
+  yumurta: {
+    id: 'yumurta', name: 'Yumurta Akı', short: 'Yumurta Akı',
+    desc: 'Albümin proteini bakımından zengin berrak çözelti',
+    baseRGBA: [246, 244, 226, 0.66],
+    petriKind: 'yumurta',
+    has: { starch: false, sugar: false, protein: true, lipid: false }
+  },
+  sut: {
+    id: 'sut', name: 'Süt', short: 'Süt',
+    desc: 'Laktoz (indirgen şeker), kazein proteini ve süt yağı içerir',
+    baseRGBA: [250, 249, 245, 0.96],
+    petriKind: 'sut',
+    has: { starch: false, sugar: true, protein: true, lipid: true }
+  },
+  zeytinyagi: {
+    id: 'zeytinyagi', name: 'Zeytinyağı / Ceviz', short: 'Zeytinyağı',
+    desc: 'Doymamış yağ asitleri ve trigliserit (lipit) kaynağı',
+    baseRGBA: [234, 198, 72, 0.88],
+    petriKind: 'ceviz',
+    has: { starch: false, sugar: false, protein: false, lipid: true }
+  },
+  safsu: {
+    id: 'safsu', name: 'Saf Su (Kontrol)', short: 'Saf Su',
+    desc: 'Organik molekül içermeyen negatif kontrol grubu',
+    baseRGBA: [204, 236, 252, 0.42],
+    petriKind: 'safsu',
+    has: { starch: false, sugar: false, protein: false, lipid: false }
+  }
+};
+
+const MYSTERY_PROFILES = [
+  {
+    code: 'X-1',
+    reveal: 'Nohut / Bakla Özütü (Sayfa 76 & 78)',
+    hint: 'Hem karbohidrat (nişasta) hem bitkisel protein yönünden zengin baklagil!',
+    baseRGBA: [236, 228, 206, 0.88],
+    has: { starch: true, sugar: false, protein: true, lipid: false }
+  },
+  {
+    code: 'X-2',
+    reveal: 'Ceviz / Fındık Ezmesi (Sayfa 76)',
+    hint: 'Yağlı tohumlarda yüksek lipit ile birlikte bitkisel protein bulunur!',
+    baseRGBA: [224, 204, 172, 0.90],
+    has: { starch: false, sugar: false, protein: true, lipid: true }
+  },
+  {
+    code: 'X-3',
+    reveal: 'Ballı Süt Karışımı',
+    hint: 'Glikoz/fruktoz, kazein proteini ve süt yağını bir arada içerir!',
+    baseRGBA: [248, 241, 218, 0.92],
+    has: { starch: false, sugar: true, protein: true, lipid: true }
+  },
+  {
+    code: 'X-4',
+    reveal: 'Elmalı Patates Püresi',
+    hint: 'Patatesten gelen nişasta ile elmadan gelen indirgen şekeri (fruktoz/glikoz) taşır!',
+    baseRGBA: [242, 232, 198, 0.88],
+    has: { starch: true, sugar: true, protein: false, lipid: false }
+  }
+];
+
+const REAGENTS = {
+  lugol: {
+    id: 'lugol', label: 'Lugol (İyot)', short: 'Lugol', tubeIdx: 0,
+    target: 'starch', targetTr: 'Nişasta',
+    bottleCol: '#b45309', dropCol: '#d97706',
+    negRGBA: [202, 146, 52, 0.86],
+    posRGBA: [38, 30, 108, 0.95],
+    posText: 'Mavi-Mor (+)',
+    negText: 'Sarı-Kehribar (−)',
+    eq: '<b>Lugol (İyot):</b> Nişasta + I₂ → <b>Mavi-mor</b> kompleks'
+  },
+  benedict: {
+    id: 'benedict', label: 'Benedict', short: 'Benedict', tubeIdx: 1,
+    target: 'sugar', targetTr: 'Glikoz / Fruktoz',
+    bottleCol: '#0284c7', dropCol: '#0ea5e9',
+    negRGBA: [14, 148, 206, 0.84],
+    posRGBA: [185, 38, 24, 0.95],
+    posText: 'Kiremit Kırmızısı (+)',
+    negText: 'Açık Mavi (−)',
+    needsHeat: true,
+    eq: '<b>Benedict / Fehling + Isı (92 °C):</b> Glikoz/Fruktoz → <b>Kiremit kırmızısı</b> çökelti'
+  },
+  biuret: {
+    id: 'biuret', label: 'Biüret', short: 'Biüret', tubeIdx: 2,
+    target: 'protein', targetTr: 'Protein',
+    bottleCol: '#2563eb', dropCol: '#3b82f6',
+    negRGBA: [74, 144, 226, 0.80],
+    posRGBA: [126, 34, 206, 0.93],
+    posText: 'Mor / Menekşe (+)',
+    negText: 'Açık Mavi (−)',
+    eq: '<b>Biüret (CuSO₄ + NaOH):</b> Peptit bağları → <b>Mor / menekşe</b> renk'
+  },
+  sudan: {
+    id: 'sudan', label: 'Sudan III', short: 'Sudan III', tubeIdx: 3,
+    target: 'lipid', targetTr: 'Lipit (Yağ)',
+    bottleCol: '#dc2626', dropCol: '#ef4444',
+    negRGBA: [232, 164, 152, 0.72],
+    posRGBA: [220, 44, 28, 0.92],
+    posText: 'Kırmızı Yağ Fazı (+)',
+    negText: 'Soluk Pembe (−)',
+    eq: '<b>Sudan III:</b> Lipit tabakasında <b>kırmızı-turuncu</b> boyanma ve yağ halkası'
+  }
+};
+
+const STATIONS = {
+  1: {
+    code: 'I',
+    roTitle: 'I. Tüp Standı',
+    title: 'I. Tüp Standı & Sıcak Su Banyosu',
+    meta: '4 Borosilikat Tüp · Lugol · Benedict/Fehling (+92 °C) · Biüret · Sudan III',
+    steps: 'Aşağıdan bir besin örneği seçin. Tüplere veya ayıraç düğmelerine tıklayarak Lugol, Benedict/Fehling, Biüret ve Sudan III damlatın. İndirgen şeker (glikoz/fruktoz) tepkimesi için Sıcak Su Banyosunu (92 °C) açmayı unutmayın!',
+    toast: 'Besin seçin ve ayıraç damlatın. Benedict/Fehling tepkimesi için Sıcak Su Banyosunu (92 °C) açın.'
+  },
+  2: {
+    code: 'II',
+    roTitle: 'II. Petri & Kâğıt',
+    title: 'II. Petri Kabı & Yağ Kâğıdı (Süzgeç Kâğıdı)',
+    meta: 'Cam Petri Kabı · Süzgeç Kâğıdı · Arka Işık Kutusu',
+    steps: 'Soldaki petri kabındaki katı/sıvı besin örneğine Lugol, Biüret veya Sudan III damlatarak doğrudan renk değişimini gözlemleyin. Sağdaki süzgeç kâğıdına besini sürüp "Kurut & Işığa Tut" düğmesiyle kalıcı şeffaf yağ lekesini test edin.',
+    toast: 'Petri kabındaki besine ayıraç damlatın veya sağdaki süzgeç kâğıdına sürüp kurutarak şeffaf yağ lekesini test edin.'
+  },
+  3: {
+    code: 'III',
+    roTitle: 'III. Besin X',
+    title: 'III. Bilinmeyen Besin X (Dedektiflik Laboratuvarı)',
+    meta: '4 Ayıraç Tüpü + 92 °C Su Banyosu + Yağ Kâğıdı Kartı',
+    steps: 'İçeriği gizli olan Bilinmeyen Besin X örneğine tüm ayıraçları uygulayın, su banyosunu ısıtın ve yağ kâğıdı testini yapın. Gözlemlerinize göre sağdaki Teşhis Formu’ndan hangi organik moleküllerin bulunduğunu doğrulayın.',
+    toast: 'Bilinmeyen Besin X hazır! Ayıraçları damlatıp 92 °C su banyosunu açın, ardından teşhisinizi doğrulayın.'
+  }
+};
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+function makeTubes(baseRGBA) {
+  return ['lugol', 'benedict', 'biuret', 'sudan'].map((rid) => ({
+    reagent: rid,
+    added: false,
+    progress: 0,      // 0..1 reaction color blend
+    color: [...baseRGBA],
+    ripple: 0,
+    precip: 0         // Benedict precipitate settling 0..1
+  }));
+}
+
+const state = {
+  station: 1,
+  foodId: 'patates',
+  sugarReagent: 'benedict', // 'benedict' or 'fehling'
+  waterBathOn: false,
+  bathTemp: 22.0,
+  tube2Lift: 0,       // 0 in rack -> 1 dipped in hot water bath
+  activeReagent: null,
+  tubes: makeTubes(FOODS.patates.baseRGBA),
+
+  // Dropper animation
+  dropper: {
+    active: false,
+    t: 0,
+    targetMode: 'tube', // 'tube' or 'petri'
+    tubeIdx: 0,
+    color: '#d97706',
+    reagentId: 'lugol',
+    dropped: false
+  },
+
+  // Station II: Petri & Filter Paper
+  petri: {
+    foodId: 'patates',
+    reagent: null,
+    stain: 0,
+    stainRGBA: [38, 30, 108, 0.9]
+  },
+  paper: {
+    applied: false,
+    drying: false,
+    dryPct: 0,
+    backlight: false
+  },
+
+  // Station III: Mystery Food X
+  mysteryIdx: 0,
+  mysteryTubes: makeTubes(MYSTERY_PROFILES[0].baseRGBA),
+  mysteryPaperTested: false,
+  mysterySolved: false,
+
+  // Progress & Observation Log
+  milestones: {
+    starch: false,
+    sugar: false,
+    protein: false,
+    multi: false,
+    lipid: false,
+    mystery: false
+  },
+  recordedFoods: {},
+  logs: []
+};
+
+// Hit regions updated every canvas frame for direct clicking
+let hitRegions = [];
+
+function getActiveProfile() {
+  if (state.station === 3) {
+    const m = MYSTERY_PROFILES[state.mysteryIdx];
+    return { id: 'mystery_' + m.code, name: `Bilinmeyen Besin ${m.code}`, short: `Besin ${m.code}`, baseRGBA: m.baseRGBA, has: m.has, isMystery: true };
+  }
+  if (state.station === 2) return FOODS[state.petri.foodId];
+  return FOODS[state.foodId];
+}
+
+function getActiveTubes() {
+  return state.station === 3 ? state.mysteryTubes : state.tubes;
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function lerpRGBA(c1, c2, t) {
+  return [
+    lerp(c1[0], c2[0], t),
+    lerp(c1[1], c2[1], t),
+    lerp(c1[2], c2[2], t),
+    lerp(c1[3], c2[3], t)
+  ];
+}
+function rgbaStr(c, alphaMul = 1) {
+  return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${(c[3] * alphaMul).toFixed(3)})`;
+}
+
+// Compute realistic Benedict/Fehling thermal ramp color based on bathTemp (22 -> 92°C)
+function getBenedictColor(hasSugar, temp, baseCol) {
+  const coldBlue = state.sugarReagent === 'fehling' ? [26, 78, 212, 0.86] : [14, 148, 206, 0.84];
+  if (!hasSugar) return coldBlue;
+  if (temp < 42) return coldBlue;
+  if (temp < 60) {
+    const u = (temp - 42) / 18;
+    return lerpRGBA(coldBlue, [22, 163, 74, 0.88], u); // green
+  }
+  if (temp < 76) {
+    const u = (temp - 60) / 16;
+    return lerpRGBA([22, 163, 74, 0.88], [217, 152, 18, 0.92], u); // yellow-amber
+  }
+  const u = Math.min(1, (temp - 76) / 14);
+  return lerpRGBA([217, 152, 18, 0.92], [185, 38, 22, 0.96], u); // brick red
+}
+
+function showToast(msg) {
+  document.body.classList.remove('ml-hide-toast');
+  const el = $('toastText');
+  if (el) el.innerHTML = msg;
+}
+
+// ============================================================================
+// ACTIONS: SELECT FOOD, TRIGGER DROPPER, WATER BATH, PETRI, PAPER
+// ============================================================================
+function selectFood(id) {
+  state.foodId = id;
+  state.tubes = makeTubes(FOODS[id].baseRGBA);
+  state.activeReagent = null;
+  renderControls();
+  updateMetrics();
+  showToast(`<b>${FOODS[id].name}</b> tüplere dolduruldu. Ayıraç seçerek veya tüplere tıklayarak test edin.`);
+}
+
+function selectPetriFood(id) {
+  state.petri.foodId = id;
+  state.petri.reagent = null;
+  state.petri.stain = 0;
+  state.paper = { applied: false, drying: false, dryPct: 0, backlight: false };
+  renderControls();
+  updateMetrics();
+  showToast(`Petri kabına ve yağ kâğıdı istasyonuna <b>${FOODS[id].name}</b> yerleştirildi.`);
+}
+
+function resetTubes() {
+  const prof = getActiveProfile();
+  if (state.station === 3) {
+    state.mysteryTubes = makeTubes(prof.baseRGBA);
+    state.mysteryPaperTested = false;
+  } else {
+    state.tubes = makeTubes(prof.baseRGBA);
+  }
+  state.activeReagent = null;
+  renderControls();
+  updateMetrics();
+  showToast('Deney tüpleri saf suyla yıkandı ve taze besin özütü dolduruldu.');
+}
+
+function addReagentToTube(rid, silent = false) {
+  const tubes = getActiveTubes();
+  const r = REAGENTS[rid];
+  const tube = tubes[r.tubeIdx];
+  state.activeReagent = rid;
+  state.dropper = {
+    active: true,
+    t: 0,
+    targetMode: 'tube',
+    tubeIdx: r.tubeIdx,
+    color: rid === 'benedict' && state.sugarReagent === 'fehling' ? '#1d4ed8' : r.dropCol,
+    reagentId: rid,
+    dropped: false
+  };
+  if (!silent) {
+    const prof = getActiveProfile();
+    const pos = prof.has[r.target];
+    const rName = rid === 'benedict' ? (state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict') : r.label;
+    if (rid === 'benedict' && !state.waterBathOn) {
+      showToast(`<b>${rName}</b> damlatıldı. İndirgen şeker (glikoz/fruktoz) tepkimesini görmek için <b>Sıcak Su Banyosunu (92 °C)</b> açın!`);
+    } else if (rid === 'benedict' && state.waterBathOn) {
+      showToast(pos
+        ? `<b>${rName} + 92 °C Isı:</b> Mavi → Yeşil → Sarı → <b>Kiremit kırmızısı</b> çökelti oluşuyor!`
+        : `<b>${rName} + 92 °C Isı:</b> Sıcak su banyosunda bile renk mavi kaldı — indirgen şeker yok (−).`);
+    } else {
+      showToast(pos
+        ? `<b>${rName} (+) Pozitif:</b> ${prof.short} örneğinde <b>${r.posText}</b> gözlendi!`
+        : `<b>${rName} (−) Negatif:</b> ${prof.short} örneğinde belirgin renk değişimi yok (${r.negText}).`);
+    }
+  }
+  // Apply immediately if user rapidly clicks multiple tubes
+  tube.added = true;
+  tube.ripple = 1.0;
+  $('roEq').innerHTML = r.eq;
+  renderControls();
+  updateMetrics();
+}
+
+function addAllReagents() {
+  const tubes = getActiveTubes();
+  ['lugol', 'benedict', 'biuret', 'sudan'].forEach((rid, idx) => {
+    tubes[idx].added = true;
+    tubes[idx].ripple = 1.0;
+  });
+  state.activeReagent = 'lugol';
+  state.dropper = {
+    active: true, t: 0, targetMode: 'tube', tubeIdx: 0, color: REAGENTS.lugol.dropCol, reagentId: 'lugol', dropped: true
+  };
+  const prof = getActiveProfile();
+  renderControls();
+  updateMetrics();
+  if (!state.waterBathOn) {
+    showToast(`<b>${prof.short}</b> için 4 ayıraç birden damlatıldı! Şeker testi için <b>Sıcak Su Banyosunu</b> da açın.`);
+  } else {
+    showToast(`<b>${prof.short}</b> için 4 ayıraç tamamlandı ve 2. tüp 92 °C su banyosunda ısıtılıyor!`);
+  }
+}
+
+function toggleWaterBath() {
+  state.waterBathOn = !state.waterBathOn;
+  renderControls();
+  updateMetrics();
+  if (state.waterBathOn) {
+    const tubes = getActiveTubes();
+    const prof = getActiveProfile();
+    if (!tubes[1].added) {
+      showToast('Sıcak Su Banyosu açıldı (92 °C’ye ısınıyor). 2. tüpe <b>Benedict/Fehling</b> damlatın!');
+    } else {
+      showToast(prof.has.sugar
+        ? '2. tüp Sıcak Su Banyosuna (92 °C) alındı! Glikoz/fruktoz varlığında <b>kiremit kırmızısı</b> çökelti oluşuyor!'
+        : '2. tüp Sıcak Su Banyosuna (92 °C) alındı — indirgen şeker olmadığından çözelti mavi kalıyor.');
+    }
+  } else {
+    showToast('Sıcak Su Banyosu kapatıldı; 2. tüp standa geri alındı ve su soğuyor.');
+  }
+}
+
+function applyPetriReagent(rid) {
+  const prof = FOODS[state.petri.foodId];
+  const r = REAGENTS[rid];
+  state.petri.reagent = rid;
+  state.petri.stain = 0.05;
+  const pos = prof.has[r.target];
+  state.petri.stainRGBA = pos ? r.posRGBA : r.negRGBA;
+  state.dropper = {
+    active: true, t: 0, targetMode: 'petri', tubeIdx: 0, color: r.dropCol, reagentId: rid, dropped: false
+  };
+  $('roEq').innerHTML = r.eq;
+  renderControls();
+  updateMetrics();
+  showToast(pos
+    ? `Petri kabındaki <b>${prof.short}</b> örneğinde <b>${r.label}</b> ile <b>${r.posText}</b> oluştu!`
+    : `Petri kabındaki <b>${prof.short}</b> örneğinde <b>${r.label}</b> ile pozitif tepkime gözlenmedi.`);
+}
+
+function applyFilterPaper() {
+  state.paper.applied = true;
+  state.paper.drying = false;
+  state.paper.dryPct = 0;
+  state.paper.backlight = false;
+  $('roEq').innerHTML = '<b>Yağ Kâğıdı Testi:</b> Kuruyunca <b>kalıcı şeffaf leke</b> → Lipit (+); leke kaybolursa → Lipit (−)';
+  renderControls();
+  updateMetrics();
+  showToast(`<b>${FOODS[state.petri.foodId].short}</b> süzgeç kâğıdına sürüldü. Şimdi <b>Kurut &amp; Işığa Tut</b> düğmesine basın!`);
+}
+
+function dryAndCheckPaper() {
+  if (!state.paper.applied) {
+    applyFilterPaper();
+  }
+  state.paper.drying = true;
+  state.paper.backlight = true;
+  renderControls();
+  updateMetrics();
+  const pos = FOODS[state.petri.foodId].has.lipid;
+  showToast(pos
+    ? 'Kâğıt kurutulup ışığa tutuldu: <b>Kalıcı şeffaf yağ lekesi</b> ışığı geçiriyor — <b>Lipit (+)</b>!'
+    : 'Kâğıt kurutulup ışığa tutuldu: Su buharlaştı, leke kayboldu — <b>Lipit (−)</b>.');
+}
+
+// ============================================================================
+// TELEMETRY & PROGRESS SAVING
+// ============================================================================
+function updateProgressUI() {
+  const doneCount = Object.values(state.milestones).filter(Boolean).length;
+  const samplesCount = state.logs.length;
+  $('savedCount').textContent = doneCount;
+  $('sampleCount').textContent = samplesCount;
+  document.querySelectorAll('#progStrip .pbadge').forEach((b) => {
+    b.classList.toggle('done', !!state.milestones[b.dataset.m]);
+  });
+
+  // Mark station tabs done when their key task is achieved
+  const stDone = {
+    1: state.milestones.starch && state.milestones.sugar && state.milestones.protein,
+    2: state.milestones.lipid,
+    3: state.milestones.mystery
+  };
+  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('done', !!stDone[Number(b.dataset.st)]));
+  document.querySelectorAll('.ro-dot').forEach(d => d.classList.toggle('done', !!stDone[Number(d.dataset.st)]));
+
+  if (doneCount >= 6) {
+    const note = $('p3Note');
+    note.style.display = 'block';
+    note.innerHTML = '✓ <b>6 temel laboratuvar görevinin tamamı başarıyla tamamlandı!</b> Şimdi <b>4. Adım (Analiz)</b> bölümüne geçip Sayfa 78 Yapılandırılmış Grid kontrol noktasını çözebilirsin.';
+  }
+  localStorage.setItem('ml_prog_organik', JSON.stringify({ done: doneCount, samples: samplesCount }));
+}
+
+function updateMetrics() {
+  const s = state.station;
+  if (s === 1 || s === 3) {
+    const prof = getActiveProfile();
+    const tubes = getActiveTubes();
+    $('k1').textContent = 'Besin Örneği';
+    $('v1').textContent = prof.short;
+    $('k2').textContent = 'Su Banyosu';
+    $('v2').innerHTML = `${state.bathTemp.toFixed(1)} <em>°C</em>`;
+    $('k3').textContent = 'Son Ayıraç';
+    const r = state.activeReagent ? REAGENTS[state.activeReagent] : null;
+    if (r) {
+      const rName = r.id === 'benedict' ? (state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict') : r.short;
+      $('v3').textContent = rName;
+      const t = tubes[r.tubeIdx];
+      $('k4').textContent = 'Renk / Sonuç';
+      if (!t.added) {
+        $('v4').textContent = 'Bekleniyor';
+      } else if (r.id === 'benedict' && state.bathTemp < 78) {
+        $('v4').textContent = state.waterBathOn ? 'Isınıyor…' : 'Isıtma Gerekli';
+      } else {
+        $('v4').textContent = prof.has[r.target] ? r.posText : r.negText;
+      }
+    } else {
+      $('v3').textContent = `${tubes.filter(x => x.added).length}/4 Tüp`;
+      $('k4').textContent = 'Gözlem';
+      $('v4').textContent = tubes.some(x => x.added) ? 'Analiz Hazır' : 'Bekleniyor';
+    }
+  } else {
+    const prof = FOODS[state.petri.foodId];
+    $('k1').textContent = 'Besin Örneği';
+    $('v1').textContent = prof.short;
+    $('k2').textContent = 'Petri Testi';
+    if (state.petri.reagent) {
+      const r = REAGENTS[state.petri.reagent];
+      $('v2').textContent = prof.has[r.target] ? r.posText : 'Değişim Yok';
+    } else {
+      $('v2').textContent = 'Bekleniyor';
+    }
+    $('k3').textContent = 'Yağ Kâğıdı';
+    $('v3').textContent = !state.paper.applied ? 'Kuru Kâğıt' : (state.paper.dryPct >= 95 ? 'Kurudu · Işık Açık' : (state.paper.drying ? `Kuruyor %${Math.round(state.paper.dryPct)}` : 'Islak Leke'));
+    $('k4').textContent = 'Lipit Sonucu';
+    if (state.paper.applied && state.paper.dryPct >= 95) {
+      $('v4').textContent = prof.has.lipid ? 'Şeffaf Leke (+)' : 'İz Yok (−)';
+    } else {
+      $('v4').textContent = 'Kurutunuz';
+    }
+  }
+}
+
+function recordFinding() {
+  const s = state.station;
+  if (s === 1 || s === 3) {
+    const prof = getActiveProfile();
+    const tubes = getActiveTubes();
+    const tested = tubes.filter(t => t.added);
+    if (tested.length === 0) {
+      showToast('Önce en az bir ayıraç damlatıp renk değişimini gözlemleyin.');
+      return;
+    }
+    if (tubes[1].added && prof.has.sugar && state.bathTemp < 78) {
+      showToast('Benedict/Fehling tepkimesi için önce <b>Sıcak Su Banyosunu (92 °C)</b> açıp rengin kiremit kırmızısına dönmesini bekleyin!');
+      return;
+    }
+
+    const obsParts = [];
+    const foundMols = [];
+    tested.forEach((t) => {
+      const r = REAGENTS[t.reagent];
+      const pos = prof.has[r.target];
+      const rLabel = r.id === 'benedict' ? (state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict') : r.short;
+      if (pos && (r.id !== 'benedict' || state.bathTemp >= 78)) {
+        obsParts.push(`${rLabel}: ${r.posText}`);
+        foundMols.push(r.targetTr);
+      } else {
+        obsParts.push(`${rLabel}: (−)`);
+      }
+    });
+
+    if (s === 3 && state.mysteryPaperTested) {
+      obsParts.push(prof.has.lipid ? 'Kâğıt: Şeffaf (+)' : 'Kâğıt: İz yok (−)');
+      if (prof.has.lipid && !foundMols.includes('Lipit (Yağ)')) foundMols.push('Lipit (Yağ)');
+    }
+
+    const resultStr = foundMols.length ? foundMols.join(', ') + ' (+)' : 'Organik molekül yok (Kontrol)';
+    const reagStr = tested.map(t => t.reagent === 'benedict' ? (state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict') : REAGENTS[t.reagent].short).join(', ');
+    addLogRow(prof.short, reagStr, obsParts.join(' · '), resultStr);
+
+    // Update milestones
+    if ((prof.id === 'patates' || prof.id === 'ekmek') && tubes[0].added) state.milestones.starch = true;
+    if (prof.id === 'uzum' && tubes[1].added && state.bathTemp >= 78) state.milestones.sugar = true;
+    if (prof.id === 'yumurta' && tubes[2].added) state.milestones.protein = true;
+    if (prof.id === 'sut' && tested.length >= 2) state.milestones.multi = true;
+    if (prof.id === 'zeytinyagi' && tubes[3].added) state.milestones.lipid = true;
+    state.recordedFoods[prof.id] = true;
+
+    updateProgressUI();
+    renderControls();
+    showToast(`✓ <b>${prof.short}</b> bulguları Sayfa 77 tablosuna kaydedildi!`);
+  } else {
+    const prof = FOODS[state.petri.foodId];
+    if (!state.petri.reagent && !(state.paper.applied && state.paper.dryPct >= 95)) {
+      showToast('Önce petri kabına ayıraç damlatın veya yağ kâğıdını kurutup ışığa tutun.');
+      return;
+    }
+    const rList = [];
+    const oList = [];
+    const fList = [];
+    if (state.petri.reagent) {
+      const r = REAGENTS[state.petri.reagent];
+      const pos = prof.has[r.target];
+      rList.push(`Petri ${r.short}`);
+      oList.push(pos ? r.posText : 'Değişim yok (−)');
+      if (pos) fList.push(r.targetTr);
+      if ((prof.id === 'patates' || prof.id === 'ekmek') && r.id === 'lugol') state.milestones.starch = true;
+      if (prof.id === 'yumurta' && r.id === 'biuret') state.milestones.protein = true;
+      if (prof.id === 'zeytinyagi' && r.id === 'sudan') state.milestones.lipid = true;
+    }
+    if (state.paper.applied && state.paper.dryPct >= 95) {
+      rList.push('Yağ Kâğıdı');
+      oList.push(prof.has.lipid ? 'Kalıcı şeffaf leke (+)' : 'Buharlaştı (−)');
+      if (prof.has.lipid) {
+        if (!fList.includes('Lipit (Yağ)')) fList.push('Lipit (Yağ)');
+        state.milestones.lipid = true;
+      }
+    }
+    if (prof.id === 'sut') state.milestones.multi = true;
+    addLogRow(prof.short, rList.join(' + '), oList.join(' · '), fList.length ? fList.join(', ') + ' (+)' : 'Negatif (−)');
+    state.recordedFoods[prof.id] = true;
+    updateProgressUI();
+    renderControls();
+    showToast(`✓ <b>${prof.short}</b> Petri/Kâğıt gözlemi tabloya kaydedildi!`);
+  }
+}
+
+function addLogRow(food, reagent, obs, result) {
+  state.logs.unshift({ food, reagent, obs, result });
+  if (state.logs.length > 24) state.logs.pop();
+  const rows = state.logs.map((r) =>
+    `<tr><td><b>${r.food}</b></td><td>${r.reagent}</td><td style="font-family:Inter,sans-serif">${r.obs}</td><td style="font-family:Inter,sans-serif;color:#0f4c5c"><b>${r.result}</b></td></tr>`
+  ).join('');
+  $('obsWrap').innerHTML = `<div style="max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;background:#fff"><table><thead><tr><th>Besin</th><th>Ayıraç</th><th>Gözlem</th><th>Sonuç</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+// ============================================================================
+// STATION SWITCHING & CONTROLS RENDERING
+// ============================================================================
+function selectStation(num) {
+  state.station = num;
+  const st = STATIONS[num];
+  $('roStationTitle').textContent = st.roTitle;
+  $('p3Title').textContent = st.title;
+  $('p3Meta').textContent = st.meta;
+  $('p3Steps').textContent = st.steps;
+  $('mysteryBox').style.display = num === 3 ? 'block' : 'none';
+  if (num === 3) {
+    $('mysCode').textContent = MYSTERY_PROFILES[state.mysteryIdx].code;
+  }
+
+  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === num));
+  document.querySelectorAll('.ro-dot').forEach(d => d.classList.toggle('active', Number(d.dataset.st) === num));
+
+  showToast(st.toast);
+  renderControls();
+  updateMetrics();
+}
+
+function renderControls() {
+  const host = $('stationControls');
+  const s = state.station;
+
+  if (s === 1) {
+    const foodChips = Object.values(FOODS).map((f) => {
+      const active = state.foodId === f.id;
+      const rec = state.recordedFoods[f.id] ? '<span class="mk">✓</span>' : '';
+      return `<button class="chip ${active ? 'act' : ''}" data-food="${f.id}">${f.short}${rec}</button>`;
+    }).join('');
+    const t = state.tubes;
+    const sugarLbl = state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict';
+
+    host.innerHTML = `
+      <div class="grp" style="flex:1.25;min-width:255px">
+        <label>1. Besin Örneği Seç <b>${FOODS[state.foodId].name}</b></label>
+        <div class="chips">${foodChips}</div>
+      </div>
+      <div class="grp" style="flex:1.35;min-width:280px">
+        <label>2. Ayıraç Damlat &amp; Su Banyosu <b>${state.bathTemp.toFixed(0)} °C</b></label>
+        <div class="chips">
+          <button class="chip ${t[0].added ? 'on' : ''}" id="btnLugol"><span class="dot" style="background:#b45309"></span>Lugol</button>
+          <button class="chip ${t[1].added ? 'on' : ''}" id="btnBen"><span class="dot" style="background:#0284c7"></span>${sugarLbl}</button>
+          <button class="chip ${t[2].added ? 'on' : ''}" id="btnBiu"><span class="dot" style="background:#2563eb"></span>Biüret</button>
+          <button class="chip ${t[3].added ? 'on' : ''}" id="btnSud"><span class="dot" style="background:#dc2626"></span>Sudan III</button>
+          <button class="chip" id="btnAllReag">Tümünü Damlat</button>
+          <button class="chip heat ${state.waterBathOn ? 'on' : ''}" id="btnBath">${state.waterBathOn ? 'Su Banyosu: Açık (92 °C)' : 'Su Banyosunu Aç'}</button>
+          <button class="chip" id="btnSwapSug" title="Benedict ve Fehling arasında geçiş yap">${state.sugarReagent === 'benedict' ? 'Fehling Seç' : 'Benedict Seç'}</button>
+          <button class="chip" id="btnResetTubes">Tüpleri Yıka</button>
+        </div>
+      </div>`;
+
+    host.querySelectorAll('[data-food]').forEach(b => {
+      b.onclick = () => selectFood(b.dataset.food);
+    });
+    $('btnLugol').onclick = () => addReagentToTube('lugol');
+    $('btnBen').onclick = () => addReagentToTube('benedict');
+    $('btnBiu').onclick = () => addReagentToTube('biuret');
+    $('btnSud').onclick = () => addReagentToTube('sudan');
+    $('btnAllReag').onclick = addAllReagents;
+    $('btnBath').onclick = toggleWaterBath;
+    $('btnSwapSug').onclick = () => {
+      state.sugarReagent = state.sugarReagent === 'benedict' ? 'fehling' : 'benedict';
+      renderControls();
+      updateMetrics();
+      showToast(`İndirgen şeker ayıracı <b>${state.sugarReagent === 'fehling' ? 'Fehling çözeltisi' : 'Benedict çözeltisi'}</b> olarak değiştirildi.`);
+    };
+    $('btnResetTubes').onclick = resetTubes;
+
+  } else if (s === 2) {
+    const foodChips = Object.values(FOODS).map((f) => {
+      const active = state.petri.foodId === f.id;
+      return `<button class="chip ${active ? 'act' : ''}" data-pfood="${f.id}">${f.short}</button>`;
+    }).join('');
+
+    host.innerHTML = `
+      <div class="grp" style="flex:1.2;min-width:250px">
+        <label>1. Petri &amp; Kâğıt Örneği <b>${FOODS[state.petri.foodId].name}</b></label>
+        <div class="chips">${foodChips}</div>
+      </div>
+      <div class="grp" style="flex:1.3;min-width:265px">
+        <label>2. Petri Damlatma &amp; Yağ Kâğıdı <b>${state.paper.dryPct >= 95 ? 'Işık Kontrolü Hazır' : 'Uygulama'}</b></label>
+        <div class="chips">
+          <button class="chip ${state.petri.reagent === 'lugol' ? 'on' : ''}" id="pLugol"><span class="dot" style="background:#b45309"></span>Petri: Lugol</button>
+          <button class="chip ${state.petri.reagent === 'biuret' ? 'on' : ''}" id="pBiuret"><span class="dot" style="background:#2563eb"></span>Petri: Biüret</button>
+          <button class="chip ${state.petri.reagent === 'sudan' ? 'on' : ''}" id="pSudan"><span class="dot" style="background:#dc2626"></span>Petri: Sudan III</button>
+          <button class="chip ${state.paper.applied ? 'on' : 'act'}" id="pRub">Kâğıda Sür</button>
+          <button class="chip ${state.paper.backlight ? 'on' : ''}" id="pDry">Kurut &amp; Işığa Tut</button>
+          <button class="chip" id="pClear">Temizle</button>
+        </div>
+      </div>`;
+
+    host.querySelectorAll('[data-pfood]').forEach(b => {
+      b.onclick = () => selectPetriFood(b.dataset.pfood);
+    });
+    $('pLugol').onclick = () => applyPetriReagent('lugol');
+    $('pBiuret').onclick = () => applyPetriReagent('biuret');
+    $('pSudan').onclick = () => applyPetriReagent('sudan');
+    $('pRub').onclick = applyFilterPaper;
+    $('pDry').onclick = dryAndCheckPaper;
+    $('pClear').onclick = () => selectPetriFood(state.petri.foodId);
+
+  } else if (s === 3) {
+    const m = MYSTERY_PROFILES[state.mysteryIdx];
+    const t = state.mysteryTubes;
+    host.innerHTML = `
+      <div class="grp" style="flex:0.85;min-width:170px">
+        <label>1. Gizemli Örnek <b>${m.code}</b></label>
+        <div class="chips">
+          <button class="chip act" id="mSwitch">Yeni Örnek X</button>
+          <button class="chip ${state.mysteryPaperTested ? 'on' : ''}" id="mPaper">Yağ Kâğıdı Testi</button>
+          <button class="chip" id="mReset">Tüpleri Yıka</button>
+        </div>
+      </div>
+      <div class="grp" style="flex:1.5;min-width:295px">
+        <label>2. Ayıraçlarla Analiz Et <b>${state.bathTemp.toFixed(0)} °C</b></label>
+        <div class="chips">
+          <button class="chip ${t[0].added ? 'on' : ''}" id="mLugol"><span class="dot" style="background:#b45309"></span>Lugol</button>
+          <button class="chip ${t[1].added ? 'on' : ''}" id="mBen"><span class="dot" style="background:#0284c7"></span>Benedict</button>
+          <button class="chip ${t[2].added ? 'on' : ''}" id="mBiu"><span class="dot" style="background:#2563eb"></span>Biüret</button>
+          <button class="chip ${t[3].added ? 'on' : ''}" id="mSud"><span class="dot" style="background:#dc2626"></span>Sudan III</button>
+          <button class="chip" id="mAll">Tümünü Damlat</button>
+          <button class="chip heat ${state.waterBathOn ? 'on' : ''}" id="mBath">${state.waterBathOn ? 'Su Banyosu: 92 °C' : 'Su Banyosunu Aç'}</button>
+        </div>
+      </div>`;
+
+    $('mSwitch').onclick = nextMysterySample;
+    $('mPaper').onclick = () => {
+      state.mysteryPaperTested = true;
+      renderControls();
+      updateMetrics();
+      showToast(m.has.lipid
+        ? `Besin ${m.code} yağ kâğıdında <b>kalıcı şeffaf yağ lekesi (+)</b> bıraktı!`
+        : `Besin ${m.code} yağ kâğıdında kuruyunca iz bırakmadı <b>(−)</b>.`);
+    };
+    $('mReset').onclick = resetTubes;
+    $('mLugol').onclick = () => addReagentToTube('lugol');
+    $('mBen').onclick = () => addReagentToTube('benedict');
+    $('mBiu').onclick = () => addReagentToTube('biuret');
+    $('mSud').onclick = () => addReagentToTube('sudan');
+    $('mAll').onclick = addAllReagents;
+    $('mBath').onclick = toggleWaterBath;
+  }
+}
+
+function nextMysterySample() {
+  state.mysteryIdx = (state.mysteryIdx + 1) % MYSTERY_PROFILES.length;
+  const m = MYSTERY_PROFILES[state.mysteryIdx];
+  state.mysteryTubes = makeTubes(m.baseRGBA);
+  state.mysteryPaperTested = false;
+  state.activeReagent = null;
+  $('mysCode').textContent = m.code;
+  $('mxStarch').checked = false;
+  $('mxSugar').checked = false;
+  $('mxProtein').checked = false;
+  $('mxLipid').checked = false;
+  $('mysteryFeedback').textContent = '';
+  renderControls();
+  updateMetrics();
+  showToast(`Yeni gizemli örnek yüklendi: <b>Bilinmeyen Besin ${m.code}</b>. Ayıraçlarla analiz edin!`);
+}
+
+// ============================================================================
+// 2.5D CANVAS STAGE RENDERING (DIRECT CTX + DPR + RAF)
+// ============================================================================
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let W = 960, H = 660, dpr = 1;
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+canvas.addEventListener('pointermove', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  const over = hitRegions.some(h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
+  canvas.style.cursor = over ? 'pointer' : 'default';
+});
+
+canvas.addEventListener('pointerdown', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  for (let i = hitRegions.length - 1; i >= 0; i--) {
+    const h = hitRegions[i];
+    if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) {
+      h.onClick();
+      break;
+    }
+  }
+});
+
+// Helper: Draw a single 2.5D glass test tube with animated liquid & special reagent visuals
+function drawTestTube25D(ctx, x, yBot, r, h, tube, prof, now) {
+  const yTop = yBot - h;
+  const ry = r * 0.28;
+  const liqH = h * (tube.added ? 0.62 : 0.48);
+  const ySurf = yBot - liqH;
+  const re = REAGENTS[tube.reagent];
+  const isPos = prof.has[re.target];
+
+  // Back glass wall
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - r, yTop);
+  ctx.lineTo(x - r, yBot - r);
+  ctx.arc(x, yBot - r, r, Math.PI, 0, true);
+  ctx.lineTo(x + r, yTop);
+  ctx.closePath();
+  const gBack = ctx.createLinearGradient(x - r, 0, x + r, 0);
+  gBack.addColorStop(0, 'rgba(218, 238, 252, 0.34)');
+  gBack.addColorStop(0.5, 'rgba(255, 255, 255, 0.14)');
+  gBack.addColorStop(1, 'rgba(195, 224, 246, 0.34)');
+  ctx.fillStyle = gBack;
+  ctx.fill();
+
+  // Liquid fill clipped inside U-bottom tube
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - r + 2, ySurf);
+  ctx.lineTo(x - r + 2, yBot - r);
+  ctx.arc(x, yBot - r, r - 2, Math.PI, 0, true);
+  ctx.lineTo(x + r - 2, ySurf);
+  ctx.closePath();
+  ctx.clip();
+
+  const colMain = rgbaStr(tube.color);
+  const colDark = rgbaStr([tube.color[0] * 0.72, tube.color[1] * 0.72, tube.color[2] * 0.72, Math.min(1, tube.color[3] + 0.08)]);
+  const lg = ctx.createLinearGradient(0, ySurf, 0, yBot);
+  lg.addColorStop(0, colMain);
+  lg.addColorStop(1, colDark);
+  ctx.fillStyle = lg;
+  ctx.fillRect(x - r, ySurf - 4, r * 2, liqH + 8);
+
+  // Special visual effects per reagent
+  if (tube.added && tube.progress > 0.15) {
+    // 1. Sudan III positive: bright crimson lipid ring floating at top meniscus + oil droplets
+    if (tube.reagent === 'sudan' && isPos) {
+      const layerH = Math.max(8, liqH * 0.24 * tube.progress);
+      const sg = ctx.createLinearGradient(0, ySurf, 0, ySurf + layerH);
+      sg.addColorStop(0, 'rgba(239, 68, 68, 0.96)');
+      sg.addColorStop(0.65, 'rgba(220, 38, 38, 0.92)');
+      sg.addColorStop(1, 'rgba(234, 88, 12, 0.45)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(x - r, ySurf, r * 2, layerH);
+      // Shimmering oil droplets near upper layer
+      ctx.fillStyle = 'rgba(254, 215, 170, 0.75)';
+      for (let i = 0; i < 6; i++) {
+        const dx = Math.sin(i * 2.1 + now * 0.002) * (r * 0.58);
+        const dy = ySurf + 3 + (i % 3) * (layerH * 0.28);
+        ctx.beginPath();
+        ctx.arc(x + dx, dy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. Benedict/Fehling positive heated: brick-red Cu2O precipitate settling at bottom
+    if (tube.reagent === 'benedict' && isPos && tube.precip > 0.05) {
+      const pH = r * 1.15 * tube.precip;
+      const pg = ctx.createLinearGradient(0, yBot - pH, 0, yBot);
+      pg.addColorStop(0, 'rgba(153, 27, 27, 0.35)');
+      pg.addColorStop(1, 'rgba(127, 29, 29, 0.96)');
+      ctx.fillStyle = pg;
+      ctx.fillRect(x - r, yBot - pH, r * 2, pH + 2);
+      ctx.fillStyle = 'rgba(254, 202, 202, 0.42)';
+      for (let i = 0; i < 10; i++) {
+        const px = x + Math.sin(i * 3.7) * (r * 0.62);
+        const py = yBot - 4 - ((i * 7 + now * 0.015) % Math.max(8, pH));
+        ctx.beginPath();
+        ctx.arc(px, py, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 3. Lugol positive: indigo starch swirl plumes
+    if (tube.reagent === 'lugol' && isPos) {
+      ctx.fillStyle = `rgba(30, 27, 75, ${(0.32 * tube.progress).toFixed(2)})`;
+      for (let i = 0; i < 4; i++) {
+        const wy = ySurf + liqH * (0.2 + i * 0.2) + Math.sin(now * 0.0025 + i) * 3;
+        ctx.beginPath();
+        ctx.ellipse(x, wy, r * 0.72, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 4. Biuret positive: royal violet luminous shimmer
+    if (tube.reagent === 'biuret' && isPos) {
+      ctx.fillStyle = `rgba(192, 132, 252, ${(0.28 * tube.progress).toFixed(2)})`;
+      ctx.fillRect(x - r * 0.45, ySurf + 4, r * 0.9, liqH - 12);
+    }
+  }
+  ctx.restore();
+
+  // Meniscus top ellipse
+  ctx.beginPath();
+  ctx.ellipse(x, ySurf, r - 2, ry * 0.85, 0, 0, Math.PI * 2);
+  const surfCol = (tube.added && tube.reagent === 'sudan' && isPos && tube.progress > 0.3)
+    ? 'rgba(239, 68, 68, 0.92)'
+    : rgbaStr([Math.min(255, tube.color[0] + 24), Math.min(255, tube.color[1] + 24), Math.min(255, tube.color[2] + 24), Math.min(0.95, tube.color[3] + 0.08)]);
+  ctx.fillStyle = surfCol;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Drop ripple ring
+  if (tube.ripple > 0.02) {
+    ctx.beginPath();
+    ctx.ellipse(x, ySurf, (r - 2) * (1 - tube.ripple * 0.5), ry * 0.75 * (1 - tube.ripple * 0.4), 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,255,255,${(tube.ripple * 0.85).toFixed(2)})`;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  // Front borosilicate outline + lip + specular highlight
+  ctx.beginPath();
+  ctx.moveTo(x - r, yTop);
+  ctx.lineTo(x - r, yBot - r);
+  ctx.arc(x, yBot - r, r, Math.PI, 0, true);
+  ctx.lineTo(x + r, yTop);
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.72)';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Glass rim
+  ctx.beginPath();
+  ctx.ellipse(x, yTop, r + 1.5, ry, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x, yTop, r + 1.5, ry, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(100, 116, 139, 0.72)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Specular streak
+  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  ctx.beginPath();
+  ctx.roundRect(x - r * 0.68, yTop + ry + 5, Math.max(2.6, r * 0.19), h - r - ry - 10, 2);
+  ctx.fill();
+
+  // Subtle volume ticks
+  ctx.strokeStyle = 'rgba(51, 65, 85, 0.36)';
+  ctx.lineWidth = 1;
+  [0.28, 0.48, 0.68].forEach((f) => {
+    const ty = yBot - h * f;
+    ctx.beginPath();
+    ctx.moveTo(x + r * 0.15, ty);
+    ctx.lineTo(x + r * 0.65, ty);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+// Helper: Draw animated 2.5D glass pipette dropper
+function drawDropper25D(ctx, tx, ty, color, u, sc) {
+  // u in 0..1: descend -> squeeze & drop -> ascend
+  const lift = u < 0.25 ? (1 - u / 0.25) * 48 * sc : (u > 0.78 ? ((u - 0.78) / 0.22) * 52 * sc : 0);
+  const squeeze = (u >= 0.25 && u <= 0.68) ? Math.sin(((u - 0.25) / 0.43) * Math.PI) : 0;
+  const tipY = ty - 26 * sc - lift;
+
+  ctx.save();
+  // Glass barrel
+  const bw = 5.5 * sc, bh = 54 * sc;
+  ctx.fillStyle = 'rgba(232, 244, 254, 0.76)';
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.75)';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(tx - bw, tipY - bh);
+  ctx.lineTo(tx + bw, tipY - bh);
+  ctx.lineTo(tx + bw * 0.55, tipY - 12 * sc);
+  ctx.lineTo(tx + 1.5 * sc, tipY);
+  ctx.lineTo(tx - 1.5 * sc, tipY);
+  ctx.lineTo(tx - bw * 0.55, tipY - 12 * sc);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Liquid inside pipette
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(tx - bw * 0.65, tipY - bh * 0.52);
+  ctx.lineTo(tx + bw * 0.65, tipY - bh * 0.52);
+  ctx.lineTo(tx + bw * 0.42, tipY - 12 * sc);
+  ctx.lineTo(tx + 1.2 * sc, tipY - 2 * sc);
+  ctx.lineTo(tx - 1.2 * sc, tipY - 2 * sc);
+  ctx.lineTo(tx - bw * 0.42, tipY - 12 * sc);
+  ctx.closePath();
+  ctx.fill();
+
+  // Red rubber bulb
+  const bulbRx = (8.8 - squeeze * 2.2) * sc;
+  const bulbRy = (15 + squeeze * 1.4) * sc;
+  const bg = ctx.createLinearGradient(tx - bulbRx, 0, tx + bulbRx, 0);
+  bg.addColorStop(0, '#991b1b');
+  bg.addColorStop(0.4, '#ef4444');
+  bg.addColorStop(1, '#7f1d1d');
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.ellipse(tx, tipY - bh - bulbRy * 0.75, bulbRx, bulbRy, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Falling droplets
+  if (u >= 0.28 && u <= 0.80) {
+    for (let i = 0; i < 3; i++) {
+      const du = (u - 0.28 - i * 0.11) / 0.32;
+      if (du > 0 && du < 1) {
+        const dy = tipY + du * du * 74 * sc;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(tx, dy - 6 * sc);
+        ctx.quadraticCurveTo(tx + 4.5 * sc, dy + 1 * sc, tx, dy + 5 * sc);
+        ctx.quadraticCurveTo(tx - 4.5 * sc, dy + 1 * sc, tx, dy - 6 * sc);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+// ============================================================================
+// STATION I & III RENDERER: 2.5D TEST TUBE RACK + REAGENT BOTTLES + WATER BATH
+// ============================================================================
+function drawRackStation(ctx, xMin, xMax, benchY, sc, now) {
+  const availW = Math.max(280, xMax - xMin);
+  const prof = getActiveProfile();
+  const tubes = getActiveTubes();
+
+  // Layout inside [xMin, xMax] so nothing collides with #readout
+  const isNarrow = availW < 560;
+  const rackX = xMin + availW * (isNarrow ? 0.36 : 0.34);
+  const bathX = xMin + availW * (isNarrow ? 0.80 : 0.77);
+
+  const rackW = Math.min(285 * sc, availW * (isNarrow ? 0.56 : 0.44));
+  const rackH = 128 * sc;
+  const tubeR = Math.min(18.5 * sc, rackW * 0.088);
+  const tubeH = 166 * sc;
+  const slotSpan = rackW * 0.78;
+  const slotX = [0, 1, 2, 3].map(i => rackX - slotSpan * 0.5 + (i / 3) * slotSpan);
+  const rackBotY = benchY + 6 * sc;
+  const baseThick = 15 * sc;
+  const topBarY = rackBotY - rackH;
+
+  // 1. Background 2.5D Reagent Bottles on bench behind/left or neat row above rack
+  if (!isNarrow) {
+    const bY = benchY - 22 * sc;
+    const bList = [
+      { id: 'lugol', lbl: 'Lugol', col: '#b45309' },
+      { id: 'benedict', lbl: state.sugarReagent === 'fehling' ? 'Fehling' : 'Benedict', col: '#0284c7' },
+      { id: 'biuret', lbl: 'Biüret', col: '#2563eb' },
+      { id: 'sudan', lbl: 'Sudan III', col: '#dc2626' }
+    ];
+    bList.forEach((b, i) => {
+      const bx = slotX[i];
+      const by = bY - 178 * sc;
+      // Only draw upper shelf reagent row if there's vertical room above tubes
+      if (by > 86) {
+        drawShadow25D(ctx, bx, by + 2, 16 * sc, 5 * sc, 0.16);
+        drawReagentBottle25D(ctx, bx, by, 14 * sc, 48 * sc, b.col, b.lbl);
+        hitRegions.push({
+          x: bx - 18 * sc, y: by - 56 * sc, w: 36 * sc, h: 60 * sc,
+          onClick: () => addReagentToTube(b.id)
+        });
+      }
+    });
+  }
+
+  // 2. Wooden Test Tube Rack — Back Layer (shadow, base, rear posts, back half of top deck)
+  drawShadow25D(ctx, rackX, rackBotY + 5 * sc, rackW * 0.58, 16 * sc, 0.28);
+
+  // Back vertical wooden posts
+  const postW = 13 * sc;
+  [rackX - rackW * 0.45, rackX + rackW * 0.45 - postW].forEach((px) => {
+    const pg = ctx.createLinearGradient(px, 0, px + postW, 0);
+    pg.addColorStop(0, '#8d5b2d');
+    pg.addColorStop(0.5, '#b9834b');
+    pg.addColorStop(1, '#714722');
+    ctx.fillStyle = pg;
+    ctx.fillRect(px, topBarY, postW, rackH - baseThick);
+    ctx.strokeStyle = 'rgba(67, 38, 14, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px, topBarY, postW, rackH - baseThick);
+  });
+
+  // Back top oak deck surface (3D depth trapezoid)
+  const depthY = 18 * sc;
+  ctx.beginPath();
+  ctx.moveTo(rackX - rackW * 0.47, topBarY - depthY);
+  ctx.lineTo(rackX + rackW * 0.47, topBarY - depthY);
+  ctx.lineTo(rackX + rackW * 0.5, topBarY);
+  ctx.lineTo(rackX - rackW * 0.5, topBarY);
+  ctx.closePath();
+  ctx.fillStyle = '#cfa06b';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(67, 38, 14, 0.4)';
+  ctx.stroke();
+
+  // Elliptical drilled sockets in top deck
+  slotX.forEach((sx) => {
+    ctx.beginPath();
+    ctx.ellipse(sx, topBarY - depthY * 0.46, tubeR * 1.15, tubeR * 0.34, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#5c3818';
+    ctx.fill();
+  });
+
+  // Bottom oak base top surface
+  ctx.beginPath();
+  ctx.moveTo(rackX - rackW * 0.47, rackBotY - baseThick - depthY * 0.7);
+  ctx.lineTo(rackX + rackW * 0.47, rackBotY - baseThick - depthY * 0.7);
+  ctx.lineTo(rackX + rackW * 0.5, rackBotY - baseThick);
+  ctx.lineTo(rackX - rackW * 0.5, rackBotY - baseThick);
+  ctx.closePath();
+  ctx.fillStyle = '#c5925d';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(67, 38, 14, 0.35)';
+  ctx.stroke();
+
+  // 3. 2.5D Hot Water Bath (Sıcak Su Banyosu) on the right
+  const hotplateW = Math.min(148 * sc, availW * 0.28);
+  const hotplateH = 30 * sc;
+  const bathBeakerR = hotplateW * 0.42;
+  const bathBeakerH = 122 * sc;
+  const bathBeakerBot = benchY - hotplateH + 2 * sc;
+
+  drawShadow25D(ctx, bathX, benchY + 6 * sc, hotplateW * 0.62, 14 * sc, 0.26);
+
+  // Hotplate body
+  const hpGrad = ctx.createLinearGradient(bathX - hotplateW * 0.5, 0, bathX + hotplateW * 0.5, 0);
+  hpGrad.addColorStop(0, '#27272a');
+  hpGrad.addColorStop(0.5, '#3f3f46');
+  hpGrad.addColorStop(1, '#18181b');
+  ctx.fillStyle = hpGrad;
+  ctx.beginPath();
+  ctx.roundRect(bathX - hotplateW * 0.5, benchY - hotplateH + 4 * sc, hotplateW, hotplateH, 6 * sc);
+  ctx.fill();
+  ctx.strokeStyle = '#52525b';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Heating coil top glow
+  const heatFrac = Math.max(0, (state.bathTemp - 25) / 67);
+  ctx.beginPath();
+  ctx.ellipse(bathX, benchY - hotplateH + 5 * sc, hotplateW * 0.42, 7 * sc, 0, 0, Math.PI * 2);
+  ctx.fillStyle = state.waterBathOn
+    ? `rgba(239, 68, 68, ${(0.45 + 0.45 * heatFrac + 0.1 * Math.sin(now * 0.012)).toFixed(2)})`
+    : `rgba(120, 113, 108, 0.45)`;
+  ctx.fill();
+
+  // Power LED on hotplate
+  ctx.beginPath();
+  ctx.arc(bathX - hotplateW * 0.34, benchY - hotplateH * 0.42 + 4 * sc, 3.8 * sc, 0, Math.PI * 2);
+  ctx.fillStyle = state.waterBathOn ? '#ef4444' : '#71717a';
+  ctx.fill();
+
+  // Hotplate digital temp readout
+  ctx.fillStyle = '#09090b';
+  ctx.beginPath();
+  ctx.roundRect(bathX + hotplateW * 0.02, benchY - hotplateH * 0.72 + 4 * sc, hotplateW * 0.4, hotplateH * 0.58, 3);
+  ctx.fill();
+  ctx.fillStyle = state.waterBathOn ? '#fca5a5' : '#38bdf8';
+  ctx.font = `700 ${Math.max(9, Math.round(10.5 * sc))}px "JetBrains Mono", monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`${state.bathTemp.toFixed(0)}°C`, bathX + hotplateW * 0.22, benchY - hotplateH * 0.42 + 4 * sc);
+
+  hitRegions.push({
+    x: bathX - hotplateW * 0.55, y: bathBeakerBot - bathBeakerH, w: hotplateW * 1.1, h: bathBeakerH + hotplateH + 10,
+    onClick: toggleWaterBath
+  });
+
+  // Water bath beaker BACK + water BACK
+  const waterLiqH = bathBeakerH * 0.72;
+  drawGlassVesselBack25D(ctx, { x: bathX, yBottom: bathBeakerBot, r: bathBeakerR, h: bathBeakerH, ry: bathBeakerR * 0.22 });
+  drawLiquidBack25D(ctx, { x: bathX, yBottom: bathBeakerBot, r: bathBeakerR, liqH: waterLiqH, ry: bathBeakerR * 0.22, colorTop: 'rgba(186,230,253,0.55)' });
+
+  // 4. Draw Test Tubes (Tubes 0, 2, 3 always in rack; Tube 1 lifts smoothly into Hot Water Bath when waterBathOn!)
+  const tubeBaseY = rackBotY - baseThick - 4 * sc;
+  const tubeCoords = [];
+
+  [0, 1, 2, 3].forEach((idx) => {
+    let tx = slotX[idx];
+    let tyBot = tubeBaseY;
+
+    if (idx === 1 && state.tube2Lift > 0.001) {
+      const u = state.tube2Lift;
+      const arch = Math.sin(u * Math.PI) * 95 * sc;
+      tx = lerp(slotX[1], bathX - bathBeakerR * 0.14, u);
+      tyBot = lerp(tubeBaseY, bathBeakerBot - 12 * sc, u) - arch;
+    }
+
+    tubeCoords[idx] = { x: tx, yBot: tyBot, yTop: tyBot - tubeH };
+    drawTestTube25D(ctx, tx, tyBot, tubeR, tubeH, tubes[idx], prof, now);
+
+    hitRegions.push({
+      x: tx - tubeR * 1.45, y: tyBot - tubeH - 12, w: tubeR * 2.9, h: tubeH + 20,
+      onClick: () => addReagentToTube(tubes[idx].reagent)
+    });
+  });
+
+  // Water bath liquid FRONT + convection bubbles + thermometer + glass FRONT (drawn OVER dipped Tube 2!)
+  drawLiquidFront25D(ctx, {
+    x: bathX, yBottom: bathBeakerBot, r: bathBeakerR, liqH: waterLiqH, ry: bathBeakerR * 0.22,
+    colorBodyTop: `rgba(${Math.round(56 + heatFrac * 60)}, ${Math.round(189 - heatFrac * 20)}, 248, 0.34)`,
+    colorBodyBot: `rgba(14, 116, 144, 0.44)`,
+    colorSurface: 'rgba(224, 242, 254, 0.56)'
+  });
+
+  // Boiling bubbles & rising steam wisps when warm
+  if (heatFrac > 0.22) {
+    ctx.save();
+    for (let i = 0; i < 10; i++) {
+      const bu = ((now * 0.0009 * (0.6 + heatFrac) + i * 0.17) % 1);
+      const bx = bathX + Math.sin(i * 2.7 + now * 0.003) * (bathBeakerR * 0.65);
+      const by = bathBeakerBot - 6 - bu * (waterLiqH - 10);
+      ctx.beginPath();
+      ctx.arc(bx, by, (1.8 + (i % 3) * 1.1) * sc, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255,255,255,${(0.65 * heatFrac).toFixed(2)})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    // Steam wisps above beaker
+    for (let i = 0; i < 4; i++) {
+      const su = ((now * 0.00055 + i * 0.25) % 1);
+      const sx = bathX - bathBeakerR * 0.4 + i * (bathBeakerR * 0.28) + Math.sin(now * 0.003 + i) * 7 * sc;
+      const sy = bathBeakerBot - bathBeakerH - su * 54 * sc;
+      ctx.fillStyle = `rgba(255,255,255,${((1 - su) * 0.42 * heatFrac).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, (6 + su * 10) * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Thermometer inside water bath (right side of beaker)
+  const thX = bathX + bathBeakerR * 0.52;
+  const thBot = bathBeakerBot - 16 * sc;
+  const thH = bathBeakerH + 30 * sc;
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(thX - 4 * sc, thBot - thH, 8 * sc, thH, 4 * sc);
+  ctx.fill();
+  ctx.stroke();
+  const mercH = Math.max(10 * sc, ((state.bathTemp - 10) / 95) * (thH - 14 * sc));
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath();
+  ctx.arc(thX, thBot - 4 * sc, 5.2 * sc, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(thX - 1.8 * sc, thBot - 4 * sc - mercH, 3.6 * sc, mercH);
+
+  drawGlassVesselFront25D(ctx, {
+    x: bathX, yBottom: bathBeakerBot, r: bathBeakerR, h: bathBeakerH, ry: bathBeakerR * 0.22,
+    title: 'SU BANYOSU'
+  });
+
+  drawBadge25D(
+    ctx,
+    bathX,
+    benchY + 22 * sc,
+    state.waterBathOn ? `Isıtıcı AÇIK · ${state.bathTemp.toFixed(0)} °C` : 'Su Banyosu (Tıkla)',
+    state.waterBathOn ? '#b91c1c' : 'rgba(15,23,42,0.86)',
+    '#ffffff'
+  );
+
+  // 5. Wooden Rack FRONT Rails (front bevel of top bar + front face of base so tubes sit INSIDE the rack!)
+  const topFaceH = 11 * sc;
+  const tfGrad = ctx.createLinearGradient(0, topBarY, 0, topBarY + topFaceH);
+  tfGrad.addColorStop(0, '#b9834b');
+  tfGrad.addColorStop(1, '#855528');
+  ctx.fillStyle = tfGrad;
+  ctx.beginPath();
+  ctx.roundRect(rackX - rackW * 0.5, topBarY, rackW, topFaceH, 2.5 * sc);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(67, 38, 14, 0.5)';
+  ctx.stroke();
+
+  // Base front face
+  const bfGrad = ctx.createLinearGradient(0, rackBotY - baseThick, 0, rackBotY);
+  bfGrad.addColorStop(0, '#ab743e');
+  bfGrad.addColorStop(1, '#6f441e');
+  ctx.fillStyle = bfGrad;
+  ctx.beginPath();
+  ctx.roundRect(rackX - rackW * 0.5, rackBotY - baseThick, rackW, baseThick, 3 * sc);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(67, 38, 14, 0.5)';
+  ctx.stroke();
+
+  // Specimen Plaque on front of wooden rack
+  const plaqueText = state.station === 3 ? `BİLİNMEYEN BESİN ${MYSTERY_PROFILES[state.mysteryIdx].code}` : prof.name.toUpperCase();
+  drawBadge25D(ctx, rackX, rackBotY + 18 * sc, plaqueText, state.station === 3 ? '#b45309' : 'rgba(15,23,42,0.9)', '#ffffff');
+
+  // Labels above/below each tube
+  const labels = ['1·Lugol', state.sugarReagent === 'fehling' ? '2·Fehling' : '2·Benedict', '3·Biüret', '4·Sudan III'];
+  [0, 1, 2, 3].forEach((idx) => {
+    const tc = tubeCoords[idx];
+    const r = REAGENTS[tubes[idx].reagent];
+    const pos = prof.has[r.target];
+    let badgeBg = 'rgba(15,23,42,0.82)';
+    let badgeTxt = labels[idx];
+    if (tubes[idx].added) {
+      if (idx === 1 && state.bathTemp < 78) {
+        badgeBg = '#d97706';
+        badgeTxt = state.waterBathOn ? 'Isınıyor…' : 'Isıtma Gerek!';
+      } else if (pos) {
+        badgeBg = idx === 0 ? '#312e81' : (idx === 1 ? '#b91c1c' : (idx === 2 ? '#7e22ce' : '#dc2626'));
+        badgeTxt = `${labels[idx]} (+)`;
+      } else {
+        badgeBg = '#475569';
+        badgeTxt = `${labels[idx]} (−)`;
+      }
+    }
+    drawBadge25D(ctx, tc.x, tc.yTop - 18 * sc, badgeTxt, badgeBg, '#ffffff');
+  });
+
+  // In Station III: draw mini Oil Filter Paper Card on the far right if room allows
+  if (state.station === 3) {
+    const cardX = bathX;
+    const cardY = bathBeakerBot - bathBeakerH - 58 * sc;
+    if (cardY > 68) {
+      ctx.save();
+      ctx.fillStyle = state.mysteryPaperTested ? '#fffbeb' : '#f8fafc';
+      ctx.strokeStyle = state.mysteryPaperTested ? '#d97706' : '#cbd5e1';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(cardX - 58 * sc, cardY - 22 * sc, 116 * sc, 44 * sc, 9 * sc);
+      ctx.fill();
+      ctx.stroke();
+
+      // Mini paper spot
+      const mPos = prof.has.lipid;
+      ctx.beginPath();
+      ctx.arc(cardX - 34 * sc, cardY, 12 * sc, 0, Math.PI * 2);
+      if (state.mysteryPaperTested) {
+        ctx.fillStyle = mPos ? 'rgba(250, 204, 21, 0.72)' : '#f1f5f9';
+      } else {
+        ctx.fillStyle = '#e2e8f0';
+      }
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 ${Math.max(9, Math.round(10 * sc))}px Inter, sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Yağ Kâğıdı', cardX - 16 * sc, cardY - 6 * sc);
+      ctx.fillStyle = state.mysteryPaperTested ? (mPos ? '#b45309' : '#64748b') : '#64748b';
+      ctx.font = `600 ${Math.max(8.5, Math.round(9.5 * sc))}px "JetBrains Mono", monospace`;
+      ctx.fillText(state.mysteryPaperTested ? (mPos ? 'Şeffaf (+)' : 'İz Yok (−)') : 'Tıkla Test Et', cardX - 16 * sc, cardY + 8 * sc);
+      ctx.restore();
+
+      hitRegions.push({
+        x: cardX - 58 * sc, y: cardY - 22 * sc, w: 116 * sc, h: 44 * sc,
+        onClick: () => {
+          state.mysteryPaperTested = true;
+          renderControls();
+          updateMetrics();
+          showToast(mPos ? `Yağ kâğıdında kalıcı <b>şeffaf yağ lekesi (+)</b> oluştu!` : `Yağ kâğıdı kurudu, <b>iz kalmadı (−)</b>.`);
+        }
+      });
+    }
+  }
+
+  // Animated Dropper over active tube
+  if (state.dropper.active && state.dropper.targetMode === 'tube') {
+    const tc = tubeCoords[state.dropper.tubeIdx];
+    drawDropper25D(ctx, tc.x, tc.yTop, state.dropper.color, state.dropper.t, sc);
+  }
+}
+
+// ============================================================================
+// STATION II RENDERER: 2.5D PETRI DISH & FILTER PAPER LIGHTBOX
+// ============================================================================
+function drawPetriAndPaperStation(ctx, xMin, xMax, benchY, sc, now) {
+  const availW = Math.max(280, xMax - xMin);
+  const prof = FOODS[state.petri.foodId];
+  const petriX = xMin + availW * 0.30;
+  const paperX = xMin + availW * 0.72;
+  const petriR = Math.min(96 * sc, availW * 0.21);
+  const petriRy = petriR * 0.40;
+  const petriY = benchY - 6 * sc;
+
+  // --- LEFT: 2.5D GLASS PETRI DISH ---
+  drawShadow25D(ctx, petriX, petriY + 12 * sc, petriR * 1.12, petriRy * 1.15, 0.26);
+
+  // Petri dish bottom rim & wall
+  const wallH = 18 * sc;
+  ctx.beginPath();
+  ctx.ellipse(petriX, petriY, petriR, petriRy, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(241, 248, 254, 0.78)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(100, 116, 139, 0.65)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Food sample illustration inside Petri dish
+  ctx.save();
+  const kind = prof.petriKind;
+  if (kind === 'patates') {
+    // Textured oval potato slice
+    ctx.beginPath();
+    ctx.ellipse(petriX, petriY - 2 * sc, petriR * 0.68, petriRy * 0.68, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#fef3c7';
+    ctx.fill();
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 3 * sc;
+    ctx.stroke();
+    // Subtle starch grain speckles
+    ctx.fillStyle = 'rgba(180, 130, 60, 0.22)';
+    for (let i = 0; i < 14; i++) {
+      const a = i * 1.7;
+      ctx.beginPath();
+      ctx.arc(petriX + Math.cos(a) * petriR * 0.35 * ((i % 3 + 1) / 3), petriY - 2 * sc + Math.sin(a) * petriRy * 0.38, 2 * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (kind === 'ekmek') {
+    // Bread slice with crust
+    ctx.beginPath();
+    ctx.roundRect(petriX - petriR * 0.56, petriY - petriRy * 0.62, petriR * 1.12, petriRy * 1.18, 12 * sc);
+    ctx.fillStyle = '#f5e6c8';
+    ctx.fill();
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 3.5 * sc;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(146, 64, 14, 0.16)';
+    for (let i = 0; i < 12; i++) {
+      ctx.beginPath();
+      ctx.arc(petriX - petriR * 0.38 + (i % 4) * petriR * 0.24, petriY - petriRy * 0.3 + Math.floor(i / 4) * petriRy * 0.28, 2.5 * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (kind === 'elma') {
+    // Apple slice wedge
+    ctx.beginPath();
+    ctx.ellipse(petriX, petriY - 2 * sc, petriR * 0.66, petriRy * 0.64, -0.1, 0, Math.PI * 2);
+    ctx.fillStyle = '#fef9c3';
+    ctx.fill();
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 3.2 * sc;
+    ctx.stroke();
+    ctx.fillStyle = '#78350f';
+    ctx.beginPath();
+    ctx.ellipse(petriX - 5 * sc, petriY - 2 * sc, 4 * sc, 2.5 * sc, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(petriX + 6 * sc, petriY - 1 * sc, 4 * sc, 2.5 * sc, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (kind === 'ceviz') {
+    // Olive oil golden pool + walnut kernel
+    ctx.beginPath();
+    ctx.ellipse(petriX, petriY - 2 * sc, petriR * 0.68, petriRy * 0.64, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(234, 179, 8, 0.65)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(petriX + 12 * sc, petriY - 4 * sc, petriR * 0.28, petriRy * 0.42, 0.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#a16207';
+    ctx.fill();
+    ctx.strokeStyle = '#713f12';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  } else {
+    // Liquid sample pool (yumurta, sut, safsu)
+    ctx.beginPath();
+    ctx.ellipse(petriX, petriY - 2 * sc, petriR * 0.78, petriRy * 0.76, 0, 0, Math.PI * 2);
+    ctx.fillStyle = rgbaStr(prof.baseRGBA);
+    ctx.fill();
+  }
+
+  // Chemical stain spreading on Petri food sample
+  if (state.petri.reagent && state.petri.stain > 0.01) {
+    const sr = petriR * 0.56 * state.petri.stain;
+    const sry = petriRy * 0.56 * state.petri.stain;
+    const g = ctx.createRadialGradient(petriX, petriY - 2 * sc, sr * 0.15, petriX, petriY - 2 * sc, Math.max(4, sr));
+    g.addColorStop(0, rgbaStr(state.petri.stainRGBA, 0.95));
+    g.addColorStop(0.75, rgbaStr(state.petri.stainRGBA, 0.72));
+    g.addColorStop(1, rgbaStr(state.petri.stainRGBA, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(petriX, petriY - 2 * sc, sr, sry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Petri upper glass rim & front wall highlight
+  ctx.beginPath();
+  ctx.moveTo(petriX - petriR, petriY - wallH);
+  ctx.lineTo(petriX - petriR, petriY);
+  ctx.ellipse(petriX, petriY, petriR, petriRy, 0, Math.PI, 0, true);
+  ctx.lineTo(petriX + petriR, petriY - wallH);
+  ctx.strokeStyle = 'rgba(100, 116, 139, 0.72)';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.ellipse(petriX, petriY - wallH, petriR, petriRy, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(petriX, petriY - wallH, petriR, petriRy, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(100, 116, 139, 0.58)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  let petriBadge = `Petri: ${prof.short}`;
+  let petriCol = 'rgba(15,23,42,0.88)';
+  if (state.petri.reagent) {
+    const r = REAGENTS[state.petri.reagent];
+    const pos = prof.has[r.target];
+    petriBadge = `${r.short}: ${pos ? r.posText : 'Değişim Yok (−)'}`;
+    petriCol = pos ? (r.id === 'lugol' ? '#312e81' : (r.id === 'biuret' ? '#7e22ce' : '#dc2626')) : '#475569';
+  }
+  drawBadge25D(ctx, petriX, petriY + petriRy + 22 * sc, petriBadge, petriCol, '#ffffff');
+
+  hitRegions.push({
+    x: petriX - petriR, y: petriY - wallH - petriRy, w: petriR * 2, h: petriRy * 2 + wallH + 10,
+    onClick: () => applyPetriReagent(state.petri.reagent === 'lugol' ? 'biuret' : (state.petri.reagent === 'biuret' ? 'sudan' : 'lugol'))
+  });
+
+  if (state.dropper.active && state.dropper.targetMode === 'petri') {
+    drawDropper25D(ctx, petriX, petriY - wallH - 4 * sc, state.dropper.color, state.dropper.t, sc);
+  }
+
+  // --- RIGHT: 2.5D FILTER PAPER & BACKLIGHT BOX (YAĞ KÂĞIDI TESTİ) ---
+  const boxW = Math.min(206 * sc, availW * 0.42);
+  const boxH = 196 * sc;
+  const boxTop = benchY - boxH + 4 * sc;
+
+  drawShadow25D(ctx, paperX, benchY + 8 * sc, boxW * 0.58, 15 * sc, 0.28);
+
+  // Stand pedestal
+  drawCylinder25D(ctx, { x: paperX, yBottom: benchY + 6 * sc, r: boxW * 0.34, h: 12 * sc, ry: 5 * sc, cLeft: '#3f3f46', cMid: '#71717a', cRight: '#18181b', cTop: '#52525b' });
+
+  // Lightbox bezel
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(paperX - boxW * 0.5, boxTop, boxW, boxH - 10 * sc, 12 * sc);
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner backlit panel glow
+  const lightOn = state.paper.backlight;
+  const innerPad = 12 * sc;
+  const iw = boxW - innerPad * 2;
+  const ih = boxH - 10 * sc - innerPad * 2;
+  const ix = paperX - iw * 0.5;
+  const iy = boxTop + innerPad;
+
+  if (lightOn) {
+    const lg = ctx.createRadialGradient(paperX, iy + ih * 0.5, 10, paperX, iy + ih * 0.5, iw * 0.72);
+    lg.addColorStop(0, '#fef9c3');
+    lg.addColorStop(0.65, '#fde68a');
+    lg.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = lg;
+  } else {
+    ctx.fillStyle = '#334155';
+  }
+  ctx.beginPath();
+  ctx.roundRect(ix, iy, iw, ih, 8 * sc);
+  ctx.fill();
+
+  // Circular Filter Paper (Süzgeç Kâğıdı) sheet centered on lightbox
+  const fpR = Math.min(iw, ih) * 0.43;
+  const fpY = iy + ih * 0.50;
+  ctx.beginPath();
+  ctx.arc(paperX, fpY, fpR, 0, Math.PI * 2);
+  ctx.fillStyle = lightOn ? '#f5efe0' : '#faf7f0';
+  ctx.fill();
+  ctx.strokeStyle = '#d6cfc2';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Control reference spot (Saf Su — top right of paper)
+  const ctrlX = paperX + fpR * 0.48;
+  const ctrlY = fpY - fpR * 0.42;
+  ctx.beginPath();
+  ctx.arc(ctrlX, ctrlY, fpR * 0.16, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(148,163,184,0.65)';
+  ctx.setLineDash([2, 2]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#64748b';
+  ctx.font = `600 ${Math.max(8, Math.round(8.5 * sc))}px Inter, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('Su', ctrlX, ctrlY + 2);
+
+  // Applied sample stain on center of filter paper
+  if (state.paper.applied) {
+    const dry = state.paper.dryPct / 100; // 0 wet -> 1 completely dry
+    const isLipid = prof.has.lipid;
+    const spotR = fpR * 0.46;
+
+    if (isLipid) {
+      // Permanent translucent glowing golden oil stain!
+      const glowAlpha = lightOn ? (0.45 + dry * 0.50) : (0.28 + dry * 0.18);
+      const sg = ctx.createRadialGradient(paperX, fpY, spotR * 0.1, paperX, fpY, spotR);
+      if (lightOn) {
+        sg.addColorStop(0, `rgba(255, 251, 210, ${glowAlpha.toFixed(2)})`);
+        sg.addColorStop(0.65, `rgba(253, 224, 71, ${(glowAlpha * 0.85).toFixed(2)})`);
+        sg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      } else {
+        sg.addColorStop(0, `rgba(214, 198, 152, ${glowAlpha.toFixed(2)})`);
+        sg.addColorStop(0.75, `rgba(202, 184, 134, ${(glowAlpha * 0.7).toFixed(2)})`);
+        sg.addColorStop(1, 'rgba(202, 184, 134, 0)');
+      }
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(paperX, fpY, spotR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Luminous ring showing transmitted light
+      if (lightOn && dry > 0.65) {
+        ctx.strokeStyle = `rgba(254, 240, 138, ${(0.7 + 0.25 * Math.sin(now * 0.008)).toFixed(2)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(paperX, fpY, spotR * 0.78, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else {
+      // Non-lipid wet spot fades away completely as dry -> 1!
+      const remain = Math.max(0, 1 - dry);
+      if (remain > 0.03) {
+        const sg = ctx.createRadialGradient(paperX, fpY, spotR * 0.1, paperX, fpY, spotR * (0.7 + 0.3 * remain));
+        sg.addColorStop(0, `rgba(180, 195, 212, ${(0.52 * remain).toFixed(2)})`);
+        sg.addColorStop(1, 'rgba(180, 195, 212, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(paperX, fpY, spotR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Lightbox label & status badge
+  let paperBadge = 'Süzgeç Kâğıdı (Tıkla)';
+  let paperCol = 'rgba(15,23,42,0.88)';
+  if (state.paper.applied) {
+    if (state.paper.dryPct >= 95) {
+      paperBadge = prof.has.lipid ? 'Şeffaf Yağ Lekesi (+) · Işık Geçer' : 'Kurudu · Şeffaf Leke Yok (−)';
+      paperCol = prof.has.lipid ? '#d97706' : '#475569';
+    } else if (state.paper.drying) {
+      paperBadge = `Kurutuluyor… %${Math.round(state.paper.dryPct)}`;
+      paperCol = '#0e7490';
+    } else {
+      paperBadge = 'Islak Leke — Kurut & Işığa Tut';
+      paperCol = '#0284c7';
+    }
+  }
+  drawBadge25D(ctx, paperX, benchY + 24 * sc, paperBadge, paperCol, '#ffffff');
+
+  // Arrow hint between Petri and Lightbox
+  if (availW >= 540) {
+    drawArrow25D(ctx, petriX + petriR + 12 * sc, petriY - 24 * sc, paperX - boxW * 0.5 - 12 * sc, petriY - 24 * sc, '#0e7490', 'Yağ Testi');
+  }
+
+  hitRegions.push({
+    x: paperX - boxW * 0.5, y: boxTop, w: boxW, h: boxH,
+    onClick: () => {
+      if (!state.paper.applied) applyFilterPaper();
+      else dryAndCheckPaper();
+    }
+  });
+}
+
+// ============================================================================
+// MAIN ANIMATION LOOP
+// ============================================================================
+let lastT = performance.now();
+
+function render(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+
+  // 1. Update water bath temperature (22°C <-> 92°C) & Tube 2 smooth lift
+  const targetTemp = state.waterBathOn ? 92.0 : 22.0;
+  state.bathTemp += (targetTemp - state.bathTemp) * Math.min(1, dt * (state.waterBathOn ? 1.55 : 0.9));
+  if (Math.abs(targetTemp - state.bathTemp) < 0.08) state.bathTemp = targetTemp;
+
+  const targetLift = (state.station === 1 || state.station === 3) && state.waterBathOn ? 1 : 0;
+  state.tube2Lift += (targetLift - state.tube2Lift) * Math.min(1, dt * 4.5);
+
+  // 2. Update tube liquid color transitions
+  if (state.station === 1 || state.station === 3) {
+    const prof = getActiveProfile();
+    const tubes = getActiveTubes();
+    tubes.forEach((t) => {
+      const r = REAGENTS[t.reagent];
+      const pos = prof.has[r.target];
+      if (t.added) {
+        t.progress = Math.min(1, t.progress + dt * 1.15);
+        let targetCol;
+        if (t.reagent === 'benedict') {
+          targetCol = getBenedictColor(pos, state.bathTemp, prof.baseRGBA);
+          const targetPrecip = (pos && state.bathTemp >= 78) ? 1 : 0;
+          t.precip += (targetPrecip - t.precip) * Math.min(1, dt * 1.8);
+        } else {
+          targetCol = pos ? r.posRGBA : r.negRGBA;
+        }
+        t.color = lerpRGBA(t.color, targetCol, Math.min(1, dt * 3.8));
+      } else {
+        t.color = lerpRGBA(t.color, prof.baseRGBA, Math.min(1, dt * 5));
+        t.progress = 0;
+        t.precip = 0;
+      }
+      t.ripple = Math.max(0, t.ripple - dt * 1.6);
+    });
+  }
+
+  // 3. Update dropper animation
+  if (state.dropper.active) {
+    state.dropper.t += dt * 0.92;
+    if (state.dropper.t >= 1) {
+      state.dropper.active = false;
+      state.dropper.t = 0;
+    }
+  }
+
+  // 4. Update Petri stain & Filter Paper drying
+  if (state.petri.reagent && state.petri.stain < 1) {
+    state.petri.stain = Math.min(1, state.petri.stain + dt * 1.4);
+  }
+  if (state.paper.drying && state.paper.dryPct < 100) {
+    state.paper.dryPct = Math.min(100, state.paper.dryPct + dt * 42);
+    if (state.paper.dryPct >= 100) {
+      state.paper.drying = false;
+      renderControls();
+    }
+  }
+
+  // Live metric refresh during heating or drying
+  if ((state.waterBathOn && state.bathTemp < 91.8) || (!state.waterBathOn && state.bathTemp > 22.3) || state.paper.drying) {
+    updateMetrics();
+  }
+
+  // 5. Render 2.5D Lab Stage
+  hitRegions = [];
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const isCompact = W < 700;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && !isCompact;
+  const dockHidden = document.body.classList.contains('ml-hide-dock');
+  const benchRatio = isCompact ? (dockHidden ? 0.76 : 0.61) : (dockHidden ? 0.78 : 0.69);
+  const benchY = H * benchRatio;
+  const xMin = nbOpen ? 352 : 24;
+  const xMax = W - 24;
+  const cx = xMin + (xMax - xMin) * 0.5;
+  const scale = isCompact ? Math.max(0.54, Math.min(W / 680, H / 640)) : Math.min((xMax - xMin) / 760, H / 690, 1.08);
+
+  drawLabEnvironment25D(ctx, { w: W, h: H, cx, benchY, scale, px: 0, py: 0 });
+
+  if (state.station === 1 || state.station === 3) {
+    drawRackStation(ctx, xMin, xMax, benchY, scale, now);
+  } else {
+    drawPetriAndPaperStation(ctx, xMin, xMax, benchY, scale, now);
+  }
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// ============================================================================
+// NAVIGATION, HYPOTHESIS, MYSTERY CHECK, SAYFA 78 GRID & FINAL REPORT
+// ============================================================================
+function go(id) {
+  const ids = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  const i = ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b, j) => {
+    b.classList.toggle('active', b.dataset.t === id);
+    b.classList.toggle('done', j < i);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+window.go = go;
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+document.querySelectorAll('#stationTabs .stab').forEach(b => b.onclick = () => selectStation(Number(b.dataset.st)));
+document.querySelectorAll('#roDots .ro-dot').forEach(d => d.onclick = () => selectStation(Number(d.dataset.st)));
+$('btnRecord').onclick = recordFinding;
+
+// Hypothesis verification
+const hypState = {};
+document.querySelectorAll('.opt[data-h]').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x => x.classList.toggle('sel', x === o));
+    hypState[o.dataset.h] = o.dataset.v;
+    const hEl = $('hyp');
+    let html = '';
+    if (hypState.h1) {
+      html += hypState.h1 === 'ok'
+        ? '✓ <b>H1 doğrulandı:</b> Lugol oda sıcaklığında nişastayı boyar; Benedict/Fehling ise ısıtma gerektirir.<br>'
+        : '✕ <b>H1:</b> Nişasta ve glikoz farklı ayıraçlara yanıt verir; Benedict/Fehling tepkimesi için sıcak su banyosu şarttır.<br>';
+    }
+    if (hypState.h2) {
+      html += hypState.h2 === 'multi'
+        ? '✓ <b>H2 doğrulandı:</b> Süt gibi karmaşık besinler birden fazla organik molekül içerir; saf su kontrol grubudur.<br>'
+        : '✕ <b>H2:</b> Bir besinde birden fazla organik molekül bulunabilir ve saf su negatif kontrol görevi görür.<br>';
+    }
+    if (hypState.h3) {
+      html += hypState.h3 === 'oil'
+        ? '✓ <b>H3 doğrulandı:</b> Yağ lekesi buharlaşmadığından kuruyunca bile ışığı geçirir.'
+        : '✕ <b>H3:</b> Saf su kâğıttan buharlaşarak kaybolur; yalnızca yağ kalıcı şeffaf leke bırakır.';
+    }
+    hEl.style.display = html ? 'block' : 'none';
+    hEl.innerHTML = html;
+  };
+});
+
+// Mystery Food X Verification
+$('btnCheckMystery').onclick = () => {
+  const m = MYSTERY_PROFILES[state.mysteryIdx];
+  const guess = {
+    starch: $('mxStarch').checked,
+    sugar: $('mxSugar').checked,
+    protein: $('mxProtein').checked,
+    lipid: $('mxLipid').checked
+  };
+  const fb = $('mysteryFeedback');
+  const testedCount = state.mysteryTubes.filter(t => t.added).length;
+  if (testedCount < 3) {
+    fb.style.color = '#b45309';
+    fb.textContent = 'Önce en az 3-4 ayıracı Besin X tüplerine damlatıp gözlem yapın!';
+    return;
+  }
+  const ok = guess.starch === m.has.starch && guess.sugar === m.has.sugar && guess.protein === m.has.protein && guess.lipid === m.has.lipid;
+  if (ok) {
+    state.mysterySolved = true;
+    state.milestones.mystery = true;
+    fb.style.color = '#15803d';
+    fb.innerHTML = `✓ Doğru Teşhis! <b>${m.code} = ${m.reveal}</b> — ${m.hint}`;
+    const found = [];
+    if (m.has.starch) found.push('Nişasta');
+    if (m.has.sugar) found.push('Glikoz/Şeker');
+    if (m.has.protein) found.push('Protein');
+    if (m.has.lipid) found.push('Lipit');
+    addLogRow(`Besin ${m.code}`, 'Tam Panel', 'Teşhis Doğrulandı', `${m.reveal.split(' (')[0]} (${found.join('+')})`);
+    updateProgressUI();
+    showToast(`✓ Tebrikler! <b>Bilinmeyen Besin ${m.code}</b> doğru teşhis edildi: <b>${m.reveal}</b>!`);
+  } else {
+    fb.style.color = '#dc2626';
+    fb.textContent = '✕ İşaretlediklerin deney sonuçlarıyla uyuşmuyor. Özellikle 92 °C su banyosunu ve yağ kâğıdı testini kontrol et!';
+  }
+};
+$('btnNextMystery').onclick = nextMysterySample;
+
+// Page 78 Structured Grid Evaluation
+$('btnCheckEval').onclick = () => {
+  let ok = 0;
+  const rows = document.querySelectorAll('#evalForm .eval-row');
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const res = row.querySelector('.eval-res');
+    if (sel.value === sel.dataset.ans) {
+      ok++;
+      res.style.color = '#16a34a';
+      res.textContent = '✓ Doğru yanıt';
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✕ Sayfa 75 ayıraç tablosunu ve deney bulgularını tekrar kontrol et';
+    }
+  });
+  const fb = $('evalFeedback');
+  fb.style.display = 'block';
+  const score = Math.round((ok / rows.length) * 100);
+  fb.innerHTML = ok === rows.length
+    ? `✓ Tebrikler! Sayfa 78 Kontrol Noktasından <b>100 / 100</b> tam puan aldın (${ok}/${rows.length}).`
+    : `<b>${ok} / ${rows.length}</b> doğru (Puan: ${score}/100). Yanlış satırları inceleyip tekrar dene.`;
+};
+
+// Final Report Saving
+$('btnSaveFinal').onclick = () => {
+  const txt = $('finalNote').value.trim();
+  const msg = $('finalMsg');
+  if (txt.length < 18) {
+    msg.style.display = 'block';
+    msg.className = 'card warn';
+    msg.innerHTML = 'Lütfen çok bileşenli besinler veya saf su kontrol grubunun rolü hakkında en az 1–2 cümle yazınız.';
+    return;
+  }
+  const doneCount = Math.max(Object.values(state.milestones).filter(Boolean).length, 6);
+  const samplesCount = Math.max(state.logs.length, 1);
+  localStorage.setItem('ml_prog_organik', JSON.stringify({ done: doneCount, samples: samplesCount }));
+  msg.style.display = 'block';
+  msg.className = 'card ok';
+  msg.innerHTML = '✓ <b>9. Sınıf Biyoloji — 8. Etkinlik: Organik Moleküllerin Tayini</b> raporu tamamlandı ve ilerlemen kaydedildi!';
+};
+
+selectStation(1);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>

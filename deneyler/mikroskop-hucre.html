@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Prokaryot ve Ökaryot Hücrelerin Yapısı (Işık Mikroskobu)</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:255px}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.15s;white-space:nowrap}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;overflow:hidden;background:#e9e4da}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.35deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#0e7490;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#0f4c5c;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(14,116,144,.18);padding-bottom:6px;gap:8px}
+.ro-dots{display:flex;gap:4px;align-items:center;padding-right:42px}
+.ro-dot{width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:700;display:grid;place-items:center;background:#e7e5e4;color:#57534e;font-family:'JetBrains Mono',monospace;cursor:pointer;border:0;transition:.15s}
+.ro-dot.active{background:#0f172a;color:#fff}
+.ro-dot.done{background:#16a34a;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.84);border:1px dashed #cbbba0;border-radius:8px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917;font-variant-numeric:tabular-nums}
+.tile b em{font-size:10px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.3px;color:#334155;text-align:center;padding:7px 8px;border-radius:6px;background:#ecfeff;border:1px solid #a5f3fc;border-left:3.5px solid #0e7490;line-height:1.45}
+.eq b{color:#0f172a}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:12.5px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+/* ---------- Alt Kontrol Paneli: 4 Preparat Sekmesi + Mikroskop Kontrolleri ---------- */
+#dock{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 13px;display:flex;flex-direction:column;gap:9px;
+  max-width:calc(100% - 28px);min-width:min(680px, calc(100% - 28px));width:min(860px, calc(100% - 28px));
+}
+.station-tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;
+  border-bottom:1px solid var(--line);
+}
+.station-tabs::-webkit-scrollbar{display:none}
+.stab{
+  border:1px solid var(--line);background:var(--sub);color:var(--txt);
+  padding:6px 10px;border-radius:8px;font-size:11.6px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:.16s;flex:1 0 auto;justify-content:center;
+}
+.stab:hover{background:#eae6dd}
+.stab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stab .num{font-family:'JetBrains Mono',monospace;font-size:10px;padding:1px 5px;border-radius:5px;background:rgba(15,23,42,.08);color:#334155}
+.stab.active .num{background:rgba(255,255,255,.18);color:#fff}
+.stab .chk{width:14px;height:14px;border-radius:50%;display:none;place-items:center;background:#16a34a;color:#fff;font-size:9px;font-weight:800}
+.stab.done .chk{display:grid}
+
+#dock .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl-area{flex:1;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;min-width:260px}
+.grp{flex:1;min-width:145px}
+.grp.wide{flex:1.45;min-width:210px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px;gap:6px}
+.grp label b{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:11.5px;text-transform:none;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 9px;border-radius:8px;font-size:11.8px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.14s;font-variant-numeric:tabular-nums}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.chip.act{border-color:#0f172a;background:#0f172a;color:#fff}
+.chip.act:hover{background:#1e293b}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px;color:#fff;cursor:pointer;background:#0e7490;white-space:nowrap;flex-shrink:0}
+.rec:hover{background:#0c5f75}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100%";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.5px;line-height:1.6;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 10px;font-weight:700}
+h3{font-size:13px;font-weight:700;margin:14px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46;font-weight:600}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.8px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+textarea, select.tbl-sel{
+  width:100%;padding:7px 9px;background:#fff;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12.5px;
+}
+textarea{margin-top:7px;min-height:74px;resize:vertical}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:11.2px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter,sans-serif;font-weight:700;color:var(--mut);font-size:10px;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 4px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:12.5px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0}
+.st-box{border-left:3.5px solid #0e7490;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 12px;margin-bottom:10px}
+.st-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0e7490;font-weight:700;margin-bottom:4px}
+.eval-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.eval-row label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.eval-res{font-size:11.5px;margin-top:4px;font-weight:600}
+.guess-bar{display:flex;gap:6px;margin-top:8px}
+.cmp-tbl td,.cmp-tbl th{font-family:Inter,sans-serif;font-size:11.3px;padding:6px 5px}
+.cmp-tbl tr:nth-child(even){background:#fafaf9}
+@media (max-width:768px){
+  .ctx{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="/logo.svg" alt="MaarifLab">
+    <span class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>Maarif<em>Lab</em></b></span>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="suyun-ozellikleri.html">Biyoloji · Suyun Özellikleri (6 Deney · 9. Sınıf)</option>
+    <option value="organik-tayin.html">Biyoloji · Organik Moleküllerin Tayini (9. Sınıf)</option>
+    <option value="enzim-katalaz.html">Biyoloji · Katalaz Enzimi: Sıcaklık &amp; pH (9. Sınıf)</option>
+    <option value="mikroskop-hucre.html" selected>Biyoloji · Işık Mikroskobu: Prokaryot &amp; Ökaryot (9. Sınıf)</option>
+    <option value="patates-osmoz.html">Biyoloji · Difüzyon ve Ozmoz: Patates &amp; Zar (9. Sınıf)</option>
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: U-Borusu Osmoz (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="egik-atis.html">Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">Kimya · Modern Atom &amp; Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">Biyoloji · Sinir Sistemi &amp; İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <div class="steps" id="steps">
+    <button class="active" data-t="p1"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Mikroskop</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Değerlendirme</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="readout" class="float">
+      <div class="ro-title">
+        <span id="roSlideTitle">I. Bakteri Preparatı</span>
+        <div class="ro-dots" id="roDots">
+          <button class="ro-dot active" data-sl="0" title="I. Bakteri (Prokaryot)">I</button>
+          <button class="ro-dot" data-sl="1" title="II. Bitki Hücresi (Elodea)">II</button>
+          <button class="ro-dot" data-sl="2" title="III. Hayvan Hücresi (Epitel)">III</button>
+          <button class="ro-dot" data-sl="3" title="IV. Protista (Öglena/Paramesyum)">IV</button>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small id="k1">Preparat</small><b id="v1">Bakteri</b></div>
+        <div class="tile"><small id="k2">Toplam Büyütme</small><b id="v2">40<em>× (4×)</em></b></div>
+        <div class="tile"><small id="k3">Odak Netliği</small><b id="v3">%100 <em>Net</em></b></div>
+        <div class="tile"><small id="k4">Hücre Tipi</small><b id="v4">İnceleniyor</b></div>
+      </div>
+      <div class="eq" id="roEq">
+        <b>Toplam Büyütme = Oküler (10×) × Objektif</b> · 4× → 10× → 40× → 100× sırasıyla odakla
+      </div>
+    </div>
+
+    <div id="toast" class="float">4× objektiften başlayıp 40× veya 100× büyütmeye geçin; makro/mikro odakla görüntüyü netleştirip organellere tıklayın.</div>
+    <div id="hint" class="float">Objektif revolverine veya görüş alanındaki yapılara tıklayabilirsiniz</div>
+
+    <div id="dock" class="float">
+      <div class="station-tabs" id="slideTabs" role="tablist" aria-label="Hazır Mikroskop Preparatları">
+        <button class="stab active" data-sl="0"><span class="num">I</span>Bakteri (Prokaryot) <span class="chk">✓</span></button>
+        <button class="stab" data-sl="1"><span class="num">II</span>Bitki (Elodea / Soğan) <span class="chk">✓</span></button>
+        <button class="stab" data-sl="2"><span class="num">III</span>Hayvan (Ağız Epiteli) <span class="chk">✓</span></button>
+        <button class="stab" data-sl="3"><span class="num">IV</span>Protista (Öglena) <span class="chk">✓</span></button>
+      </div>
+      <div class="row">
+        <div class="ctl-area" id="scopeControls"></div>
+        <button class="rec" id="btnRecord">+ İncelemeyi Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- ADIM 1: BAĞLAM -->
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam · 9. Sınıf Biyoloji · 2. Tema (s. 98–108)</div>
+      <h2>1. Etkinlik: Prokaryot ve Ökaryot Hücrelerin Yapısı</h2>
+      <div class="card hl">
+        <b>Hücrenin Organizasyonu:</b> Hücre teorisine göre tüm canlılar hücrelerden oluşur. Hücre içindeki alt birimler bir şehrin kurumları gibi iş birliği yapar: <b>çekirdek</b> yönetim merkezi, <b>mitokondri</b> elektrik santrali, <b>Golgi aygıtı</b> işleme-dağıtım merkezi, <b>hücre zarı</b> ise seçici geçirgen gümrük kapısı gibidir (s. 98).
+      </div>
+      <h3>Araştırma Sorusu (Sayfa 99)</h3>
+      <div class="card">Işık mikroskobunda farklı büyütme oranlarında (4×, 10×, 40×, 100×) incelenen hazır preparatlardan hangileri <b>prokaryot</b>, hangileri <b>ökaryot</b> hücre yapısına sahiptir? Bu iki hücre tipi hangi yapısal özelliklerle birbirinden ayrılır?</div>
+      <h3>Etkinlik Hedefleri</h3>
+      <div class="card">
+        <ul>
+          <li>En düşük objektiften (<b>4×</b>) en yüksek objektife (<b>100×</b>) geçerek makro/mikro odak vidalarıyla net görüntü elde eder.</li>
+          <li><b>Bakteri, Bitki (Elodea/Soğan), Hayvan (Ağız İçi Epitel)</b> ve <b>Protista (Öglena/Paramesyum)</b> preparatlarını inceleyerek hücre boyutu, çekirdek ve organel varlığını belirler.</li>
+          <li>Prokaryot ve ökaryot hücrelerin ortak ve ayırt edici özelliklerini karşılaştırır.</li>
+        </ul>
+      </div>
+      <h3>Anahtar Kavramlar</h3>
+      <div class="pills">
+        <span class="pill">Prokaryot</span>
+        <span class="pill">Ökaryot</span>
+        <span class="pill">Nükleoid (Halkasal DNA)</span>
+        <span class="pill">Çekirdek</span>
+        <span class="pill">Ribozom</span>
+        <span class="pill">Kloroplast</span>
+        <span class="pill">Mitokondri</span>
+        <span class="pill">Kontraktil Koful</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('p2')">Hipotez &amp; Değişkenlere Geç →</button>
+    </div>
+
+    <!-- ADIM 2: HİPOTEZ -->
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez &amp; Değişkenler</div>
+      <h2>Mikroskop İncelemesi Öncesi Tahminlerin</h2>
+      <p class="muted">Hazır preparatları mikroskopta incelemeden önce prokaryot ve ökaryot hücrelerin ayırt edici özellikleri hakkında tahminlerini seç:</p>
+
+      <h3>H1. Prokaryot ve Ökaryot Hücreler Arasındaki Temel Fark</h3>
+      <div class="opt" data-h="h1" data-v="pro_ok">Prokaryot hücrelerde zarla çevrili çekirdek ve zarlı organeller yoktur; halkasal DNA sitoplazmadaki nükleoid bölgesindedir. Ökaryotlarda çift zarlı çekirdek ve zarlı organeller (mitokondri, ER, Golgi vb.) bulunur.</div>
+      <div class="opt" data-h="h1" data-v="same">Prokaryot ve ökaryot hücrelerin tamamında çekirdek, mitokondri ve kloroplast bulunur; aralarında yalnızca renk farkı vardır.</div>
+
+      <h3>H2. Bitki ve Hayvan Ökaryot Hücrelerinin Karşılaştırılması</h3>
+      <div class="opt" data-h="h2" data-v="bh_ok">Bitki hücreleri selüloz hücre duvarı, kloroplast ve büyük merkezî koful taşır (köşeli şekil); hayvan epitel hücrelerinde hücre duvarı ve kloroplast yoktur, sentrozom ve lizozom bulunur.</div>
+      <div class="opt" data-h="h2" data-v="bh_no">Hayvan epitel hücreleri kalın selüloz hücre duvarına ve yeşil kloroplastlara sahiptir; bitki hücrelerinin ise hücre duvarı yoktur.</div>
+
+      <div id="hyp" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <h3>Deneysel Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#fef3c7;color:#92400e">BAĞIMSIZ</span><div>İncelenen hazır preparat türü, seçilen objektif büyütmesi (4×–100×) ve odak ayarı</div></div>
+        <div class="var"><span style="background:#dbeafe;color:#1e40af">BAĞIMLI</span><div>Görüş alanında seçilebilen hücresel alt birimler (çekirdek, çeper, organeller) ve görüntü netliği</div></div>
+        <div class="var"><span style="background:#dcfce7;color:#166534">KONTROL</span><div>Sabit 10× oküler lens, ışık mikroskobu optik ekseni ve standart preparat boyaması</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p1')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p3')">Mikroskop Masasına Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: MİKROSKOP İNCELEME & GÖZLEM DEFTERİ -->
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Mikroskop Uygulaması (Sayfa 99)</div>
+      <h2 id="p3Title">I. Bakteri Preparatı (1–4 µm)</h2>
+      <div class="st-box">
+        <div class="st-meta" id="p3Meta">Büyütme Önerisi: 4× → 10× → 40× → 100× · Oküler: 10×</div>
+        <p id="p3Steps" style="font-size:12.6px;color:#1e293b;margin:0"></p>
+      </div>
+
+      <h3>Adım 4 (s. 99): Bu Preparat Prokaryot mu, Ökaryot mu?</h3>
+      <div class="card" style="padding:10px">
+        <div class="muted">Mikroskopta çekirdek ve zarlı organel varlığını inceleyip tahminini seç:</div>
+        <div class="guess-bar">
+          <button class="chip" id="btnGuessPro" style="flex:1">Prokaryot Hücre</button>
+          <button class="chip" id="btnGuessEuk" style="flex:1">Ökaryot Hücre</button>
+        </div>
+        <div id="guessFeedback" style="font-size:12px;font-weight:600;margin-top:6px;display:none"></div>
+      </div>
+
+      <div id="orgInfoCard" class="card hl" style="display:none"></div>
+
+      <h3>Kaydedilen Preparat Bulguları (<span id="savedCount">0</span> / 4 Preparat)</h3>
+      <div id="obsWrap">
+        <div class="empty">Her preparatı en az <b>40×</b> objektifte <b>netleştirip (%75+)</b> alttaki <b>+ İncelemeyi Kaydet</b> butonuna bas.</div>
+      </div>
+
+      <div id="p3Note" class="card hl" style="display:none;margin-top:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p2')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p4')">Karşılaştırma &amp; Analize Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: PROKARYOT VS ÖKARYOT KARŞILAŞTIRMA & ANALİZ -->
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Karşılaştırma Tablosu &amp; Analiz (s. 99, 101, 109)</div>
+      <h2>Prokaryot ve Ökaryot Hücreleri Karşılaştır</h2>
+
+      <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:10px">
+        <table class="cmp-tbl">
+          <thead><tr><th>Özellik</th><th>Prokaryot</th><th>Ökaryot</th></tr></thead>
+          <tbody>
+            <tr><td><b>Örnekler</b></td><td>Bakteri, Arke</td><td>Bitki, Hayvan, Mantar, Protista</td></tr>
+            <tr><td><b>Çekirdek Zarfı</b></td><td>Yok</td><td>Var (Çift zarlı)</td></tr>
+            <tr><td><b>DNA Konumu &amp; Şekli</b></td><td>Nükleoid · Halkasal</td><td>Çekirdek · Doğrusal</td></tr>
+            <tr><td><b>Zarlı Organeller</b></td><td>Yok</td><td>ER, Golgi, Mitokondri, Koful…</td></tr>
+            <tr><td><b>Ortak Yapılar</b></td><td colspan="2">Hücre zarı, sitoplazma, DNA, zarsız ribozom</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="evalForm">
+        <div class="eval-row">
+          <label>1. (s. 99 &amp; 109) Prokaryot ve ökaryot hücrelerin tamamında ortak bulunan yapılar hangileridir?</label>
+          <select class="tbl-sel" data-ans="ortak">
+            <option value="">Seçiniz…</option>
+            <option value="ortak">Hücre zarı, sitoplazma, genetik materyal (DNA) ve ribozom</option>
+            <option value="cek">Çekirdek zarfı, mitokondri ve Golgi aygıtı</option>
+            <option value="klor">Kloroplast, selüloz hücre duvarı ve sentrozom</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>2. Bakteri (prokaryot) preparatında DNA nerede bulunur ve hangi şekildedir?</label>
+          <select class="tbl-sel" data-ans="nuk">
+            <option value="">Seçiniz…</option>
+            <option value="cek_dog">Çift zarlı çekirdek içinde doğrusal iplikler hâlinde</option>
+            <option value="nuk">Sitoplazmanın nükleoid bölgesinde halkasal DNA molekülü hâlinde</option>
+            <option value="liz">Lizozom keseciklerinin içinde</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>3. Elodea (bitki) hücresini ağız içi epitel (hayvan) hücresinden ayıran yapılar hangileridir?</label>
+          <select class="tbl-sel" data-ans="bitki_fark">
+            <option value="">Seçiniz…</option>
+            <option value="bitki_fark">Selüloz hücre duvarı, kloroplastlar ve büyük merkezî koful</option>
+            <option value="hayvan_fark">Yalnızca hücre zarı ve ribozom bulunması</option>
+            <option value="fark_yok">Her iki hücre de mikroskopta birebir aynı şekil ve organellere sahiptir</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row">
+          <label>4. Ağız içi epitel (hayvan) hücresinde olup gelişmiş bitki hücresinde bulunmayan ikili hangisidir?</label>
+          <select class="tbl-sel" data-ans="sent_liz">
+            <option value="">Seçiniz…</option>
+            <option value="klor_cep">Kloroplast ve selüloz çeper</option>
+            <option value="sent_liz">Sentrozom (sentriyoller) ve lizozom</option>
+            <option value="rib_mit">Ribozom ve mitokondri</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+
+        <div class="eval-row" style="border-bottom:none">
+          <label>5. Tatlı suda yaşayan tek hücreli ökaryot protistlerde (Öglena/Amip) kontraktil kofulun görevi nedir?</label>
+          <select class="tbl-sel" data-ans="kontr">
+            <option value="">Seçiniz…</option>
+            <option value="foto">Işık enerjisiyle fotosentez yapmak</option>
+            <option value="prot">Ribozom alt birimlerini sentezlemek</option>
+            <option value="kontr">Hücreye giren fazla suyu dışarı pompalayarak iç dengeyi korumak</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+      </div>
+
+      <button class="btn acc" style="width:100%;margin-top:8px" id="btnCheckEval">Analizi Kontrol Et</button>
+      <div id="evalFeedback" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p3')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p5')">Değerlendirme &amp; Rapora Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: DEĞERLENDİRME & RAPOR -->
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Değerlendirme &amp; Hücre Alt Birimleri (s. 99–108)</div>
+      <h2>Hücre Alt Birimlerinin İş Birliği</h2>
+      <div class="ctx">
+        <div class="card"><b>Ribozom (Ortak)</b><div class="muted">Zarsız iki alt birimden oluşur; hem prokaryot hem ökaryot hücrelerde protein sentezler.</div></div>
+        <div class="card"><b>Çekirdek &amp; ER &amp; Golgi</b><div class="muted">DNA'daki bilgiyle GER'de sentezlenen proteinler Golgi'de işlenip veziküllerle hedefe gönderilir.</div></div>
+        <div class="card"><b>Mitokondri &amp; Kloroplast</b><div class="muted">Çift zarlı, kendi DNA ve ribozomuna sahip organeller: enerji (ATP) ve fotosentez (glikoz) üretir.</div></div>
+        <div class="card"><b>Peroksizom &amp; Lizozom</b><div class="muted">Peroksizom katalazla H₂O₂'yi parçalar; lizozom hayvan hücrelerinde hücre içi sindirimi yürütür.</div></div>
+      </div>
+
+      <h3>Etkinlik Değerlendirme Raporun (Sayfa 99 · 1a–c)</h3>
+      <p class="muted">Mikroskop gözlemlerine dayanarak prokaryot ve ökaryot hücrelerin temel bir benzerliğini ve iki temel farklılığını kısaca yaz:</p>
+      <textarea id="finalNote" placeholder="Örneğin: Hem bakteri hem de bitki/hayvan hücrelerinde hücre zarı, sitoplazma, DNA ve ribozom ortaktır. Ancak bakteride zarlı çekirdek ve organel bulunmazken ökaryotlarda çekirdek, mitokondri ve (bitkide) kloroplast gözlenir…"></textarea>
+      <button class="btn acc" style="width:100%" id="btnSaveFinal">Etkinlik Raporunu Tamamla ✓</button>
+      <div id="finalMsg" class="card hl" style="display:none;margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawCylinder25D,
+  drawBadge25D
+} from '../src/lab/canvas25d.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ============================================================================
+// SLIDE DEFINITIONS & OPTICAL MODEL (MEB 9. Sınıf Biyoloji s. 98–109)
+// ============================================================================
+const OBJECTIVES = [
+  { mag: 4,   total: 40,   band: '#dc2626', optFocus: 32, len: 24, scaleBarUm: 100 },
+  { mag: 10,  total: 100,  band: '#eab308', optFocus: 50, len: 31, scaleBarUm: 40  },
+  { mag: 40,  total: 400,  band: '#2563eb', optFocus: 68, len: 40, scaleBarUm: 10  },
+  { mag: 100, total: 1000, band: '#f8fafc', optFocus: 84, len: 47, scaleBarUm: 4   }
+];
+
+const SLIDES = [
+  {
+    id: 'bakteri',
+    roman: 'I',
+    short: 'Bakteri',
+    title: 'I. Bakteri Preparatı (Bacillus · 1–4 µm)',
+    type: 'prokaryot',
+    typeLabel: 'Prokaryot',
+    stain: 'Gram Boyama',
+    slideTint: '#e9d5ff',
+    bgTint: '#faf5ff',
+    meta: 'Prokaryot · Çok küçük boyut (1–4 µm) · 40× veya 100× objektifte belirginleşir',
+    steps: 'Önce 4× ile preparatı tarayın; bakteri hücrelerinin çok küçük olduğunu fark edeceksiniz. 40× ve 100× objektife geçip kaba/ince odak vidalarıyla netleştirerek çekirdek zarının bulunmadığını ve halkasal DNA (nükleoid) bölgesini inceleyin.',
+    summary: 'Prokaryot · Çekirdek ve zarlı organel yok; nükleoid (halkasal DNA), hücre duvarı, ribozom, kamçı',
+    hotspots: [
+      { id: 'nukleoid', label: 'Nükleoid (Halkasal DNA)', x: 0.0, y: -0.02, minObj: 40, desc: 'Prokaryotlarda zarla çevrili çekirdek bulunmaz; halkasal DNA sitoplazmanın nükleoid bölgesinde yoğunlaşmıştır (s. 101).' },
+      { id: 'duvar', label: 'Hücre Duvarı & Zarı', x: -0.34, y: -0.15, minObj: 40, desc: 'Bakterilerde seçici geçirgen hücre zarının dışında hücreyi koruyan ve şekil veren hücre duvarı bulunur (s. 102).' },
+      { id: 'ribozom', label: 'Ribozomlar (Zarsız)', x: 0.24, y: 0.12, minObj: 40, desc: 'Hem prokaryot hem ökaryot hücrelerde ortak bulunan, protein sentezinden sorumlu zarsız alt birimlerdir (s. 103).' },
+      { id: 'kamci', label: 'Kamçı & Pilus', x: 0.56, y: 0.04, minObj: 40, desc: 'Kamçı bakterinin sıvı ortamda hareketini, kısa uzantılar olan piluslar ise yüzeylere tutunmayı sağlar (s. 101).' }
+    ]
+  },
+  {
+    id: 'bitki',
+    roman: 'II',
+    short: 'Bitki (Elodea)',
+    title: 'II. Bitki Hücresi (Elodea Yaprağı · ~75 µm)',
+    type: 'okaryot',
+    typeLabel: 'Ökaryot (Bitki)',
+    stain: 'Doğal Klorofil',
+    slideTint: '#bbf7d0',
+    bgTint: '#f0fdf4',
+    meta: 'Ökaryot Bitki · Köşeli geometrik hücreler · Canlı kloroplast hareketi (sitoplazmik akım)',
+    steps: '4× ve 10× büyütmede tuğla gibi dizilmiş köşeli bitki dokusunu gözlemleyin. 40× veya 100× objektife geçip odaklayarak kalın selüloz hücre duvarını, büyük merkezî kofulu, çekirdeği ve yeşil kloroplastları inceleyin.',
+    summary: 'Ökaryot (Bitki) · Selüloz hücre duvarı, çift zarlı çekirdek, büyük merkezî koful, yeşil kloroplastlar',
+    hotspots: [
+      { id: 'ceper', label: 'Selüloz Hücre Duvarı', x: -0.48, y: -0.36, minObj: 10, desc: 'Bitki hücrelerine sert, köşeli şekil veren selüloz yapılı dış katmandır; turgor basıncıyla patlamayı önler (s. 102).' },
+      { id: 'koful', label: 'Merkezî Koful', x: -0.02, y: 0.02, minObj: 10, desc: 'Bitki hücrelerinde su ve çeşitli maddeleri depolayan, sitoplazmanın büyük bölümünü kaplayan tek zarlı kesedir (s. 106).' },
+      { id: 'kloroplast', label: 'Kloroplastlar', x: 0.36, y: -0.22, minObj: 40, desc: 'Klorofil pigmenti içeren çift zarlı organeldir; güneş enerjisiyle fotosentez yaparak glikoz ve O₂ üretir (s. 107–108).' },
+      { id: 'cekirdek_b', label: 'Çekirdek & Çekirdekçik', x: -0.30, y: 0.24, minObj: 40, desc: 'Çift katlı çekirdek zarfı içinde doğrusal kromatin (DNA) taşır ve hücrenin tüm yönetim merkezidir (s. 103–104).' }
+    ]
+  },
+  {
+    id: 'hayvan',
+    roman: 'III',
+    short: 'Hayvan (Epitel)',
+    title: 'III. Hayvan Hücresi (Ağız İçi Epitel · ~55 µm)',
+    type: 'okaryot',
+    typeLabel: 'Ökaryot (Hayvan)',
+    stain: 'Metilen Mavisi',
+    slideTint: '#bfdbfe',
+    bgTint: '#eff6ff',
+    meta: 'Ökaryot Hayvan · Düzensiz yuvarlak şekil · Hücre duvarı ve kloroplast YOK',
+    steps: 'Metilen mavisiyle boyanmış ağız içi epitel preparatında düzensiz şekilli hücreleri 10× ile bulun, 40×–100× objektifte netleştirerek belirgin koyu çekirdeği, esnek hücre zarını, mitokondriyi, sentrozomu ve lizozomu inceleyin.',
+    summary: 'Ökaryot (Hayvan) · Hücre duvarı yok; esnek hücre zarı, belirgin çekirdek, mitokondri, sentrozom, lizozom',
+    hotspots: [
+      { id: 'zar_h', label: 'Hücre Zarı (Duvar Yok)', x: -0.46, y: 0.14, minObj: 10, desc: 'Hayvan hücrelerinde hücre duvarı yoktur; akıcı-mozaik fosfolipit ve protein yapılı esnek zar hücreyi çevreler (s. 102).' },
+      { id: 'cekirdek_h', label: 'Çekirdek & Çekirdekçik', x: -0.04, y: -0.04, minObj: 10, desc: 'Metilen mavisiyle koyu boyanan çift zarlı organeldir; nüklear porlar ve ribozom üretim merkezi çekirdekçiği içerir (s. 104).' },
+      { id: 'mitokondri', label: 'Mitokondri', x: 0.30, y: -0.20, minObj: 40, desc: 'İç zarı kıvrımlı (krista) çift zarlı enerji santralidir; oksijenli solunumla hücre için ATP üretir (s. 107).' },
+      { id: 'sentrozom', label: 'Sentrozom & Lizozom', x: 0.26, y: 0.24, minObj: 40, desc: 'Sentrozom hayvan hücrelerinde bölünmede görevli mikrotübülleri üretir; lizozom ise hücre içi sindirimi yürütür (s. 103, 105).' }
+    ]
+  },
+  {
+    id: 'protista',
+    roman: 'IV',
+    short: 'Protista (Öglena)',
+    title: 'IV. Protista (Öglena & Paramesyum · ~110 µm)',
+    type: 'okaryot',
+    typeLabel: 'Tek Hücreli Ökaryot',
+    stain: 'Canlı Tatlı Su',
+    slideTint: '#99f6e4',
+    bgTint: '#ecfeff',
+    meta: 'Tek Hücreli Ökaryot · Hareketli canlı preparat · Kontraktil koful & kamçı',
+    steps: 'Tek hücreli olmasına karşın ökaryot yapılı Öglena ve Paramesyum örneklerini 10×–100× objektifte inceleyin. Çekirdeği, kamçıyı, kloroplastları ve fazla suyu dışarı pompalayan ritmik kontraktil kofulu gözlemleyin.',
+    summary: 'Tek Hücreli Ökaryot · Zarlı çekirdek, ritmik kontraktil koful, kamçı, kloroplast ve göz lekesi',
+    hotspots: [
+      { id: 'kontraktil', label: 'Kontraktil Koful', x: -0.28, y: -0.10, minObj: 40, desc: 'Tatlı suda yaşayan protistlerde ozmozla içeri giren fazla suyu ritmik kasılarak dışarı pompalar (s. 106 Görsel 2.10).' },
+      { id: 'cekirdek_p', label: 'Ökaryotik Çekirdek', x: 0.14, y: 0.04, minObj: 10, desc: 'Tek hücreli olmasına rağmen DNA çift zarlı çekirdek içindedir; bu yüzden protistler ökaryottur (s. 101).' },
+      { id: 'goz_kamci', label: 'Kamçı & Göz Lekesi', x: -0.52, y: -0.02, minObj: 10, desc: 'Göz lekesi ışığı algılar, kamçı ise Öglena\'nın ışığa doğru aktif yüzmesini sağlar.' },
+      { id: 'klor_p', label: 'Kloroplastlar', x: 0.02, y: -0.22, minObj: 40, desc: 'Öglena ışık varlığında kloroplastlarıyla fotosentez yapabilir; karanlıkta ise dışarıdan hazır besin alabilir.' }
+    ]
+  }
+];
+
+const state = {
+  slideIdx: 0,
+  objIdx: 0,       // 0=4x, 1=10x, 2=40x, 3=100x
+  coarse: 32,      // 0..100
+  fine: 0,         // -8..+8
+  light: 82,       // 25..100 %
+  showLabels: true,
+  zoomAnim: 1,     // smooth magnification transition
+  selectedHotspot: null,
+  guesses: {},     // { 0: 'prokaryot', ... }
+  saved: {}        // { 0: { mag, summary }, ... }
+};
+
+function getFocusStats() {
+  const obj = OBJECTIVES[state.objIdx];
+  const curFocus = state.coarse + state.fine * 0.5;
+  const err = Math.abs(curFocus - obj.optFocus);
+  const sharpness = Math.max(0, Math.min(100, Math.round(100 - err * 4.2)));
+  const blurPx = err < 0.8 ? 0 : Math.min(13, (err - 0.5) * 0.44);
+  return { curFocus, optFocus: obj.optFocus, err, sharpness, blurPx };
+}
+
+function showToast(msg) {
+  $('toast').innerHTML = msg;
+}
+
+function saveProgress() {
+  const doneCount = Object.keys(state.saved).length;
+  localStorage.setItem('ml_prog_mikroskop', JSON.stringify({ done: doneCount, samples: doneCount }));
+}
+
+function updateMetrics() {
+  const sl = SLIDES[state.slideIdx];
+  const obj = OBJECTIVES[state.objIdx];
+  const f = getFocusStats();
+
+  $('roSlideTitle').textContent = `${sl.roman}. ${sl.short}`;
+  $('v1').textContent = sl.short;
+  $('v2').innerHTML = `${obj.total}<em>× (${obj.mag}×)</em>`;
+
+  const shCol = f.sharpness >= 85 ? '#15803d' : (f.sharpness >= 60 ? '#b45309' : '#dc2626');
+  const shTag = f.sharpness >= 85 ? 'Net' : (f.sharpness >= 60 ? 'Yakın' : 'Bulanık');
+  $('v3').innerHTML = `<span style="color:${shCol}">%${f.sharpness}</span> <em>${shTag}</em>`;
+
+  const savedRec = state.saved[state.slideIdx];
+  $('v4').textContent = savedRec ? sl.typeLabel.split(' ')[0] : (state.guesses[state.slideIdx] === sl.type ? sl.typeLabel.split(' ')[0] : 'İnceleniyor');
+
+  document.querySelectorAll('#slideTabs .stab').forEach(b => {
+    const i = Number(b.dataset.sl);
+    b.classList.toggle('active', i === state.slideIdx);
+    b.classList.toggle('done', !!state.saved[i]);
+  });
+  document.querySelectorAll('#roDots .ro-dot').forEach(d => {
+    const i = Number(d.dataset.sl);
+    d.classList.toggle('active', i === state.slideIdx);
+    d.classList.toggle('done', !!state.saved[i]);
+  });
+
+  // Update focus sharpness label inside dock if present
+  const fLbl = $('fSharpLbl');
+  if (fLbl) {
+    fLbl.textContent = `%${f.sharpness} (${shTag})`;
+    fLbl.style.color = shCol;
+  }
+}
+
+function selectSlide(idx) {
+  state.slideIdx = idx;
+  state.selectedHotspot = null;
+  const sl = SLIDES[idx];
+  $('p3Title').textContent = sl.title;
+  $('p3Meta').textContent = sl.meta;
+  $('p3Steps').textContent = sl.steps;
+  $('orgInfoCard').style.display = 'none';
+
+  // Restore guess UI for this slide
+  const g = state.guesses[idx];
+  $('btnGuessPro').classList.toggle('on', g === 'prokaryot');
+  $('btnGuessEuk').classList.toggle('on', g === 'okaryot');
+  const gf = $('guessFeedback');
+  if (g) {
+    gf.style.display = 'block';
+    if (g === sl.type) {
+      gf.style.color = '#15803d';
+      gf.textContent = `✓ Doğru! ${sl.short} bir ${sl.typeLabel} hücresidir.`;
+    } else {
+      gf.style.color = '#dc2626';
+      gf.textContent = `✕ Tekrar incele: 40×–100× objektifte çekirdek zarfı ve zarlı organel varlığına bak!`;
+    }
+  } else {
+    gf.style.display = 'none';
+  }
+
+  // Slight realistic focus shift when changing slides so student focuses each slide
+  const obj = OBJECTIVES[state.objIdx];
+  state.coarse = Math.max(8, Math.min(92, obj.optFocus + (idx % 2 === 0 ? -12 : 11)));
+  state.fine = 0;
+
+  showToast(`${sl.title} mikroskop tablasına yerleştirildi. Objektifi 40×/100× yapıp odak vidalarıyla netleştirin.`);
+  renderControls();
+  updateMetrics();
+}
+
+function selectObjective(objIdx) {
+  state.objIdx = objIdx;
+  const obj = OBJECTIVES[objIdx];
+  // Switching objective slightly shifts focal plane (realistic parfocal offset)
+  const diff = Math.abs(state.coarse - obj.optFocus);
+  if (diff < 6) {
+    state.coarse = Math.max(5, Math.min(95, obj.optFocus + 7));
+  }
+  state.fine = 0;
+  showToast(`Objektif <b>${obj.mag}×</b> (Toplam <b>${obj.total}×</b>) konumuna döndürüldü. Kaba ve ince odakla görüntüyü netleştirin.`);
+  renderControls();
+  updateMetrics();
+}
+
+function renderControls() {
+  const host = $('scopeControls');
+  const f = getFocusStats();
+  host.innerHTML = `
+    <div class="grp wide">
+      <label>Objektif (Oküler 10×) <b>${OBJECTIVES[state.objIdx].total}× Toplam</b></label>
+      <div class="chips">
+        ${OBJECTIVES.map((o, i) => `<button class="chip ${state.objIdx === i ? 'act' : ''}" data-obj="${i}">${o.mag}×</button>`).join('')}
+        <button class="chip ${state.showLabels ? 'on' : ''}" id="btnLabels">Etiketler</button>
+        <button class="chip" id="btnAutoFocus">Netleştir</button>
+      </div>
+    </div>
+    <div class="grp">
+      <label>Kaba / İnce Odak <b id="fSharpLbl">%${f.sharpness}</b></label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="range" id="rngCoarse" min="0" max="100" step="1" value="${state.coarse}" title="Kaba (Makro) Odak">
+        <input type="range" id="rngFine" min="-8" max="8" step="0.5" value="${state.fine}" title="İnce (Mikro) Odak" style="max-width:78px">
+      </div>
+    </div>
+    <div class="grp" style="min-width:120px;flex:0.75">
+      <label>Işık Şiddeti <b id="lightLbl">%${state.light}</b></label>
+      <input type="range" id="rngLight" min="25" max="100" step="1" value="${state.light}">
+    </div>`;
+
+  host.querySelectorAll('[data-obj]').forEach(b => {
+    b.onclick = () => selectObjective(Number(b.dataset.obj));
+  });
+  $('btnLabels').onclick = () => {
+    state.showLabels = !state.showLabels;
+    renderControls();
+  };
+  $('btnAutoFocus').onclick = () => {
+    const opt = OBJECTIVES[state.objIdx].optFocus;
+    state.coarse = opt;
+    state.fine = 0;
+    renderControls();
+    updateMetrics();
+    showToast(`Görüntü <b>${OBJECTIVES[state.objIdx].total}×</b> büyütmede %100 netleştirildi! Organel işaretlerine tıklayarak görevlerini inceleyin.`);
+  };
+  $('rngCoarse').oninput = (e) => {
+    state.coarse = Number(e.target.value);
+    updateMetrics();
+  };
+  $('rngFine').oninput = (e) => {
+    state.fine = Number(e.target.value);
+    updateMetrics();
+  };
+  $('rngLight').oninput = (e) => {
+    state.light = Number(e.target.value);
+    $('lightLbl').textContent = `%${state.light}`;
+  };
+}
+
+function recordSlideFinding() {
+  const sl = SLIDES[state.slideIdx];
+  const obj = OBJECTIVES[state.objIdx];
+  const f = getFocusStats();
+
+  if (obj.mag < 40) {
+    showToast('Önce hücre alt birimlerini seçebilmek için <b>40×</b> veya <b>100×</b> objektife geçin.');
+    return;
+  }
+  if (f.sharpness < 75) {
+    showToast('Görüntü henüz bulanık! Kaba/ince odak kaydırıcısıyla (veya <b>Netleştir</b> butonuyla) odak netliğini %75 üzerine çıkarın.');
+    return;
+  }
+
+  state.saved[state.slideIdx] = {
+    roman: sl.roman,
+    name: sl.short,
+    mag: `${obj.total}×`,
+    type: sl.typeLabel,
+    summary: sl.summary
+  };
+
+  const count = Object.keys(state.saved).length;
+  $('savedCount').textContent = count;
+
+  const rows = [0, 1, 2, 3]
+    .filter(k => state.saved[k])
+    .map(k => {
+      const r = state.saved[k];
+      return `<tr>
+        <td><b>${r.roman}. ${r.name}</b></td>
+        <td>${r.mag}</td>
+        <td style="font-family:Inter,sans-serif">${r.summary}</td>
+      </tr>`;
+    }).join('');
+  $('obsWrap').innerHTML = `
+    <div style="border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden">
+      <table>
+        <thead><tr><th>Preparat</th><th>Büyütme</th><th>Gözlenen Yapılar</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+
+  const note = $('p3Note');
+  if (count >= 4) {
+    note.style.display = 'block';
+    note.innerHTML = '✓ <b>4 preparatın tamamı yüksek büyütmede incelenip kaydedildi!</b> Şimdi <b>4. Adım (Analiz)</b> bölümüne geçip prokaryot–ökaryot tablosunu tamamlayabilirsin.';
+  }
+  saveProgress();
+  updateMetrics();
+  showToast(`✓ <b>${sl.roman}. ${sl.short}</b> (${obj.total}×) gözlemi laboratuvar defterine kaydedildi (${count}/4).`);
+}
+
+// ============================================================================
+// 2.5D CANVAS STAGE RENDERING (Compound Microscope + Live Optical FOV)
+// ============================================================================
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let W = 960, H = 660, dpr = 1;
+
+const hitBoxes = {
+  nosepiece: null, // click to cycle objective 4x -> 10x -> 40x -> 100x
+  hotspots: []     // [{ hs, x, y, r }]
+};
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+canvas.addEventListener('pointerdown', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const py = e.clientY - r.top;
+
+  // Check FOV organelle hotspot clicks
+  for (const h of hitBoxes.hotspots) {
+    if (Math.hypot(px - h.x, py - h.y) <= h.r + 6) {
+      state.selectedHotspot = h.hs;
+      showToast(`<b>${h.hs.label}:</b> ${h.hs.desc}`);
+      const card = $('orgInfoCard');
+      card.style.display = 'block';
+      card.innerHTML = `<b>${h.hs.label}</b><div style="margin-top:3px;font-size:12.4px">${h.hs.desc}</div>`;
+      return;
+    }
+  }
+  // Check microscope nosepiece click (rotates objective)
+  if (hitBoxes.nosepiece) {
+    const np = hitBoxes.nosepiece;
+    if (Math.hypot(px - np.x, py - np.y) <= np.r) {
+      selectObjective((state.objIdx + 1) % OBJECTIVES.length);
+      return;
+    }
+  }
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  const r = canvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const py = e.clientY - r.top;
+  let over = false;
+  for (const h of hitBoxes.hotspots) {
+    if (Math.hypot(px - h.x, py - h.y) <= h.r + 6) over = true;
+  }
+  if (hitBoxes.nosepiece && Math.hypot(px - hitBoxes.nosepiece.x, py - hitBoxes.nosepiece.y) <= hitBoxes.nosepiece.r) {
+    over = true;
+  }
+  canvas.style.cursor = over ? 'pointer' : 'default';
+});
+
+let lastT = performance.now();
+
+function render(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+
+  // Smooth zoom transition across 4x (0.42), 10x (0.70), 40x (1.0), 100x (1.42)
+  const targetZoom = [0.42, 0.70, 1.0, 1.42][state.objIdx];
+  state.zoomAnim += (targetZoom - state.zoomAnim) * Math.min(1, dt * 8);
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const isCompact = W < 700;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && !isCompact;
+  const dockHidden = document.body.classList.contains('ml-hide-dock');
+  const benchRatio = isCompact ? (dockHidden ? 0.76 : 0.62) : (dockHidden ? 0.78 : 0.71);
+  const benchY = H * benchRatio;
+
+  const leftSafe = nbOpen ? 350 : 20;
+  const rightSafe = W - 20;
+  const availW = Math.max(260, rightSafe - leftSafe);
+  const cx = leftSafe + availW * 0.5;
+  const envScale = isCompact ? Math.max(0.54, Math.min(W / 680, H / 640)) : Math.min(W / 1180, H / 740);
+
+  drawLabEnvironment25D(ctx, { w: W, h: H, cx, benchY, scale: envScale, px: 0, py: 0 });
+
+  // Side-by-side placement: 2.5D Microscope on left + Giant Circular Optical FOV on right
+  const showScope = availW >= 430;
+  const fovR = showScope
+    ? Math.max(88, Math.min(148, availW * 0.25, (benchY - 68) * 0.48))
+    : Math.max(86, Math.min(138, availW * 0.42, (benchY - 64) * 0.48));
+  const fovX = showScope ? (rightSafe - fovR - 18) : cx;
+  const fovY = Math.max(66 + fovR, Math.min(benchY - fovR - 14, H * 0.41));
+
+  if (showScope) {
+    const scopeSpace = Math.max(150, (fovX - fovR - 22) - leftSafe);
+    const scopeX = leftSafe + scopeSpace * 0.50;
+    const scopeSc = Math.max(0.58, Math.min(scopeSpace / 215, (benchY - 60) / 310, 1.02));
+    const eyePt = drawCompoundMicroscope25D(ctx, scopeX, benchY, scopeSc, now);
+
+    // Subtle optical projection cone from eyepiece to FOV circle
+    ctx.save();
+    const coneG = ctx.createLinearGradient(eyePt.x, eyePt.y, fovX - fovR, fovY);
+    coneG.addColorStop(0, 'rgba(14, 116, 144, 0.24)');
+    coneG.addColorStop(1, 'rgba(14, 116, 144, 0.04)');
+    ctx.fillStyle = coneG;
+    ctx.beginPath();
+    ctx.moveTo(eyePt.x, eyePt.y - 6);
+    ctx.lineTo(fovX - fovR * 0.72, fovY - fovR * 0.72);
+    ctx.lineTo(fovX - fovR * 0.72, fovY + fovR * 0.72);
+    ctx.lineTo(eyePt.x, eyePt.y + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  } else {
+    hitBoxes.nosepiece = null;
+  }
+
+  drawMicroscopeFOV(ctx, fovX, fovY, fovR, now);
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// ============================================================================
+// 2.5D COMPOUND LIGHT MICROSCOPE
+// ============================================================================
+function drawCompoundMicroscope25D(ctx, x, benchY, sc, now) {
+  const baseY = benchY + 8 * sc;
+  const sl = SLIDES[state.slideIdx];
+  const obj = OBJECTIVES[state.objIdx];
+  const lightFrac = state.light / 100;
+
+  drawShadow25D(ctx, x, baseY + 4 * sc, 82 * sc, 15 * sc, 0.28);
+
+  // Heavy cast-iron base (2.5D stepped horseshoe/rectangular lab foot)
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(x - 68 * sc, baseY - 22 * sc, 136 * sc, 24 * sc, [8 * sc, 10 * sc, 6 * sc, 6 * sc]);
+  ctx.fill();
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Top surface highlight on base
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.roundRect(x - 62 * sc, baseY - 24 * sc, 124 * sc, 8 * sc, 4 * sc);
+  ctx.fill();
+
+  // Illuminator lamp housing on base (front-right under stage)
+  const optX = x + 16 * sc;
+  drawCylinder25D(ctx, {
+    x: optX,
+    yBottom: baseY - 19 * sc,
+    r: 17 * sc,
+    h: 16 * sc,
+    ry: 5 * sc,
+    cLeft: '#334155',
+    cMid: '#64748b',
+    cRight: '#0f172a',
+    cTop: `rgba(254, 249, 195, ${0.45 + lightFrac * 0.55})`,
+    stroke: '#1e293b'
+  });
+
+  // Glowing upward condenser light beam
+  const stageShift = ((state.coarse - 50) / 50) * 14 * sc;
+  const stageY = baseY - 96 * sc + stageShift;
+  const beamG = ctx.createLinearGradient(0, baseY - 35 * sc, 0, stageY - 12 * sc);
+  beamG.addColorStop(0, `rgba(254, 240, 138, ${0.52 * lightFrac})`);
+  beamG.addColorStop(1, `rgba(254, 249, 195, ${0.12 * lightFrac})`);
+  ctx.fillStyle = beamG;
+  ctx.beginPath();
+  ctx.moveTo(optX - 13 * sc, baseY - 35 * sc);
+  ctx.lineTo(optX + 13 * sc, baseY - 35 * sc);
+  ctx.lineTo(optX + 8 * sc, stageY - 10 * sc);
+  ctx.lineTo(optX - 8 * sc, stageY - 10 * sc);
+  ctx.closePath();
+  ctx.fill();
+
+  // Curved C-arm (gövde kolu) rising on left
+  ctx.save();
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 22 * sc;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - 38 * sc, baseY - 22 * sc);
+  ctx.bezierCurveTo(x - 66 * sc, baseY - 95 * sc, x - 62 * sc, baseY - 188 * sc, x - 6 * sc, baseY - 214 * sc);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x - 49 * sc, baseY - 26 * sc);
+  ctx.bezierCurveTo(x - 77 * sc, baseY - 95 * sc, x - 73 * sc, baseY - 190 * sc, x - 12 * sc, baseY - 223 * sc);
+  ctx.stroke();
+  ctx.restore();
+
+  // Coaxial Coarse & Fine Focus Knobs (rotate with sliders!)
+  const knobX = x - 46 * sc;
+  const knobY = baseY - 72 * sc;
+  const knobAng = (state.coarse * 0.08 + state.fine * 0.25);
+  ctx.save();
+  ctx.translate(knobX, knobY);
+  // Outer coarse knob
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(0, 0, 16 * sc, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  // Knurled notch indicator rotating
+  ctx.rotate(knobAng);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -14 * sc); ctx.lineTo(0, -8 * sc);
+  ctx.moveTo(0, 14 * sc); ctx.lineTo(0, 8 * sc);
+  ctx.stroke();
+  // Inner fine knob (silver)
+  ctx.fillStyle = '#cbd5e1';
+  ctx.beginPath();
+  ctx.arc(0, 0, 7.5 * sc, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#0e7490';
+  ctx.beginPath();
+  ctx.arc(4 * sc, 0, 1.8 * sc, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Mechanical Stage (Mikroskop Tablası — moves with focus!)
+  const stW = 86 * sc;
+  const stH = 10 * sc;
+  ctx.fillStyle = '#18181b';
+  ctx.beginPath();
+  ctx.roundRect(optX - stW * 0.5, stageY, stW, stH, 3 * sc);
+  ctx.fill();
+  // Stage top perspective bevel
+  ctx.fillStyle = '#3f3f46';
+  ctx.beginPath();
+  ctx.moveTo(optX - stW * 0.44, stageY - 7 * sc);
+  ctx.lineTo(optX + stW * 0.44, stageY - 7 * sc);
+  ctx.lineTo(optX + stW * 0.5, stageY);
+  ctx.lineTo(optX - stW * 0.5, stageY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Glass Specimen Slide on stage with color-coded specimen label + silver clips
+  ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.2;
+  ctx.fillRect(optX - 28 * sc, stageY - 6 * sc, 56 * sc, 5 * sc);
+  ctx.strokeRect(optX - 28 * sc, stageY - 6 * sc, 56 * sc, 5 * sc);
+  ctx.fillStyle = sl.slideTint;
+  ctx.fillRect(optX - 26 * sc, stageY - 5.5 * sc, 14 * sc, 4 * sc);
+  // Coverslip dot
+  ctx.fillStyle = 'rgba(14, 165, 233, 0.45)';
+  ctx.fillRect(optX - 6 * sc, stageY - 6 * sc, 12 * sc, 3 * sc);
+
+  // Upper Optical Head & Angled 10× Eyepiece Tube
+  const headY = baseY - 216 * sc;
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(x - 14 * sc, headY - 12 * sc, 46 * sc, 30 * sc, 8 * sc);
+  ctx.fill();
+  ctx.stroke();
+
+  // Angled eyepiece (oküler 10×) pointing toward FOV
+  ctx.save();
+  ctx.translate(x + 14 * sc, headY - 8 * sc);
+  ctx.rotate(0.46);
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(-8 * sc, -48 * sc, 16 * sc, 48 * sc, 3 * sc);
+  ctx.fill();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.roundRect(-10 * sc, -54 * sc, 20 * sc, 9 * sc, 3 * sc);
+  ctx.fill();
+  ctx.restore();
+  const eyePt = { x: x + 38 * sc, y: headY - 54 * sc };
+
+  // Revolving Nosepiece (Revolver) + Objective Lenses
+  const revY = headY + 24 * sc;
+  drawCylinder25D(ctx, {
+    x: optX,
+    yBottom: revY + 8 * sc,
+    r: 22 * sc,
+    h: 10 * sc,
+    ry: 6 * sc,
+    cLeft: '#334155',
+    cMid: '#94a3b8',
+    cRight: '#1e293b',
+    cTop: '#475569',
+    stroke: '#0f172a'
+  });
+  hitBoxes.nosepiece = { x: optX, y: revY + 18 * sc, r: 34 * sc };
+
+  // Side inactive objective angled left
+  const prevObj = OBJECTIVES[(state.objIdx + 3) % 4];
+  ctx.save();
+  ctx.translate(optX - 15 * sc, revY + 6 * sc);
+  ctx.rotate(0.42);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(-4.5 * sc, 0, 9 * sc, prevObj.len * 0.72 * sc);
+  ctx.fillStyle = prevObj.band;
+  ctx.fillRect(-4.5 * sc, prevObj.len * 0.45 * sc, 9 * sc, 3.5 * sc);
+  ctx.restore();
+
+  // Side inactive objective angled right
+  const nextObj = OBJECTIVES[(state.objIdx + 1) % 4];
+  ctx.save();
+  ctx.translate(optX + 15 * sc, revY + 6 * sc);
+  ctx.rotate(-0.42);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(-4.5 * sc, 0, 9 * sc, nextObj.len * 0.72 * sc);
+  ctx.fillStyle = nextObj.band;
+  ctx.fillRect(-4.5 * sc, nextObj.len * 0.45 * sc, 9 * sc, 3.5 * sc);
+  ctx.restore();
+
+  // Active vertical objective aligned directly over slide!
+  const actLen = obj.len * sc;
+  drawCylinder25D(ctx, {
+    x: optX,
+    yBottom: revY + 6 * sc + actLen,
+    r: 6.8 * sc,
+    h: actLen,
+    ry: 2.2 * sc,
+    cLeft: '#94a3b8',
+    cMid: '#f8fafc',
+    cRight: '#475569',
+    cTop: '#cbd5e1',
+    stroke: '#334155'
+  });
+  // Color-coded ISO magnification band on active objective
+  ctx.fillStyle = obj.band;
+  ctx.fillRect(optX - 6.8 * sc, revY + 6 * sc + actLen * 0.62, 13.6 * sc, 4.5 * sc);
+
+  // Label badges
+  drawBadge25D(ctx, x, baseY + 19 * sc, `Işık Mikroskobu · ${obj.mag}× Objektif`, 'rgba(15,23,42,0.86)', '#ffffff');
+  return eyePt;
+}
+
+// ============================================================================
+// CIRCULAR OPTICAL MICROSCOPE FOV & PROCEDURAL CELL SPECIMENS
+// ============================================================================
+function drawMicroscopeFOV(ctx, cx, cy, rad, now) {
+  const sl = SLIDES[state.slideIdx];
+  const obj = OBJECTIVES[state.objIdx];
+  const f = getFocusStats();
+  const lightFrac = 0.45 + (state.light / 100) * 0.55;
+
+  // Outer dark metallic eyepiece ring
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.32)';
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetY = 8;
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad + 11, 0, Math.PI * 2);
+  ctx.fillStyle = '#0f172a';
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  // Brass calibration ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad + 6, 0, Math.PI * 2);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Clip inside optical lens
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+  ctx.clip();
+
+  // Illuminated condenser backdrop
+  const bgG = ctx.createRadialGradient(cx, cy, rad * 0.08, cx, cy, rad);
+  bgG.addColorStop(0, '#ffffff');
+  bgG.addColorStop(0.76, sl.bgTint);
+  bgG.addColorStop(1, '#94a3b8');
+  ctx.fillStyle = bgG;
+  ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+  // Dimmer overlay when light intensity is low
+  if (lightFrac < 0.99) {
+    ctx.fillStyle = `rgba(15, 23, 42, ${(1 - lightFrac) * 0.72})`;
+    ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+  }
+
+  // Apply live optical blur filter strictly to the specimen layer!
+  ctx.save();
+  if (f.blurPx > 0.4) {
+    ctx.filter = `blur(${f.blurPx.toFixed(1)}px)`;
+  }
+  ctx.translate(cx, cy);
+  const z = state.zoomAnim;
+  ctx.scale(z, z);
+
+  if (state.slideIdx === 0) drawSpecimenBakteri(ctx, rad, now);
+  else if (state.slideIdx === 1) drawSpecimenBitki(ctx, rad, now);
+  else if (state.slideIdx === 2) drawSpecimenHayvan(ctx, rad, now);
+  else drawSpecimenProtista(ctx, rad, now);
+
+  ctx.restore(); // resets ctx.filter = 'none' and transform!
+
+  // Fine crosshair micrometer reticle
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy);
+  ctx.moveTo(cx, cy - rad); ctx.lineTo(cx, cy + rad);
+  ctx.stroke();
+
+  // Optical vignette edge
+  const vig = ctx.createRadialGradient(cx, cy, rad * 0.78, cx, cy, rad);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(15,23,42,0.34)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+
+  // Calibrated Scale Bar (µm) inside bottom of FOV
+  const barW = Math.max(32, rad * 0.32);
+  const barY = cy + rad - 22;
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - barW * 0.5, barY);
+  ctx.lineTo(cx + barW * 0.5, barY);
+  ctx.moveTo(cx - barW * 0.5, barY - 4); ctx.lineTo(cx - barW * 0.5, barY + 4);
+  ctx.moveTo(cx + barW * 0.5, barY - 4); ctx.lineTo(cx + barW * 0.5, barY + 4);
+  ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '700 10px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(`${obj.scaleBarUm} µm`, cx, barY - 6);
+
+  ctx.restore(); // end lens clip
+
+  // Interactive Organelle Hotspot Pins (shown when Labels ON, focused >= 70%, and objective >= minObj)
+  hitBoxes.hotspots = [];
+  if (state.showLabels && f.sharpness >= 70) {
+    sl.hotspots.forEach((hs, idx) => {
+      if (obj.mag < hs.minObj) return;
+      const hx = cx + hs.x * rad * state.zoomAnim;
+      const hy = cy + hs.y * rad * state.zoomAnim;
+      if (Math.hypot(hx - cx, hy - cy) > rad - 12) return;
+
+      const isSel = state.selectedHotspot && state.selectedHotspot.id === hs.id;
+      hitBoxes.hotspots.push({ hs, x: hx, y: hy, r: 10 });
+
+      // Pulsing pin
+      ctx.beginPath();
+      ctx.arc(hx, hy, isSel ? 11 : 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? '#0e7490' : 'rgba(15, 23, 42, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(idx + 1), hx, hy + 0.5);
+
+      // Compact pill label beside pin
+      ctx.font = '700 9.5px Inter, sans-serif';
+      const tw = ctx.measureText(hs.label).width + 10;
+      const lx = hx + (hx > cx ? -tw - 12 : 12);
+      const ly = hy - 9;
+      ctx.fillStyle = isSel ? 'rgba(14,116,144,0.95)' : 'rgba(255,255,255,0.92)';
+      ctx.strokeStyle = isSel ? '#0e7490' : 'rgba(15,23,42,0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, tw, 18, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isSel ? '#ffffff' : '#0f172a';
+      ctx.textAlign = 'left';
+      ctx.fillText(hs.label, lx + 5, ly + 9.5);
+    });
+  }
+
+  // Top & Bottom Eyepiece Status Badges
+  drawBadge25D(ctx, cx, cy - rad - 20, `Görüş Alanı · ${sl.short} (${obj.total}×)`, 'rgba(15,23,42,0.90)', '#ffffff');
+  const focBg = f.sharpness >= 85 ? '#15803d' : (f.sharpness >= 60 ? '#b45309' : '#dc2626');
+  const focTxt = f.sharpness >= 85 ? `Odak: %${f.sharpness} NET` : `Odak: %${f.sharpness} (Odak Vidasını Ayarla)`;
+  drawBadge25D(ctx, cx, cy + rad + 20, focTxt, focBg, '#ffffff');
+  ctx.restore();
+}
+
+// --- Specimen 1: Prokaryot Bakteri (Bacillus rods + cocci) ---
+function drawSpecimenBakteri(ctx, rad, now) {
+  const t = now * 0.002;
+  // Background smaller scattered bacteria in field
+  const clones = [
+    { x: -rad * 0.55, y: -rad * 0.42, ang: 0.5, s: 0.48 },
+    { x: rad * 0.52, y: -rad * 0.48, ang: -0.7, s: 0.42 },
+    { x: -rad * 0.48, y: rad * 0.46, ang: -0.3, s: 0.46 },
+    { x: rad * 0.46, y: rad * 0.42, ang: 0.85, s: 0.50 },
+    { x: -rad * 0.12, y: -rad * 0.60, ang: 1.1, s: 0.40 },
+    { x: rad * 0.16, y: rad * 0.58, ang: -0.5, s: 0.44 }
+  ];
+  clones.forEach((c, i) => {
+    ctx.save();
+    ctx.translate(c.x + Math.sin(t + i) * 2, c.y + Math.cos(t + i) * 2);
+    ctx.rotate(c.ang);
+    ctx.fillStyle = 'rgba(147, 51, 234, 0.34)';
+    ctx.strokeStyle = 'rgba(107, 33, 168, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-24 * c.s, -9 * c.s, 48 * c.s, 18 * c.s, 9 * c.s);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Hero central Bacillus prokaryote cell (clearly scaled to show small bacterial ultrastructure at 40x/100x)
+  const bw = rad * 0.78;
+  const bh = rad * 0.32;
+  ctx.save();
+
+  // Undulating Flagellum (Kamçı)
+  ctx.strokeStyle = '#7e22ce';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(bw * 0.5, 0);
+  for (let i = 1; i <= 14; i++) {
+    const fx = bw * 0.5 + i * (rad * 0.032);
+    const fy = Math.sin(i * 0.75 - t * 2.2) * (6 + i * 0.45);
+    ctx.lineTo(fx, fy);
+  }
+  ctx.stroke();
+
+  // Short Pilus hair-like projections
+  ctx.strokeStyle = 'rgba(126, 34, 206, 0.65)';
+  ctx.lineWidth = 1.1;
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const px = Math.cos(a) * (bw * 0.46);
+    const py = Math.sin(a) * (bh * 0.50);
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px + Math.cos(a) * 8, py + Math.sin(a) * 8);
+    ctx.stroke();
+  }
+
+  // Outer Bacterial Cell Wall (Peptidoglycan)
+  ctx.fillStyle = '#e9d5ff';
+  ctx.strokeStyle = '#6b21a8';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, bh * 0.5);
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner Plasma Membrane
+  ctx.fillStyle = '#f5f3ff';
+  ctx.strokeStyle = '#a855f7';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(-bw * 0.5 + 5, -bh * 0.5 + 5, bw - 10, bh - 10, (bh - 10) * 0.5);
+  ctx.fill();
+  ctx.stroke();
+
+  // Nucleoid Region (Tangled Circular DNA — NO nuclear membrane!)
+  ctx.strokeStyle = '#be185d';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  for (let i = 0; i <= 42; i++) {
+    const a = i * 0.45;
+    const nx = Math.sin(a * 1.3) * (bw * 0.22);
+    const ny = Math.cos(a * 1.9) * (bh * 0.22);
+    if (i === 0) ctx.moveTo(nx, ny);
+    else ctx.lineTo(nx, ny);
+  }
+  ctx.stroke();
+
+  // Small circular Plasmid ring
+  ctx.strokeStyle = '#0284c7';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(-bw * 0.30, 4, 5.5, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Ribosomes (numerous tiny zarsız dots)
+  ctx.fillStyle = '#4c1d95';
+  for (let i = 0; i < 24; i++) {
+    const rx = ((i * 29) % 100 - 50) * (bw * 0.0078);
+    const ry = ((i * 19) % 100 - 50) * (bh * 0.0062);
+    ctx.beginPath();
+    ctx.arc(rx, ry, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// --- Specimen 2: Ökaryot Bitki Hücresi (Elodea / Soğan Zarı) ---
+function drawSpecimenBitki(ctx, rad, now) {
+  const cw = rad * 1.12;
+  const ch = rad * 0.78;
+  const t = now * 0.00055;
+
+  // Brick-wall tessellation of surrounding plant cells
+  for (let row = -2; row <= 2; row++) {
+    const xOff = (row % 2) * (cw * 0.5);
+    for (let col = -2; col <= 2; col++) {
+      const gx = col * cw + xOff;
+      const gy = row * ch;
+      const isCenter = row === 0 && col === 0;
+
+      // Cellulose Cell Wall
+      ctx.fillStyle = isCenter ? '#dcfce7' : '#ecfdf5';
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = isCenter ? 5.5 : 3.5;
+      ctx.beginPath();
+      ctx.roundRect(gx - cw * 0.5 + 2, gy - ch * 0.5 + 2, cw - 4, ch - 4, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner Plasma Membrane
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(gx - cw * 0.5 + 7, gy - ch * 0.5 + 7, cw - 14, ch - 14, 7);
+      ctx.stroke();
+
+      // Large Central Vacuole
+      ctx.fillStyle = isCenter ? 'rgba(186, 230, 253, 0.62)' : 'rgba(186, 230, 253, 0.36)';
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(gx - cw * 0.30, gy - ch * 0.28, cw * 0.60, ch * 0.56, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Nucleus (pushed near edge by central vacuole)
+      const nucX = gx - cw * 0.27;
+      const nucY = gy + ch * 0.22;
+      ctx.fillStyle = isCenter ? 'rgba(139, 92, 246, 0.72)' : 'rgba(139, 92, 246, 0.42)';
+      ctx.strokeStyle = '#5b21b6';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(nucX, nucY, 12, 9.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (isCenter) {
+        // Nucleolus
+        ctx.fillStyle = '#4c1d95';
+        ctx.beginPath();
+        ctx.arc(nucX - 2, nucY, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Chloroplasts slowly streaming around perimeter (cyclosis!)
+      const nChl = isCenter ? 10 : 6;
+      for (let k = 0; k < nChl; k++) {
+        const p = (k / nChl + t * (row % 2 === 0 ? 1 : -1)) % 1;
+        const ang = p * Math.PI * 2;
+        const cxp = gx + Math.cos(ang) * (cw * 0.38);
+        const cyp = gy + Math.sin(ang) * (ch * 0.36);
+        ctx.save();
+        ctx.translate(cxp, cyp);
+        ctx.rotate(ang + Math.PI * 0.5);
+        ctx.fillStyle = '#16a34a';
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7.5, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (isCenter) {
+          // Grana stacks inside chloroplast
+          ctx.fillStyle = '#14532d';
+          ctx.fillRect(-3.5, -1.5, 2, 3);
+          ctx.fillRect(1.5, -1.5, 2, 3);
+        }
+        ctx.restore();
+      }
+    }
+  }
+}
+
+// --- Specimen 3: Ökaryot Hayvan Hücresi (Ağız İçi Epitel · Metilen Mavisi) ---
+function drawSpecimenHayvan(ctx, rad) {
+  // Neighboring epithelial cells
+  const others = [
+    { x: -rad * 0.92, y: -rad * 0.55, s: 0.72, rot: 0.4 },
+    { x: rad * 0.88, y: -rad * 0.48, s: 0.68, rot: -0.6 },
+    { x: -rad * 0.82, y: rad * 0.70, s: 0.70, rot: 1.1 },
+    { x: rad * 0.82, y: rad * 0.68, s: 0.65, rot: -0.9 }
+  ];
+  others.forEach(o => {
+    ctx.save();
+    ctx.translate(o.x, o.y);
+    ctx.rotate(o.rot);
+    ctx.scale(o.s, o.s);
+    drawSingleCheekCell(ctx, rad * 0.52, false);
+    ctx.restore();
+  });
+
+  // Hero central Animal Cell
+  drawSingleCheekCell(ctx, rad * 0.56, true);
+}
+
+function drawSingleCheekCell(ctx, r, detailed) {
+  // Irregular flexible plasma membrane (NO cell wall!)
+  ctx.beginPath();
+  for (let i = 0; i <= 32; i++) {
+    const a = (i / 32) * Math.PI * 2;
+    const wobble = 1 + Math.sin(a * 3) * 0.08 + Math.cos(a * 5) * 0.05;
+    const px = Math.cos(a) * r * wobble;
+    const py = Math.sin(a) * r * 0.84 * wobble;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  const cg = ctx.createRadialGradient(-r * 0.15, -r * 0.15, 6, 0, 0, r);
+  cg.addColorStop(0, detailed ? '#dbeafe' : '#eff6ff');
+  cg.addColorStop(1, detailed ? '#93c5fd' : '#bfdbfe');
+  ctx.fillStyle = cg;
+  ctx.fill();
+  ctx.strokeStyle = '#1d4ed8';
+  ctx.lineWidth = detailed ? 2.4 : 1.6;
+  ctx.stroke();
+
+  // Prominent deeply stained Nucleus + Nucleolus
+  ctx.fillStyle = detailed ? '#3b82f6' : 'rgba(59, 130, 246, 0.55)';
+  ctx.strokeStyle = '#1e3a8a';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(-r * 0.06, -r * 0.06, r * 0.25, r * 0.21, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (detailed) {
+    // Nucleolus & chromatin
+    ctx.fillStyle = '#172554';
+    ctx.beginPath();
+    ctx.arc(-r * 0.02, -r * 0.08, r * 0.075, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Endoplasmic Reticulum folds around nucleus
+    ctx.strokeStyle = 'rgba(30, 64, 175, 0.55)';
+    ctx.lineWidth = 1.6;
+    for (let k = 1; k <= 3; k++) {
+      ctx.beginPath();
+      ctx.arc(-r * 0.06, -r * 0.06, r * (0.27 + k * 0.065), 1.9, 3.8);
+      ctx.stroke();
+    }
+
+    // Golgi Apparatus (stacked curved cisternae)
+    ctx.strokeStyle = '#0e7490';
+    ctx.lineWidth = 2.1;
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      ctx.arc(-r * 0.24, r * 0.26, 10 + k * 4.5, -0.8, 0.8);
+      ctx.stroke();
+    }
+
+    // Mitochondria (bean-shaped with cristae zig-zag)
+    [[0.46, -0.32, 0.5], [-0.46, -0.26, -0.4], [0.06, 0.42, 0.1]].forEach(([mx, my, rot]) => {
+      ctx.save();
+      ctx.translate(r * mx, r * my);
+      ctx.rotate(rot);
+      ctx.fillStyle = '#fdba74';
+      ctx.strokeStyle = '#c2410c';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#9a3412';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-7, 0); ctx.lineTo(-4, -3); ctx.lineTo(-1, 3); ctx.lineTo(2, -3); ctx.lineTo(5, 3); ctx.lineTo(7, 0);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Centrosome (pair of perpendicular centrioles) & Lysosome
+    ctx.save();
+    ctx.translate(r * 0.40, r * 0.32);
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(-5, -2, 10, 4);
+    ctx.fillRect(-2, 3, 4, 10);
+    // Lysosome vesicle nearby
+    ctx.fillStyle = '#f43f5e';
+    ctx.strokeStyle = '#9f1239';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(14, -4, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Ribosome dots
+    ctx.fillStyle = 'rgba(30, 58, 138, 0.45)';
+    for (let i = 0; i < 20; i++) {
+      const a = i * 2.399;
+      const d = r * (0.42 + (i % 4) * 0.09);
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * d, Math.sin(a) * d * 0.8, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+// --- Specimen 4: Tek Hücreli Ökaryot Protista (Öglena + Paramesyum) ---
+function drawSpecimenProtista(ctx, rad, now) {
+  const t = now * 0.0024;
+  const swimY = Math.sin(t * 0.8) * 4;
+
+  // Companion Paramecium silhouette gliding gently in background
+  ctx.save();
+  ctx.translate(rad * 0.48, -rad * 0.56 + Math.cos(t * 0.7) * 5);
+  ctx.rotate(-0.45);
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.36)';
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.65)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 34, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(100, 116, 139, 0.55)';
+  ctx.beginPath(); ctx.ellipse(-4, 0, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Hero central Euglena (Tek Hücreli Ökaryot)
+  ctx.save();
+  ctx.translate(0, swimY);
+  const ew = rad * 0.92;
+  const eh = rad * 0.36;
+
+  // Whipping anterior Flagellum (Kamçı)
+  ctx.strokeStyle = '#0f766e';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(-ew * 0.46, 0);
+  for (let i = 1; i <= 14; i++) {
+    const fx = -ew * 0.46 - i * (rad * 0.032);
+    const fy = Math.sin(i * 0.7 - t * 2.6) * (4 + i * 0.6);
+    ctx.lineTo(fx, fy);
+  }
+  ctx.stroke();
+
+  // Spindle/teardrop pellicle body
+  ctx.beginPath();
+  ctx.moveTo(-ew * 0.48, 0);
+  ctx.bezierCurveTo(-ew * 0.36, -eh * 0.62, ew * 0.24, -eh * 0.55, ew * 0.52, 0);
+  ctx.bezierCurveTo(ew * 0.24, eh * 0.55, -ew * 0.36, eh * 0.62, -ew * 0.48, 0);
+  ctx.closePath();
+  const eg = ctx.createLinearGradient(-ew * 0.45, 0, ew * 0.5, 0);
+  eg.addColorStop(0, '#ccfbf1');
+  eg.addColorStop(0.5, '#99f6e4');
+  eg.addColorStop(1, '#5eead4');
+  ctx.fillStyle = eg;
+  ctx.fill();
+  ctx.strokeStyle = '#0f766e';
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+
+  // Bright Red Eyespot (Göz Lekesi / Stigma)
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath();
+  ctx.ellipse(-ew * 0.35, -eh * 0.16, 4.8, 3.2, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Pulsing Star-shaped Contractile Vacuole (Kontraktil Koful — pumps out excess water!)
+  const pulse = 0.72 + Math.abs(Math.sin(t * 1.1)) * 0.42;
+  ctx.save();
+  ctx.translate(-ew * 0.26, -eh * 0.12);
+  ctx.scale(pulse, pulse);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+  ctx.strokeStyle = '#0284c7';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const rr = i % 2 === 0 ? 11 : 4.5;
+    if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Eukaryotic Nucleus + Nucleolus
+  ctx.fillStyle = '#8b5cf6';
+  ctx.strokeStyle = '#4c1d95';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.ellipse(ew * 0.14, eh * 0.04, 15, 11.5, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#3b0764';
+  ctx.beginPath();
+  ctx.arc(ew * 0.15, eh * 0.02, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Green Chloroplasts inside Euglena
+  [[-0.08, -0.26, 0.2], [0.06, -0.24, -0.15], [-0.12, 0.24, -0.2], [0.28, -0.12, 0.3], [0.30, 0.16, -0.25], [-0.26, 0.18, 0.25]].forEach(([kx, ky, rot]) => {
+    ctx.save();
+    ctx.translate(ew * kx, eh * ky);
+    ctx.rotate(rot);
+    ctx.fillStyle = '#16a34a';
+    ctx.strokeStyle = '#14532d';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 9.5, 4.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+// ============================================================================
+// NAVIGATION, HYPOTHESIS, GUESSING, ANALYSIS & PROGRESS
+// ============================================================================
+function go(id) {
+  const ids = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  const i = ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b, j) => {
+    b.classList.toggle('active', b.dataset.t === id);
+    b.classList.toggle('done', j < i);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+window.go = go;
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+document.querySelectorAll('#slideTabs .stab').forEach(b => b.onclick = () => selectSlide(Number(b.dataset.sl)));
+document.querySelectorAll('#roDots .ro-dot').forEach(d => d.onclick = () => selectSlide(Number(d.dataset.sl)));
+$('btnRecord').onclick = recordSlideFinding;
+
+// Step 3: Prokaryot vs Ökaryot Guess buttons
+function makeGuess(type) {
+  const sl = SLIDES[state.slideIdx];
+  state.guesses[state.slideIdx] = type;
+  $('btnGuessPro').classList.toggle('on', type === 'prokaryot');
+  $('btnGuessEuk').classList.toggle('on', type === 'okaryot');
+  const gf = $('guessFeedback');
+  gf.style.display = 'block';
+  if (type === sl.type) {
+    gf.style.color = '#15803d';
+    gf.textContent = `✓ Doğru! ${sl.short} bir ${sl.typeLabel} hücresidir.`;
+    showToast(`✓ Doğru tahmin: <b>${sl.short}</b> bir <b>${sl.typeLabel}</b> hücresidir.`);
+  } else {
+    gf.style.color = '#dc2626';
+    gf.textContent = `✕ Tekrar incele: 40×–100× büyütmede çekirdek zarfı ve zarlı organel varlığını kontrol et!`;
+    showToast(`Tekrar kontrol et: ${sl.short} preparatında çekirdek zarfı var mı?`);
+  }
+  updateMetrics();
+}
+$('btnGuessPro').onclick = () => makeGuess('prokaryot');
+$('btnGuessEuk').onclick = () => makeGuess('okaryot');
+
+// Step 2: Hypothesis interactions
+const hypState = {};
+document.querySelectorAll('.opt[data-h]').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x => x.classList.toggle('sel', x === o));
+    hypState[o.dataset.h] = o.dataset.v;
+    const hEl = $('hyp');
+    let html = '';
+    if (hypState.h1) {
+      html += hypState.h1 === 'pro_ok'
+        ? '✓ <b>H1 doğrulandı:</b> Prokaryotlarda zarlı çekirdek/organel yoktur (halkasal DNA nükleoidde); ökaryotlarda çekirdek ve zarlı organeller bulunur.<br>'
+        : '✕ <b>H1 tekrar düşün:</b> Bakteri gibi prokaryotlarda çekirdek, mitokondri ve kloroplast bulunmaz.<br>';
+    }
+    if (hypState.h2) {
+      html += hypState.h2 === 'bh_ok'
+        ? '✓ <b>H2 doğrulandı:</b> Bitki hücresinde selüloz çeper, kloroplast ve büyük merkezî koful; hayvan hücresinde ise sentrozom ve lizozom ayırt edicidir.'
+        : '✕ <b>H2 tekrar düşün:</b> Hayvan hücrelerinde hücre duvarı ve kloroplast bulunmaz.';
+    }
+    hEl.style.display = html ? 'block' : 'none';
+    hEl.innerHTML = html;
+  };
+});
+
+// Step 4: Evaluation check
+$('btnCheckEval').onclick = () => {
+  let ok = 0;
+  const rows = document.querySelectorAll('#evalForm .eval-row');
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const res = row.querySelector('.eval-res');
+    if (sel.value === sel.dataset.ans) {
+      ok++;
+      res.style.color = '#16a34a';
+      res.textContent = '✓ Doğru yanıt';
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✕ İlgili preparatı ve karşılaştırma tablosunu tekrar incele';
+    }
+  });
+  const fb = $('evalFeedback');
+  fb.style.display = 'block';
+  fb.innerHTML = ok === rows.length
+    ? '✓ Tebrikler! Prokaryot ve ökaryot hücre karşılaştırma sorularının tamamını doğru yanıtladın.'
+    : `${ok} / ${rows.length} yanıt doğru. Eksik soruları mikroskopta kontrol edip tekrar dene.`;
+};
+
+// Step 5: Final Report Save
+$('btnSaveFinal').onclick = () => {
+  const txt = $('finalNote').value.trim();
+  const msg = $('finalMsg');
+  if (txt.length < 18) {
+    msg.style.display = 'block';
+    msg.innerHTML = 'Lütfen prokaryot ve ökaryot hücrelerin benzerlik ve farklılıklarına dair en az 1–2 cümle yazınız.';
+    return;
+  }
+  const doneCount = Math.max(Object.keys(state.saved).length, 4);
+  const samples = Math.max(1, Object.keys(state.saved).length);
+  localStorage.setItem('ml_prog_mikroskop', JSON.stringify({ done: doneCount, samples }));
+  msg.style.display = 'block';
+  msg.innerHTML = '✓ <b>9. Sınıf Biyoloji — 1. Etkinlik: Prokaryot ve Ökaryot Hücrelerin Yapısı</b> raporu tamamlandı ve ilerlemen kaydedildi!';
+};
+
+// Initialize
+selectSlide(0);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>

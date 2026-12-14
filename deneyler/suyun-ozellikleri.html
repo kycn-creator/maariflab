@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaarifLab · 9. Sınıf Biyoloji · Suyun Özelliklerini Belirleme (6 Deney)</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --sub:#f7f6f3; --line:#e4e2dc;
+  --txt:#18181b; --mut:#71717a; --acc:#0e7490;
+  --g:#dc2626; --k:#16a34a; --t:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+
+header{height:62px;padding:0 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);border-top:3px solid transparent;border-image:linear-gradient(90deg,#e30a17 0%,#d97706 48%,#0e7490 100%) 1;background:#fff;z-index:5}
+.back{text-decoration:none;color:var(--txt);background:var(--sub);border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:#eceae4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.logo img{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 4px rgba(15,23,42,.15))}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt small{font-family:'Montserrat',Inter,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#b45309}
+.logo-txt small::before{content:"❖ ";color:#e30a17}
+.logo-txt b{font-family:'Montserrat',Inter,sans-serif;font-size:17px;font-weight:900;letter-spacing:.3px;color:#0f172a;text-transform:uppercase}
+.logo-txt b em{font-style:normal;color:#e30a17;font-weight:800}
+.switcher{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;max-width:255px}
+.steps{margin-left:auto;display:flex;gap:4px;background:var(--sub);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.steps button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.15s;white-space:nowrap}
+.steps button span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#e4e4e7;color:#52525b}
+.steps button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.steps button.active span{background:var(--txt);color:#fff}
+.steps button.done span{background:var(--k);color:#fff}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;overflow:hidden;background:#e9e4da}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.float{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,24,27,.08);border-radius:14px;box-shadow:0 10px 30px -12px rgba(24,24,27,.18)}
+
+/* ---------- Sol Ölçüm Paneli: Spiralli Laboratuvar Defteri ---------- */
+#readout{
+  position:absolute;top:16px;left:22px;width:316px;padding:16px 16px 15px 32px;
+  background-color:#fdfaf2;
+  background-image:
+    linear-gradient(90deg, transparent 23px, rgba(220,38,38,.28) 23px, rgba(220,38,38,.28) 25px, transparent 25px),
+    repeating-linear-gradient(0deg, transparent, transparent 21px, rgba(59,130,246,.11) 21px, rgba(59,130,246,.11) 22px),
+    repeating-linear-gradient(90deg, transparent, transparent 21px, rgba(59,130,246,.06) 21px, rgba(59,130,246,.06) 22px);
+  border:1px solid #d6ceb8;
+  border-radius:6px 14px 14px 6px;
+  box-shadow:0 18px 34px -10px rgba(24,24,27,.26);
+  transform:rotate(-0.35deg);
+}
+#readout::before{
+  content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:16px;
+  background:
+    radial-gradient(circle at 12px 8px, #52525b 3px, transparent 3.5px),
+    linear-gradient(90deg, #52525b 0%, #e4e4e7 45%, #27272a 90%);
+  background-size:16px 22px, 12px 22px;
+  background-repeat:repeat-y;
+  filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25));
+  pointer-events:none;
+}
+#readout::after{
+  content:"LAB DEFTERİ";position:absolute;top:-9px;right:18px;
+  background:#0e7490;color:#fff;font-size:9px;font-weight:700;letter-spacing:.9px;
+  padding:2px 8px;border-radius:4px 4px 0 0;box-shadow:0 -2px 5px rgba(0,0,0,.12);
+}
+.ro-title{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#0f4c5c;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid rgba(14,116,144,.18);padding-bottom:6px;gap:8px}
+.ro-dots{display:flex;gap:4px;align-items:center;padding-right:42px}
+.ro-dot{width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:700;display:grid;place-items:center;background:#e7e5e4;color:#57534e;font-family:'JetBrains Mono',monospace;cursor:pointer;border:0;transition:.15s}
+.ro-dot.active{background:#0f172a;color:#fff}
+.ro-dot.done{background:#16a34a;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tile{background:rgba(255,255,255,.82);border:1px dashed #cbbba0;border-radius:8px;padding:7px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.tile small{font-size:10px;color:#57534e;display:block;font-weight:600}
+.tile b{font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.4px;color:#1c1917;font-variant-numeric:tabular-nums}
+.tile b em{font-size:10.5px;color:#78716c;font-style:normal;margin-left:2px}
+.eq{margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#334155;text-align:center;padding:7px 8px;border-radius:6px;background:#ecfeff;border:1px solid #a5f3fc;border-left:3.5px solid #0e7490;line-height:1.45}
+.eq b{color:#0f172a}
+
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:12.5px;font-weight:500;max-width:520px;text-align:center}
+#hint{position:absolute;right:16px;top:16px;font-size:11.5px;color:var(--mut);padding:7px 11px}
+
+/* ---------- Alt Kontrol Paneli: 6 İstasyon Sekmesi + Kontroller ---------- */
+#dock{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  padding:10px 13px;display:flex;flex-direction:column;gap:9px;
+  max-width:calc(100% - 28px);min-width:680px;width:min(820px, calc(100% - 28px));
+}
+.station-tabs{
+  display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+  border-bottom:1px solid var(--line);
+}
+.station-tabs::-webkit-scrollbar{display:none}
+.stab{
+  border:1px solid var(--line);background:var(--sub);color:var(--txt);
+  padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:.16s;flex:1 0 auto;justify-content:center;
+}
+.stab:hover{background:#eae6dd}
+.stab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.stab .num{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:1px 5px;border-radius:5px;background:rgba(15,23,42,.08);color:#334155}
+.stab.active .num{background:rgba(255,255,255,.18);color:#fff}
+.stab .chk{width:14px;height:14px;border-radius:50%;display:none;place-items:center;background:#16a34a;color:#fff;font-size:9px;font-weight:800}
+.stab.done .chk{display:grid}
+
+#dock .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.ctl-area{flex:1;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;min-width:260px}
+.grp{flex:1;min-width:165px}
+.grp label{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:5px}
+.grp label b{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:11.5px;text-transform:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--sub);color:var(--txt);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#eceae4}
+.chip.on{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.chip.act{border-color:#0f172a;background:#0f172a;color:#fff}
+.chip.act:hover{background:#1e293b}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:4px;background:#d4d4d8;outline:none;margin:6px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--txt);box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:grab}
+.rec{border:0;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px;color:#fff;cursor:pointer;background:#0e7490;white-space:nowrap;flex-shrink:0}
+.rec:hover{background:#0c5f75}
+
+/* ---------- Sağ Yönerge Paneli: Dijital Laboratuvar Tableti ---------- */
+aside{
+  width:436px;
+  margin:10px 14px 10px 4px;
+  padding:11px 11px 18px;
+  background:linear-gradient(145deg,#27272a 0%,#18181b 55%,#09090b 100%);
+  border:2px solid #3f3f46;
+  border-radius:30px;
+  box-shadow:
+    -10px 16px 36px -8px rgba(9,9,11,.32),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -2px 4px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;position:relative;z-index:4;
+}
+aside::before{
+  content:"9:41  ·  MaarifLab Pad                    LTE  100%";
+  display:flex;align-items:center;justify-content:space-between;
+  height:22px;padding:0 16px;margin-bottom:4px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:#a1a1aa;letter-spacing:.3px;
+  background:radial-gradient(circle at 50% 50%, #09090b 4px, #1e293b 5px, #27272a 6px, transparent 6.5px);
+  background-repeat:no-repeat;
+}
+aside::after{
+  content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  width:116px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.36);
+}
+.panel{
+  display:none;padding:20px 20px 18px;overflow-y:auto;flex:1;
+  font-size:13.5px;line-height:1.6;
+  background:#ffffff;
+  border-radius:19px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.panel.active{display:block}
+.kicker{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;color:var(--acc)}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 10px;font-weight:700}
+h3{font-size:13px;font-weight:700;margin:14px 0 7px;color:var(--txt)}
+.card{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:9px;color:#3f3f46}
+.card.hl{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.card b{color:var(--txt)}
+ul{padding-left:18px} li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:var(--sub);border:1px solid var(--line);color:#3f3f46;font-weight:600}
+.opt{display:block;padding:9px 11px;margin:5px 0;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.8px}
+.opt:hover{border-color:#a1a1aa}
+.opt.sel{border-color:var(--acc);background:#ecfeff;font-weight:500}
+.opt.ok{border-color:var(--k);background:#f0fdf4;color:#14532d}
+.opt.no{border-color:var(--g);background:#fef2f2;color:#7f1d1d}
+textarea, select.tbl-sel{
+  width:100%;padding:7px 9px;background:#fff;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:12.5px;
+}
+textarea{margin-top:7px;min-height:72px;resize:vertical}
+.btn{border:0;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:var(--txt);margin-top:6px}
+.btn.ghost{background:var(--sub);color:var(--txt);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:11.5px;font-family:'JetBrains Mono',monospace}
+th{font-family:Inter,sans-serif;font-weight:700;color:var(--mut);font-size:10.5px;text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:6px 5px;border-bottom:1px solid #f1f0ec;vertical-align:middle}
+.empty{color:var(--mut);font-size:12px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.muted{color:var(--mut);font-size:12px}
+.vars{display:grid;gap:7px}
+.var{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:12.5px}
+.var span{font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctx .card{margin:0}
+.st-box{border-left:3.5px solid #0e7490;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 12px;margin-bottom:10px}
+.st-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0e7490;font-weight:700;margin-bottom:4px}
+.eval-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.eval-row label{display:block;font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.eval-res{font-size:11.5px;margin-top:4px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tüm Deneyler</a>
+  <a class="logo" href="../index.html">
+    <img src="/logo.svg" alt="MaarifLab">
+    <span class="logo-txt"><small>Türkiye Yüzyılı Maarif Modeli</small><b>Maarif<em>Lab</em></b></span>
+  </a>
+  <select class="switcher" onchange="if(this.value)location.href=this.value">
+    <option value="suyun-ozellikleri.html" selected>Biyoloji · Suyun Özellikleri (6 Deney · 9. Sınıf)</option>
+    <option value="organik-tayin.html">Biyoloji · Organik Moleküllerin Tayini (9. Sınıf)</option>
+    <option value="enzim-katalaz.html">Biyoloji · Katalaz Enzimi: Sıcaklık &amp; pH (9. Sınıf)</option>
+    <option value="mikroskop-hucre.html">Biyoloji · Işık Mikroskobu: Prokaryot &amp; Ökaryot (9. Sınıf)</option>
+    <option value="patates-osmoz.html">Biyoloji · Difüzyon ve Ozmoz: Patates &amp; Zar (9. Sınıf)</option>
+    <option value="kaldirma-kuvveti.html">Fizik · Kaldırma Kuvveti (9. Sınıf)</option>
+    <option value="alev-testi.html">Kimya · Alev Testi ve Spektrum (9. Sınıf)</option>
+    <option value="osmoz.html">Biyoloji · Hücre Zarından Geçiş: U-Borusu Osmoz (9. Sınıf)</option>
+    <option value="bernoulli.html">Fizik · Bernoulli İlkesi ve Venturi (9. Sınıf)</option>
+    <option value="egik-atis.html">Fizik · İki Boyutta Hareket: Eğik Atış (11. Sınıf)</option>
+    <option value="modern-atom-gazlar.html">Kimya · Modern Atom &amp; Gazlar (11. Sınıf)</option>
+    <option value="sinir-impuls.html">Biyoloji · Sinir Sistemi &amp; İmpuls İletimi (11. Sınıf)</option>
+  </select>
+  <div class="steps" id="steps">
+    <button class="active" data-t="p1"><span>1</span>Bağlam</button>
+    <button data-t="p2"><span>2</span>Hipotez</button>
+    <button data-t="p3"><span>3</span>Deney (I–VI)</button>
+    <button data-t="p4"><span>4</span>Analiz</button>
+    <button data-t="p5"><span>5</span>Değerlendirme</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="scene"></canvas>
+
+    <div id="readout" class="float">
+      <div class="ro-title">
+        <span id="roStationTitle">I. İki Lam</span>
+        <div class="ro-dots" id="roDots">
+          <button class="ro-dot active" data-st="1" title="I. Deney: İki Lam">I</button>
+          <button class="ro-dot" data-st="2" title="II. Deney: Madenî Para">II</button>
+          <button class="ro-dot" data-st="3" title="III. Deney: Buz Küpleri">III</button>
+          <button class="ro-dot" data-st="4" title="IV. Deney: Karabiber">IV</button>
+          <button class="ro-dot" data-st="5" title="V. Deney: 5 Bardak">V</button>
+          <button class="ro-dot" data-st="6" title="VI. Deney: Su & Yağ">VI</button>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small id="k1">Su Damlası</small><b id="v1">0 <em>damla</em></b></div>
+        <div class="tile"><small id="k2">Çekme Kuvveti</small><b id="v2">0.0 <em>N</em></b></div>
+        <div class="tile"><small id="k3">Tutunma Direnci</small><b id="v3">0.5 <em>N</em></b></div>
+        <div class="tile"><small id="k4">Durum</small><b id="v4">Kuru</b></div>
+      </div>
+      <div class="eq" id="roEq">
+        <b>Adezyon:</b> Su–cam çekimi &nbsp;|&nbsp; <b>Kohezyon:</b> Su–su çekimi
+      </div>
+    </div>
+
+    <div id="toast" class="float">I. Deney: Lamlardan birine su damlatıp üst lamı yerleştirin; ardından ayırma kuvvetini artırın.</div>
+    <div id="hint" class="float">6 deney istasyonu arasında alttan geçiş yapabilirsiniz</div>
+
+    <div id="dock" class="float">
+      <div class="station-tabs" id="stationTabs" role="tablist" aria-label="Deney İstasyonları">
+        <button class="stab active" data-st="1"><span class="num">I</span>İki Lam <span class="chk">✓</span></button>
+        <button class="stab" data-st="2"><span class="num">II</span>Madenî Para <span class="chk">✓</span></button>
+        <button class="stab" data-st="3"><span class="num">III</span>Buz Küpü <span class="chk">✓</span></button>
+        <button class="stab" data-st="4"><span class="num">IV</span>Karabiber <span class="chk">✓</span></button>
+        <button class="stab" data-st="5"><span class="num">V</span>5 Bardak <span class="chk">✓</span></button>
+        <button class="stab" data-st="6"><span class="num">VI</span>Su &amp; Yağ <span class="chk">✓</span></button>
+      </div>
+      <div class="row">
+        <div class="ctl-area" id="stationControls"></div>
+        <button class="rec" id="btnRecord">+ Bulguyu Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- ADIM 1: BAĞLAM -->
+    <div class="panel active" id="p1">
+      <div class="kicker">Adım 1 · Bağlam · 9. Sınıf Biyoloji (Sayfa 46–49)</div>
+      <h2>6. Etkinlik: Suyun Özelliklerini Belirleme</h2>
+      <div class="card hl">
+        <b>Neden Su Olmadan Yaşam Sürdürülemez?</b> Dünya yüzeyinin yaklaşık <b>%75</b>'i sularla kaplıdır; bunun %97'si tuzlu su, yalnızca <b>%3</b>'ü tatlı sudur. Su molekülü iki pozitif yüklü hidrojen (H⁺) ve elektronegatifliği yüksek bir negatif yüklü oksijen (O⁻) atomundan oluşur. Bu <b>asimetrik polar yapı</b> suya olağanüstü fiziksel ve biyolojik özellikler kazandırır.
+      </div>
+      <h3>Araştırma Sorusu</h3>
+      <div class="card">Suyun polar yapısından doğan adezyon, kohezyon, yüzey gerilimi, yoğunluk farkı, çözücülük ve yüksek öz ısı özellikleri deneysel olarak nasıl gözlemlenir?</div>
+      <h3>Maarif Modeli Öğrenme Çıktıları</h3>
+      <div class="card">
+        <ul>
+          <li><b>İnorganik moleküllerin</b> canlılar tarafından üretilemediğini, sindirilmeden hücre zarından geçtiğini ve yaşamsal faaliyetleri düzenlediğini açıklar.</li>
+          <li>6 deney istasyonunda (<b>I–VI</b>) topladığı verilerle suyun <b>adezyon, kohezyon, yüzey gerilimi, buzun düşük yoğunluğu, çözücülük</b> ve <b>yüksek ısı kapasitesi</b> özelliklerini kanıtlar.</li>
+          <li>Bu özellikleri günlük yaşam ve ekosistemlerle ilişkilendirir.</li>
+        </ul>
+      </div>
+      <h3>Anahtar Kavramlar</h3>
+      <div class="pills">
+        <span class="pill">Adezyon</span>
+        <span class="pill">Kohezyon</span>
+        <span class="pill">Yüzey Gerilimi</span>
+        <span class="pill">Polar Çözücü</span>
+        <span class="pill">Öz Isı (Isı Kapasitesi)</span>
+        <span class="pill">Hidrojen Bağı</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('p2')">Hipotez Kurmaya Geç →</button>
+    </div>
+
+    <!-- ADIM 2: HİPOTEZ -->
+    <div class="panel" id="p2">
+      <div class="kicker">Adım 2 · Hipotez &amp; Değişkenler</div>
+      <h2>6 Deney İçin Tahminini Oluştur</h2>
+      <p class="muted">İki cam lam arasına su konulduğunda, ağzı dolu bardağa para/buz eklendiğinde ve aynı ısıda su ile yağ ısıtıldığında ne gözlemlemeyi beklersin?</p>
+
+      <h3>H1. Adezyon, Kohezyon ve Yüzey Gerilimi (I, II, IV. Deneyler)</h3>
+      <div class="opt" data-h="h1" data-v="pol">Su polar bir moleküldür; farklı yüzeylere tutunur (adezyon) ve kendi molekülleriyle birbirini çeker (kohezyon). Bu yüzden ıslak lamlar zor ayrılır, dolu bardakta bombe oluşur.</div>
+      <div class="opt" data-h="h1" data-v="none">Su molekülleri arasında çekim yoktur; bardak ağzına kadar doluyken bırakılan ilk para hemen suyun taşmasına neden olur.</div>
+
+      <h3>H2. Buzun Erimesi ve Öz Isı (III ve VI. Deneyler)</h3>
+      <div class="opt" data-h="h2" data-v="iceheat">Buzun yoğunluğu sudan düşük olduğu için yüzer ve eridiğinde kendi batan hacmi kadar su oluşturduğundan taşma olmaz; suyun öz ısısı yağdan yüksek olduğu için daha yavaş ısınıp daha yavaş soğur.</div>
+      <div class="opt" data-h="h2" data-v="fast">Buz eridikçe bardaktan su taşar ve su sıvı yağa göre ocakta çok daha hızlı ısınıp hızlı soğur.</div>
+
+      <div id="hyp" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <h3>Deneysel Değişkenler</h3>
+      <div class="vars">
+        <div class="var"><span style="background:#fef3c7;color:#92400e">BAĞIMSIZ</span><div>Eklenen madde/kuvvet (damla, para, buz, çözünen madde, sıvı türü)</div></div>
+        <div class="var"><span style="background:#dbeafe;color:#1e40af">BAĞIMLI</span><div>Ayırma direnci (N), bombe/seviye yüksekliği, çözünme ve sıcaklık (°C)</div></div>
+        <div class="var"><span style="background:#dcfce7;color:#166534">KONTROL</span><div>Oda sıcaklığı (22 °C), kap büyüklüğü ve eşit ısı kaynağı ayarı</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p1')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p3')">Deney Masasına Geç (I–VI) →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: 6 DENEY İSTASYONU -->
+    <div class="panel" id="p3">
+      <div class="kicker">Adım 3 · Uygulama Basamakları (Sayfa 47–49)</div>
+      <h2 id="p3Title">I. Deney: İki Lam Arasında Su</h2>
+      <div class="st-box">
+        <div class="st-meta" id="p3Meta">Malzemeler: İki adet lam, su · Süre: 5 dk.</div>
+        <p id="p3Steps" style="font-size:12.8px;color:#1e293b;margin:0"></p>
+      </div>
+
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="chip" data-jump="1">I</button>
+        <button class="chip" data-jump="2">II</button>
+        <button class="chip" data-jump="3">III</button>
+        <button class="chip" data-jump="4">IV</button>
+        <button class="chip" data-jump="5">V</button>
+        <button class="chip" data-jump="6">VI</button>
+      </div>
+
+      <h3>Kaydedilen Deney Bulguları (<span id="savedCount">0</span> / 6 İstasyon)</h3>
+      <div id="obsWrap">
+        <div class="empty">Her istasyonda gözlemini yaptıktan sonra alttaki <b>+ Bulguyu Kaydet</b> butonuna bas.</div>
+      </div>
+
+      <div id="viLogWrap" style="display:none;margin-top:10px">
+        <h3>VI. Deney: 2 Dakikalık Isıtma / Soğutma Tablosu</h3>
+        <div style="max-height:175px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:#fff">
+          <table>
+            <thead><tr><th>Süre</th><th>Su (°C)</th><th>Sıvı Yağ (°C)</th><th>Evre</th></tr></thead>
+            <tbody id="viLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="p3Note" class="card hl" style="display:none;margin-top:10px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p2')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p4')">Değerlendirme Tablosuna Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: DEĞERLENDİRME TABLOSU (MEB SAYFA 49) -->
+    <div class="panel" id="p4">
+      <div class="kicker">Adım 4 · Sayfa 49 Değerlendirme Tablosu</div>
+      <h2>Gözlemlerini Suyun Özelliğiyle Eşleştir</h2>
+      <p class="muted">Ders kitabı Sayfa 49'daki tabloyu I–VI. deneylerde elde ettiğin verilere göre tamamla:</p>
+
+      <div id="evalForm" style="margin-top:8px">
+        <div class="eval-row">
+          <label>I. Deney (İki lam arasına su damlatılması)</label>
+          <select class="tbl-sel" data-ans="ad_koh">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="ad_koh">Adezyon ve Kohezyon (Su cama tutunur, moleküller birbirini çeker)</option>
+            <option value="yuzey">Yüzey gerilimi (Böceklerin yürümesi)</option>
+            <option value="ozisi">Yüksek öz ısı</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>II. Deney (Dolu bardağa madenî para bırakılması)</label>
+          <select class="tbl-sel" data-ans="koh_bombe">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="cozucu">Polar çözücülük</option>
+            <option value="koh_bombe">Kohezyon ve Yüzey Gerilimi (Kavisli bombe ile taşmayı önleme)</option>
+            <option value="buz">Katı hâlde düşük yoğunluk</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>III. Deney (Buz küplerinin suda yüzmesi ve erimesi)</label>
+          <select class="tbl-sel" data-ans="buz">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="ozisi">Yüksek ısı kapasitesi</option>
+            <option value="ad_koh">Adezyon</option>
+            <option value="buz">Buzun yoğunluğunun sıvı sudan düşük olması (%91.7 batan)</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>IV. Deney (Karabiber kaplı su yüzeyine parmak değdirilmesi)</label>
+          <select class="tbl-sel" data-ans="yuzey">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="yuzey">Yüzey gerilimi (Kohezyon ile yüzeyde ince film oluşması)</option>
+            <option value="cozucu">Çözücülük özelliği</option>
+            <option value="buz">Buzun yoğunluğu</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row">
+          <label>V. Deney (Tuz, şeker, bal, un, kahvenin karıştırılması)</label>
+          <select class="tbl-sel" data-ans="cozucu">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="koh_bombe">Yüzey bombesi</option>
+            <option value="cozucu">Polar çözücülük (Polar/iyonik maddeleri çözebilme)</option>
+            <option value="ozisi">Yüksek öz ısı</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+        <div class="eval-row" style="border-bottom:none">
+          <label>VI. Deney (Su ve sıvı yağın 10 dk ısıtılıp 10 dk soğutulması)</label>
+          <select class="tbl-sel" data-ans="ozisi">
+            <option value="">Suyun özelliğini seçiniz…</option>
+            <option value="ozisi">Yüksek öz ısı / Isı kapasitesi (Sıcaklık değişimine direnç)</option>
+            <option value="ad_koh">Adezyon ve kılcallık</option>
+            <option value="yuzey">Yüzey gerilimi</option>
+          </select>
+          <div class="eval-res"></div>
+        </div>
+      </div>
+
+      <button class="btn acc" style="width:100%;margin-top:8px" id="btnCheckEval">Tabloyu Kontrol Et</button>
+      <div id="evalFeedback" class="card hl" style="display:none;margin-top:8px"></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn ghost" onclick="go('p3')">← Geri</button>
+        <button class="btn" style="flex:1" onclick="go('p5')">Günlük Hayat &amp; Rapora Geç →</button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: GÜNLÜK HAYAT TRANSFERİ & RAPOR -->
+    <div class="panel" id="p5">
+      <div class="kicker">Adım 5 · Canlı Yaşamı İçin Önemi (Sayfa 50–51)</div>
+      <h2>Günlük Hayattan Örnekler ve Çıkarım</h2>
+      <div class="ctx">
+        <div class="card"><b>Bitkilerde Taşıma</b><div class="muted">Adezyon &amp; kohezyon sayesinde köklerden alınan su yapraklara kadar kesintisiz yükselir.</div></div>
+        <div class="card"><b>Su Üstünde Yürüme</b><div class="muted">Kohezyon kaynaklı yüzey gerilimi, bazı böceklerin batmadan su üstünde yürümesini sağlar.</div></div>
+        <div class="card"><b>Kışın Göl Ekosistemi</b><div class="muted">Buz yüzeye çıkıp yalıtım yapar; su altındaki balıklar ve ekosistem donmaktan korunur.</div></div>
+        <div class="card"><b>Vücut Isısı Dengesi</b><div class="muted">Yüksek öz ısı canlıları ani sıcaklık değişimlerine karşı korur; terleme ile ısı atılır.</div></div>
+      </div>
+
+      <h3>Kendi Değerlendirmeni Yaz</h3>
+      <p class="muted">6 deneyde gözlemlediğin suyun özelliklerinden ikisinin günlük yaşamdaki veya canlı vücudundaki rolünü kısaca açıkla:</p>
+      <textarea id="finalNote" placeholder="Örneğin: Buzun yoğunluğu sudan düşük olduğu için göller üstten donar ve su altı yaşamı korunur; suyun yüksek öz ısısı vücut sıcaklığımızı sabit tutar…"></textarea>
+      <button class="btn acc" style="width:100%" id="btnSaveFinal">Etkinlik Raporunu Tamamla ✓</button>
+      <div id="finalMsg" class="card hl" style="display:none;margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import {
+  drawLabEnvironment25D,
+  drawShadow25D,
+  drawGlassVesselFront25D,
+  drawLiquidFront25D,
+  drawBadge25D,
+  drawArrow25D
+} from '../src/lab/canvas25d.js';
+
+const $ = (id) => document.getElementById(id);
+
+const STATIONS = {
+  1: {
+    code: 'I',
+    title: 'I. İki Lam (Adezyon & Kohezyon)',
+    meta: 'Malzemeler: İki adet lam, su · Süre: 5 dk.',
+    steps: 'Lamlardan birinin üzerine birkaç damla su koyunuz ve ikinci lamı birincinin üzerine yavaşça yerleştirerek suyun ince bir tabaka hâline gelmesini bekleyiniz. Ardından iki lamı birbirinden ayırmaya çalışınız.',
+    eq: '<b>Adezyon:</b> Su–cam çekimi &nbsp;|&nbsp; <b>Kohezyon:</b> Su–su çekimi',
+    toast: 'I. Deney: Su damlatıp üst lamı yerleştirin, ardından ayırma kuvvetini artırarak direnci test edin.'
+  },
+  2: {
+    code: 'II',
+    title: 'II. Madenî Para & Su Bombesi',
+    meta: 'Malzemeler: Çeşme suyu ile dolu bir bardak, birkaç adet madenî para · Süre: 5 dk.',
+    steps: 'Ağzına kadar su dolu bir bardağa madenî paraları yavaşça ve arka arkaya bırakınız. Tahmin edilenden daha fazla para bıraksanız da su taşmayacaktır; bardağın üstünde oluşan kavisli yapıyı gözlemleyiniz.',
+    eq: '<b>Kohezyon</b> molekülleri bir arada tutar → <b>Yüzey gerilimi bombesi</b> taşmayı geciktirir',
+    toast: 'II. Deney: Ağzına kadar dolu bardağa madenî para bırakarak üstteki kavisli bombeyi gözlemleyin.'
+  },
+  3: {
+    code: 'III',
+    title: 'III. Buz Küpleri & Erime',
+    meta: 'Malzemeler: Çeşme suyu ile dolu su bardağı, buz küpleri · Süre: 5 dk.',
+    steps: 'Buz küplerini su dolu bardağın içine yavaşça bırakınız ve meydana gelen değişimleri gözlemleyiniz. Buz küplerinin su yüzeyinde durmasının ve eridiğinde suyun taşmamasının nedenini açıklayınız.',
+    eq: '<b>ρ_buz = 0.917 g/cm³ &lt; ρ_su = 1.00 g/cm³</b> → Erise de batan hacim kadar su oluşur (Δh = 0)',
+    toast: 'III. Deney: Buz küpü ekleyip erimeyi başlatın; buz eridiğinde su seviyesinin değişmediğini gözlemleyin.'
+  },
+  4: {
+    code: 'IV',
+    title: 'IV. Karabiber & Yüzey Gerilimi',
+    meta: 'Malzemeler: Çeşme suyu ile dolu su bardağı, karabiber · Süre: 5 dk.',
+    steps: 'Karabiberi suyun üzerine yavaşça dökünüz (bardağı hareket ettirmeyiniz). Ardından parmağınızı karabiber kaplı yüzeye değdirip hemen çekiniz; parmağınızın ıslanıp ıslanmadığını kontrol ediniz.',
+    eq: '<b>Yüzey gerilimi (72.8 mN/m):</b> Su yüzeyinde görünmez film gibi davranır; deterjan bağı kırar',
+    toast: 'IV. Deney: Önce karabiber serpin, sonra parmağınızı değdirip kuru kalıp kalmadığını kontrol edin.'
+  },
+  5: {
+    code: 'V',
+    title: 'V. 5 Bardak & Çözücülük',
+    meta: 'Malzemeler: Su dolu 5 su bardağı, kahve, tuz, bal, un, toz şeker ve kaşık · Süre: 10 dk.',
+    steps: 'Bardaklara sırasıyla birer kaşık tuz, şeker, bal, un ve kahve koyup karıştırınız. Ardından her bardağa ikişer kaşık daha ekleyip görsel ve duyusal değişimleri gözlemleyiniz.',
+    eq: '<b>Polar Çözücü (Su):</b> İyonik/polar maddeleri (tuz, şeker) çözer; apolar/büyük tanecikler (un) asılı kalır',
+    toast: 'V. Deney: 1. ve 2. tur kaşık ekleyip karıştırın; herhangi bir bardağa tıklayarak detaylı durumunu inceleyin.'
+  },
+  6: {
+    code: 'VI',
+    title: 'VI. Su & Sıvı Yağ (Öz Isı)',
+    meta: 'Malzemeler: 2 metal kap, su, sıvı yağ, termometre, ocak, kronometre · Süre: 12 dk.',
+    steps: 'Eşit miktarda su ve sıvı yağı aynı ısı ayarında 10 dakika ısıtınız (her 2 dakikada bir ölçüm). Ardından ocaktan alıp oda sıcaklığında 10 dakika soğumaya bırakınız; hangisinin daha hızlı ısınıp soğuduğunu belirleyiniz.',
+    eq: '<b>c_su = 4.18 J/g°C &gt; c_yağ ≈ 2.00 J/g°C</b> → Suyun yüksek öz ısısı sıcaklık değişimine direnir',
+    toast: 'VI. Deney: Ocağı yakıp 0–10 dk ısıtma ve 10–20 dk soğuma sıcaklık farkını grafikte izleyin.'
+  }
+};
+
+const state = {
+  station: 1,
+  saved: {}, // { 1: { text, ok }, ... }
+  // Station 1: Two slides
+  s1: { drops: 0, topPlaced: true, pullN: 0, separated: false, sepGap: 0, molecules: false },
+  // Station 2: Coins
+  s2: { coins: 0, animCoins: [], spilled: false, puddleAlpha: 0, ripple: 0 },
+  // Station 3: Ice
+  s3: { cubes: 1, melting: false, meltPct: 0 },
+  // Station 4: Pepper
+  s4: { peppered: false, detergent: false, detergentSpread: 0, fingerAnim: 0, fingerTested: false, fingerWet: false, particles: [] },
+  // Station 5: 5 Glasses
+  s5: {
+    spoons: 0, selected: 0, stirPhase: 0, stirring: false,
+    items: [
+      { key: 'tuz', name: 'Tuz', kind: 'Homojen Çözelti', col: '#e2e8f0', liqCol: 'rgba(186,230,253,0.48)', sol: 0.92 },
+      { key: 'seker', name: 'Toz Şeker', kind: 'Homojen Çözelti', col: '#f8fafc', liqCol: 'rgba(186,230,253,0.52)', sol: 0.95 },
+      { key: 'bal', name: 'Bal', kind: 'Kıvamlı Çözünme', col: '#f59e0b', liqCol: 'rgba(251,191,36,0.46)', sol: 0.85 },
+      { key: 'un', name: 'Un', kind: 'Süspansiyon (Bulanık)', col: '#fef3c7', liqCol: 'rgba(245,245,244,0.88)', sol: 0.12 },
+      { key: 'kahve', name: 'Kahve', kind: 'Kısmen Çözünür (Tortu)', col: '#451a03', liqCol: 'rgba(92,45,18,0.78)', sol: 0.45 }
+    ]
+  },
+  // Station 6: Water vs Oil heating/cooling
+  s6: {
+    min: 0, running: false, speed: 45,
+    log: [{ min: 0, tw: 22.0, to: 22.0, phase: 'Başlangıç' }]
+  }
+};
+
+// Precompute pepper particles for Station 4
+function resetPepperParticles() {
+  state.s4.particles = Array.from({ length: 88 }, (_, i) => {
+    const a = (i * 2.39996) % (Math.PI * 2);
+    const r = Math.sqrt((i + 0.5) / 88) * 0.92;
+    return { a, r, size: 1.5 + (i % 3) * 0.7 };
+  });
+}
+resetPepperParticles();
+
+// Temperature model for Station 6 (0..20 minutes)
+function getTempsAtMinute(m) {
+  if (m <= 10) {
+    // Heating 0 -> 10 min
+    const u = m / 10;
+    const tw = 22 + 36 * Math.pow(u, 0.95);   // 22 -> 58.0 °C
+    const to = 22 + 74 * Math.pow(u, 0.90);   // 22 -> 96.0 °C
+    return { tw, to, phase: 'Isıtma (Ocak Açık)' };
+  }
+  // Cooling 10 -> 20 min (Newton cooling toward 22 °C)
+  const k = m - 10;
+  const tw = 22 + (58 - 22) * Math.exp(-0.042 * k); // 58.0 -> ~45.6 °C
+  const to = 22 + (96 - 22) * Math.exp(-0.135 * k); // 96.0 -> ~41.2 °C
+  return { tw, to, phase: 'Soğuma (Oda Sıcaklığı)' };
+}
+
+function rebuildS6Log() {
+  const maxStep = Math.floor(state.s6.min / 2) * 2;
+  const arr = [];
+  for (let m = 0; m <= maxStep; m += 2) {
+    const t = getTempsAtMinute(m);
+    arr.push({ min: m, tw: t.tw, to: t.to, phase: m === 0 ? 'Başlangıç' : (m <= 10 ? 'Isıtma' : 'Soğuma') });
+  }
+  state.s6.log = arr;
+  renderViLog();
+}
+
+function renderViLog() {
+  const wrap = $('viLogWrap');
+  const tbody = $('viLogBody');
+  wrap.style.display = state.station === 6 ? 'block' : 'none';
+  tbody.innerHTML = state.s6.log.map(r =>
+    `<tr><td>${r.min} dk</td><td><b>${r.tw.toFixed(1)} °C</b></td><td style="color:#b45309"><b>${r.to.toFixed(1)} °C</b></td><td>${r.phase}</td></tr>`
+  ).join('');
+}
+
+function showToast(msg) {
+  $('toast').innerHTML = msg;
+}
+
+function selectStation(num) {
+  state.station = num;
+  const st = STATIONS[num];
+  $('roStationTitle').textContent = `${st.code}. Deney`;
+  $('roEq').innerHTML = st.eq;
+  $('p3Title').textContent = st.title;
+  $('p3Meta').textContent = st.meta;
+  $('p3Steps').textContent = st.steps;
+
+  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === num));
+  document.querySelectorAll('.ro-dot').forEach(d => d.classList.toggle('active', Number(d.dataset.st) === num));
+  document.querySelectorAll('[data-jump]').forEach(b => b.classList.toggle('on', Number(b.dataset.jump) === num));
+
+  showToast(st.toast);
+  renderControls();
+  updateMetrics();
+  renderViLog();
+}
+
+function renderControls() {
+  const host = $('stationControls');
+  const s = state.station;
+  if (s === 1) {
+    const d = state.s1;
+    host.innerHTML = `
+      <div class="grp">
+        <label>1. Lamlar &amp; Su <b>${d.drops} damla</b></label>
+        <div class="chips">
+          <button class="chip act" id="s1Drop">+1 Su Damlat</button>
+          <button class="chip ${d.molecules ? 'on' : ''}" id="s1Mol">H₂O Molekülleri</button>
+          <button class="chip" id="s1Reset">Sıfırla</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label>2. Üst Lamı Ayırma Kuvveti <b id="s1PullLbl">${d.pullN.toFixed(1)} N</b></label>
+        <input type="range" id="s1Pull" min="0" max="12" step="0.5" value="${d.pullN}">
+      </div>`;
+    $('s1Drop').onclick = () => {
+      if (d.drops < 5) d.drops++;
+      d.separated = false; d.sepGap = 0; d.pullN = 0;
+      renderControls(); updateMetrics();
+      showToast(`Lamlara ${d.drops} damla su eklendi. Adezyon ve kohezyon kuvvetleri iki camı kilitliyor!`);
+    };
+    $('s1Mol').onclick = () => {
+      d.molecules = !d.molecules;
+      renderControls();
+    };
+    $('s1Reset').onclick = () => {
+      state.s1 = { drops: 0, topPlaced: true, pullN: 0, separated: false, sepGap: 0, molecules: d.molecules };
+      renderControls(); updateMetrics();
+    };
+    $('s1Pull').oninput = (e) => {
+      d.pullN = Number(e.target.value);
+      const resist = d.drops === 0 ? 0.5 : (4.5 + d.drops * 1.1);
+      d.separated = d.pullN >= resist;
+      $('s1PullLbl').textContent = `${d.pullN.toFixed(1)} N`;
+      updateMetrics();
+      if (d.separated && d.drops > 0) {
+        showToast('Ayırma kuvveti adezyon+kohezyon direncini aştı! Lamlar güçlükle birbirinden ayrıldı.');
+      } else if (!d.separated && d.drops > 0 && d.pullN >= 3) {
+        showToast(`İnce su tabakası (${resist.toFixed(1)} N direnç) iki cam lamın ayrılmasına direniyor.`);
+      }
+    };
+  } else if (s === 2) {
+    const d = state.s2;
+    host.innerHTML = `
+      <div class="grp">
+        <label>Madenî Para Ekleme <b>${d.coins} / 30</b></label>
+        <div class="chips">
+          <button class="chip act" id="s2Add1">+1 Madenî Para</button>
+          <button class="chip" id="s2Add5">+5 Para</button>
+          <button class="chip" id="s2Reset">Bardağı Sıfırla</button>
+        </div>
+      </div>`;
+    const dropCoins = (n) => {
+      for (let i = 0; i < n; i++) {
+        if (d.coins >= 30) break;
+        d.coins++;
+        d.animCoins.push({
+          idx: d.coins,
+          y: -155 - i * 18,
+          xOff: ((d.coins * 17) % 28) - 14
+        });
+      }
+      d.ripple = 1.0;
+      if (d.coins >= 25) {
+        d.spilled = true;
+        showToast('25+ para bırakıldı! Yüzey gerilimi sınırı (3.4 mm bombe) aşıldı ve su taştı.');
+      } else {
+        d.spilled = false;
+        showToast(`${d.coins}. madenî para bırakıldı — kohezyon sayesinde su taşmadı, üstte bombe büyüyor!`);
+      }
+      renderControls(); updateMetrics();
+    };
+    $('s2Add1').onclick = () => dropCoins(1);
+    $('s2Add5').onclick = () => dropCoins(5);
+    $('s2Reset').onclick = () => {
+      state.s2 = { coins: 0, animCoins: [], spilled: false, puddleAlpha: 0, ripple: 0 };
+      renderControls(); updateMetrics();
+      showToast('Bardak yeniden ağzına kadar dolduruldu.');
+    };
+  } else if (s === 3) {
+    const d = state.s3;
+    host.innerHTML = `
+      <div class="grp">
+        <label>Buz Küpü &amp; Erime <b>${d.cubes} küp</b></label>
+        <div class="chips">
+          <button class="chip act" id="s3Add">+ Buz Küpü</button>
+          <button class="chip ${d.melting ? 'on' : ''}" id="s3Melt">${d.melting ? 'Duraklat' : 'Eritmeyi Başlat'}</button>
+          <button class="chip" id="s3Reset">Sıfırla</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Erime İlerlemesi <b id="s3MeltLbl">%${Math.round(d.meltPct)}</b></label>
+        <input type="range" id="s3Range" min="0" max="100" step="2" value="${Math.round(d.meltPct)}">
+      </div>`;
+    $('s3Add').onclick = () => {
+      if (d.cubes < 4) d.cubes++;
+      d.meltPct = 0; d.melting = false;
+      renderControls(); updateMetrics();
+      showToast(`${d.cubes} buz küpü eklenince yüzeye %8.3'ü çıkacak şekilde yüzdüler.`);
+    };
+    $('s3Melt').onclick = () => {
+      d.melting = !d.melting;
+      if (d.melting && d.meltPct >= 100) d.meltPct = 0;
+      renderControls();
+    };
+    $('s3Reset').onclick = () => {
+      state.s3 = { cubes: 1, melting: false, meltPct: 0 };
+      renderControls(); updateMetrics();
+    };
+    $('s3Range').oninput = (e) => {
+      d.meltPct = Number(e.target.value);
+      d.melting = false;
+      $('s3MeltLbl').textContent = `%${Math.round(d.meltPct)}`;
+      updateMetrics();
+    };
+  } else if (s === 4) {
+    const d = state.s4;
+    host.innerHTML = `
+      <div class="grp">
+        <label>Yüzey Gerilimi Testi <b>${d.detergent ? 'Deterjanlı' : 'Saf Su'}</b></label>
+        <div class="chips">
+          <button class="chip ${d.peppered ? 'on' : 'act'}" id="s4Pepper">1. Karabiber Serp</button>
+          <button class="chip act" id="s4Touch">2. Parmağı Değdir &amp; Çek</button>
+          <button class="chip ${d.detergent ? 'on' : ''}" id="s4Det">Deterjan Damlat</button>
+          <button class="chip" id="s4Reset">Sıfırla</button>
+        </div>
+      </div>`;
+    $('s4Pepper').onclick = () => {
+      d.peppered = true; d.detergent = false; d.detergentSpread = 0; d.fingerTested = false;
+      resetPepperParticles();
+      renderControls(); updateMetrics();
+      showToast('Karabiber tanecikleri suyun yüzey gerilimi filmi üzerinde yüzüyor. Şimdi parmağınızı değdirin.');
+    };
+    $('s4Touch').onclick = () => {
+      if (!d.peppered) {
+        showToast('Önce "1. Karabiber Serp" butonuna basarak yüzeyi karabiberle kaplayın.');
+        return;
+      }
+      d.fingerAnim = 0.01;
+      d.fingerTested = true;
+      d.fingerWet = d.detergent;
+      updateMetrics();
+      if (!d.detergent) {
+        showToast('Sonuç: Yüzey gerilimi ve hidrofobik karabiber tabakası sayesinde parmağınız ISLANMADI!');
+      } else {
+        showToast('Deterjan yüzey gerilimini düşürdüğü için film kırıldı ve parmağınız ISLANDI!');
+      }
+    };
+    $('s4Det').onclick = () => {
+      if (!d.peppered) d.peppered = true;
+      d.detergent = true;
+      renderControls(); updateMetrics();
+      showToast('Deterjan su moleküllerinin kohezyonunu bozdu: karabiber kenarlara kaçtı (72.8 → 28 mN/m).');
+    };
+    $('s4Reset').onclick = () => {
+      state.s4 = { peppered: false, detergent: false, detergentSpread: 0, fingerAnim: 0, fingerTested: false, fingerWet: false, particles: [] };
+      resetPepperParticles();
+      renderControls(); updateMetrics();
+    };
+  } else if (s === 5) {
+    const d = state.s5;
+    host.innerHTML = `
+      <div class="grp">
+        <label>5 Su Bardağı (Tuz, Şeker, Bal, Un, Kahve) <b>${d.spoons} kaşık/bardak</b></label>
+        <div class="chips">
+          <button class="chip act" id="s5Add1">1. Tur: +1 Kaşık Ekle</button>
+          <button class="chip" id="s5Add2">2. Tur: +2 Kaşık Daha</button>
+          <button class="chip" id="s5Stir">Kaşıkla Karıştır</button>
+          <button class="chip" id="s5Reset">Sıfırla</button>
+        </div>
+      </div>`;
+    $('s5Add1').onclick = () => {
+      d.spoons = Math.max(1, d.spoons);
+      d.stirring = true; d.stirPhase = 0;
+      renderControls(); updateMetrics();
+      showToast('Her bardağa 1 kaşık madde eklenip karıştırılıyor. Tuz, şeker ve bal çözünürken un bulanık kalır.');
+    };
+    $('s5Add2').onclick = () => {
+      d.spoons = d.spoons === 0 ? 3 : Math.min(3, d.spoons + 2);
+      d.stirring = true; d.stirPhase = 0;
+      renderControls(); updateMetrics();
+      showToast('2 kaşık daha eklendi! Bardaklarda doygunluk, bulanıklık ve tortu farkını karşılaştırın.');
+    };
+    $('s5Stir').onclick = () => {
+      if (d.spoons === 0) d.spoons = 1;
+      d.stirring = true; d.stirPhase = 0;
+      updateMetrics();
+    };
+    $('s5Reset').onclick = () => {
+      d.spoons = 0; d.stirring = false; d.stirPhase = 0;
+      renderControls(); updateMetrics();
+    };
+  } else if (s === 6) {
+    const d = state.s6;
+    host.innerHTML = `
+      <div class="grp">
+        <label>Isıtma (0–10 dk) &amp; Soğutma (10–20 dk) <b>${d.min.toFixed(1)} / 20 dk</b></label>
+        <div class="chips">
+          <button class="chip act" id="s6Toggle">${d.running ? 'Duraklat' : (d.min >= 20 ? 'Baştan Başlat' : 'Ocağı Yak / Başlat')}</button>
+          <button class="chip" id="s6Step2">+2 dk İlerle</button>
+          <button class="chip" id="s6Reset">Sıfırla</button>
+        </div>
+      </div>`;
+    $('s6Toggle').onclick = () => {
+      if (d.min >= 20) {
+        d.min = 0;
+        rebuildS6Log();
+      }
+      d.running = !d.running;
+      renderControls(); updateMetrics();
+    };
+    $('s6Step2').onclick = () => {
+      d.running = false;
+      d.min = Math.min(20, Math.floor(d.min / 2) * 2 + 2);
+      rebuildS6Log();
+      renderControls(); updateMetrics();
+    };
+    $('s6Reset').onclick = () => {
+      d.min = 0; d.running = false;
+      rebuildS6Log();
+      renderControls(); updateMetrics();
+    };
+  }
+}
+
+function updateMetrics() {
+  const s = state.station;
+  if (s === 1) {
+    const d = state.s1;
+    const resist = d.drops === 0 ? 0.5 : (4.5 + d.drops * 1.1);
+    $('k1').textContent = 'Su Damlası'; $('v1').innerHTML = `${d.drops} <em>damla</em>`;
+    $('k2').textContent = 'Çekme Kuvveti'; $('v2').innerHTML = `${d.pullN.toFixed(1)} <em>N</em>`;
+    $('k3').textContent = 'Tutunma Direnci'; $('v3').innerHTML = `${resist.toFixed(1)} <em>N</em>`;
+    $('k4').textContent = 'Durum';
+    $('v4').textContent = d.separated ? 'Ayrıldı' : (d.drops > 0 ? 'Kilitli' : 'Kuru Temas');
+  } else if (s === 2) {
+    const d = state.s2;
+    const domeMm = d.spilled ? 1.1 : Math.min(3.4, d.coins * 0.14);
+    $('k1').textContent = 'Bırakılan Para'; $('v1').innerHTML = `${d.coins} <em>adet</em>`;
+    $('k2').textContent = 'Bombe Yüksekliği'; $('v2').innerHTML = `+${domeMm.toFixed(1)} <em>mm</em>`;
+    $('k3').textContent = 'Yüzey Gerilimi'; $('v3').innerHTML = `72.8 <em>mN/m</em>`;
+    $('k4').textContent = 'Durum';
+    $('v4').textContent = d.spilled ? 'Taştı!' : (d.coins > 0 ? 'Taşmadı' : 'Ağzına Dolu');
+  } else if (s === 3) {
+    const d = state.s3;
+    $('k1').textContent = 'Buz Küpü'; $('v1').innerHTML = `${d.cubes} <em>adet</em>`;
+    $('k2').textContent = 'Batan Hacim'; $('v2').innerHTML = `%91.7`;
+    $('k3').textContent = 'Erime Oranı'; $('v3').innerHTML = `%${Math.round(d.meltPct)}`;
+    $('k4').textContent = 'Seviye Farkı'; $('v4').innerHTML = `0.0 <em>mm</em>`;
+  } else if (s === 4) {
+    const d = state.s4;
+    $('k1').textContent = 'Karabiber'; $('v1').textContent = d.peppered ? (d.detergent ? 'Dağıldı' : 'Film Kaplı') : 'Yok';
+    $('k2').textContent = 'Yüzey Gerilimi'; $('v2').innerHTML = `${d.detergent ? '28.0' : '72.8'} <em>mN/m</em>`;
+    $('k3').textContent = 'Parmak Teması'; $('v3').textContent = d.fingerTested ? 'Yapıldı' : 'Bekleniyor';
+    $('k4').textContent = 'Sonuç'; $('v4').textContent = d.fingerTested ? (d.fingerWet ? 'Islandı' : 'Islanmadı') : 'Hazır';
+  } else if (s === 5) {
+    const d = state.s5;
+    const it = d.items[d.selected];
+    $('k1').textContent = 'Seçili Bardak'; $('v1').textContent = it.name;
+    $('k2').textContent = 'Eklenen Miktar'; $('v2').innerHTML = `${d.spoons} <em>kaşık</em>`;
+    $('k3').textContent = 'Karışım Türü'; $('v3').textContent = d.spoons === 0 ? 'Saf Su' : it.kind.split(' ')[0];
+    $('k4').textContent = 'Gözlem'; $('v4').textContent = d.spoons === 0 ? 'Bekleniyor' : (it.sol > 0.7 ? 'Çözündü' : (it.sol > 0.3 ? 'Kısmi/Tortu' : 'Çözünmedi'));
+  } else if (s === 6) {
+    const d = state.s6;
+    const t = getTempsAtMinute(d.min);
+    $('k1').textContent = 'Geçen Süre'; $('v1').innerHTML = `${d.min.toFixed(1)} <em>dk</em>`;
+    $('k2').textContent = 'Su Sıcaklığı'; $('v2').innerHTML = `${t.tw.toFixed(1)} <em>°C</em>`;
+    $('k3').textContent = 'Sıvı Yağ'; $('v3').innerHTML = `${t.to.toFixed(1)} <em>°C</em>`;
+    $('k4').textContent = 'Evre'; $('v4').textContent = d.min === 0 ? 'Hazır' : (d.min <= 10 ? 'Isıtma' : (d.min < 20 ? 'Soğutma' : 'Tamamlandı'));
+  }
+}
+
+function recordStationFinding() {
+  const s = state.station;
+  let summary = '';
+  if (s === 1) {
+    if (state.s1.drops === 0) {
+      showToast('Önce "+1 Su Damlat" ile lamlara su damlatıp ayrılma direncini gözlemleyin.');
+      return;
+    }
+    summary = `${state.s1.drops} damla su ile ${(4.5 + state.s1.drops * 1.1).toFixed(1)} N tutunma direnci (Adezyon+Kohezyon)`;
+  } else if (s === 2) {
+    if (state.s2.coins === 0) {
+      showToast('Önce bardağa en az birkaç madenî para bırakarak su bombesini gözlemleyin.');
+      return;
+    }
+    const dome = state.s2.spilled ? 3.4 : (state.s2.coins * 0.14);
+    summary = `${state.s2.coins} para · +${dome.toFixed(1)} mm bombe (${state.s2.spilled ? 'Taştı' : 'Taşmadı'})`;
+  } else if (s === 3) {
+    summary = `${state.s3.cubes} buz küpü (%91.7 batık) · Erime %${Math.round(state.s3.meltPct)} → Δh = 0.0 mm`;
+  } else if (s === 4) {
+    if (!state.s4.fingerTested) {
+      showToast('Önce karabiber serpip "2. Parmağı Değdir & Çek" testini yapın.');
+      return;
+    }
+    summary = state.s4.fingerWet ? 'Deterjan ile yüzey gerilimi kırıldı (Parmak ıslandı)' : 'Yüzey gerilimi korundu (Parmak ıslanmadı)';
+  } else if (s === 5) {
+    if (state.s5.spoons === 0) {
+      showToast('Önce bardaklara madde ekleyip karıştırın.');
+      return;
+    }
+    summary = `${state.s5.spoons} kaşık · Tuz/Şeker/Bal çözündü; Un bulanık, Kahve tortulu`;
+  } else if (s === 6) {
+    if (state.s6.min < 6) {
+      showToast('En az birkaç dakikalık ısıtma gözlemi yapın (veya "+2 dk İlerle"ye basın).');
+      return;
+    }
+    const t = getTempsAtMinute(state.s6.min);
+    summary = `${state.s6.min.toFixed(0)} dk · Su: ${t.tw.toFixed(1)}°C, Yağ: ${t.toFixed(1)}°C (Su yavaş ısınıp soğur)`;
+  }
+
+  state.saved[s] = { title: STATIONS[s].title, summary };
+  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('done', !!state.saved[Number(b.dataset.st)]));
+  document.querySelectorAll('.ro-dot').forEach(d => d.classList.toggle('done', !!state.saved[Number(d.dataset.st)]));
+
+  const count = Object.keys(state.saved).length;
+  $('savedCount').textContent = count;
+  const rows = [1, 2, 3, 4, 5, 6]
+    .filter(k => state.saved[k])
+    .map(k => `<tr><td><b>${STATIONS[k].code}</b></td><td style="font-family:Inter,sans-serif">${state.saved[k].summary}</td></tr>`)
+    .join('');
+  $('obsWrap').innerHTML = `<table><thead><tr><th>Deney</th><th>Kaydedilen Bulgu</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  const note = $('p3Note');
+  if (count >= 6) {
+    note.style.display = 'block';
+    note.innerHTML = '✓ <b>6 deney istasyonunun tamamı kaydedildi!</b> Şimdi <b>4. Adım (Analiz)</b> bölümüne geçip Sayfa 49 tablosunu doldurabilirsin.';
+  }
+  localStorage.setItem('ml_prog_su', JSON.stringify({ done: count, samples: count }));
+  showToast(`✓ ${STATIONS[s].code}. Deney bulgusu laboratuvar defterine kaydedildi (${count}/6).`);
+}
+
+// ============================================================================
+// 2.5D CANVAS STAGE RENDERING (ALL 6 STATIONS)
+// ============================================================================
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let W = 960, H = 660, dpr = 1;
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Click interaction for Station 5 glasses
+canvas.addEventListener('pointerdown', (e) => {
+  if (state.station !== 5) return;
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && W >= 700;
+  const leftMargin = nbOpen ? 348 : 30;
+  const span = W - leftMargin - 30;
+  const idx = Math.floor(((x - leftMargin) / Math.max(1, span)) * 5);
+  if (idx >= 0 && idx < 5) {
+    state.s5.selected = idx;
+    updateMetrics();
+    showToast(`Seçili bardak: ${state.s5.items[idx].name} — ${state.s5.spoons ? state.s5.items[idx].kind : 'Henüz madde eklenmedi.'}`);
+  }
+});
+
+let lastT = performance.now();
+
+function render(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+  lastT = now;
+
+  // Physics updates for active animations
+  if (state.station === 1) {
+    const targetGap = state.s1.separated ? 68 : 0;
+    state.s1.sepGap += (targetGap - state.s1.sepGap) * Math.min(1, dt * 8);
+  }
+  if (state.station === 2) {
+    state.s2.animCoins.forEach(c => { if (c.y < 0) c.y = Math.min(0, c.y + dt * 380); });
+    state.s2.ripple = Math.max(0, state.s2.ripple - dt * 1.4);
+    const targetPuddle = state.s2.spilled ? 1 : 0;
+    state.s2.puddleAlpha += (targetPuddle - state.s2.puddleAlpha) * Math.min(1, dt * 4);
+  }
+  if (state.station === 3 && state.s3.melting) {
+    state.s3.meltPct = Math.min(100, state.s3.meltPct + dt * 14);
+    const rng = $('s3Range');
+    const lbl = $('s3MeltLbl');
+    if (rng) rng.value = Math.round(state.s3.meltPct);
+    if (lbl) lbl.textContent = `%${Math.round(state.s3.meltPct)}`;
+    updateMetrics();
+    if (state.s3.meltPct >= 100) {
+      state.s3.melting = false;
+      renderControls();
+      showToast('Buz küpleri tamamen eridi — ancak su seviyesi (h₀) hiç yükselmedi ve taşma olmadı!');
+    }
+  }
+  if (state.station === 4) {
+    if (state.s4.detergent) {
+      state.s4.detergentSpread = Math.min(1, state.s4.detergentSpread + dt * 2.8);
+    }
+    if (state.s4.fingerAnim > 0) {
+      state.s4.fingerAnim += dt * 0.72;
+      if (state.s4.fingerAnim >= 1) state.s4.fingerAnim = 0;
+    }
+  }
+  if (state.station === 5 && state.s5.stirring) {
+    state.s5.stirPhase += dt * 4.5;
+    if (state.s5.stirPhase >= Math.PI * 4) {
+      state.s5.stirring = false;
+      state.s5.stirPhase = 0;
+    }
+  }
+  if (state.station === 6 && state.s6.running) {
+    const prevBucket = Math.floor(state.s6.min / 2);
+    state.s6.min = Math.min(20, state.s6.min + dt * 1.35);
+    const curBucket = Math.floor(state.s6.min / 2);
+    if (curBucket > prevBucket) rebuildS6Log();
+    updateMetrics();
+    if (state.s6.min >= 20) {
+      state.s6.running = false;
+      rebuildS6Log();
+      renderControls();
+      showToast('20 dakikalık ısıtma ve soğutma tamamlandı! Su sıcaklığını çok daha dengeli korudu.');
+    }
+  }
+
+  // Draw shared 2.5D laboratory environment
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const isCompact = W < 700;
+  const nbOpen = !document.body.classList.contains('ml-hide-notebook') && !isCompact;
+  const dockHidden = document.body.classList.contains('ml-hide-dock');
+  const benchRatio = isCompact ? (dockHidden ? 0.76 : 0.62) : (dockHidden ? 0.78 : 0.70);
+  const benchY = H * benchRatio;
+  const scale = isCompact ? Math.max(0.54, Math.min(W / 680, H / 640)) : Math.min(W / 1180, H / 740);
+  const cx = nbOpen ? Math.max(W * 0.56, 360 + (W - 360) * 0.48) : W * 0.5;
+
+  drawLabEnvironment25D(ctx, { w: W, h: H, cx, benchY, scale, px: 0, py: 0 });
+
+  // Draw active station
+  const st = state.station;
+  if (st === 1) drawStation1(ctx, cx, benchY, scale, now);
+  else if (st === 2) drawStation2(ctx, cx, benchY, scale, now);
+  else if (st === 3) drawStation3(ctx, cx, benchY, scale, now);
+  else if (st === 4) drawStation4(ctx, cx, benchY, scale, now);
+  else if (st === 5) drawStation5(ctx, nbOpen ? 355 : 28, W - 28, benchY, scale, now);
+  else if (st === 6) drawStation6(ctx, nbOpen ? 360 : 32, W - 26, benchY, scale, now);
+
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+
+// --- STATION 1: Two Glass Slides (Adhesion & Cohesion) ---
+function drawStation1(ctx, cx, benchY, sc, now) {
+  const d = state.s1;
+  const sw = 240 * sc, sh = 18 * sc, sd = 48 * sc;
+  const baseY = benchY - 14 * sc;
+
+  drawShadow25D(ctx, cx, benchY + 4 * sc, sw * 0.62, 16 * sc, 0.25);
+
+  // Bottom glass slide (2.5D prism)
+  drawGlassSlide(ctx, cx, baseY, sw, sh, sd, '#38bdf8');
+  drawBadge25D(ctx, cx - sw * 0.34, baseY + 26 * sc, 'Alt Cam Lam', 'rgba(15,23,42,0.85)', '#e0f2fe');
+
+  // Water film / droplets between slides
+  if (d.drops > 0) {
+    const gap = d.sepGap * sc;
+    const filmAlpha = Math.min(0.82, 0.35 + d.drops * 0.1);
+    if (!d.separated) {
+      ctx.fillStyle = `rgba(56, 189, 248, ${filmAlpha})`;
+      ctx.beginPath();
+      ctx.roundRect(cx - sw * 0.42, baseY - sh - 5 * sc, sw * 0.84, 7 * sc, 3);
+      ctx.fill();
+    } else {
+      // Separated beads on both slides
+      for (let i = -2; i <= 2; i++) {
+        ctx.fillStyle = 'rgba(56,189,248,0.85)';
+        ctx.beginPath();
+        ctx.arc(cx + i * 32 * sc, baseY - sh - 2 * sc, 5 * sc, 0, Math.PI * 2);
+        ctx.arc(cx + i * 32 * sc + 8 * sc, baseY - sh * 2 - gap + 2 * sc, 4 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Optional H2O polar molecular overlay
+    if (d.molecules) {
+      const mY = baseY - sh - 18 * sc - gap * 0.4;
+      for (let i = -3; i <= 3; i++) {
+        const mx = cx + i * 24 * sc;
+        const my = mY + Math.sin(now * 0.003 + i) * 3 * sc;
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(mx, my, 4.5 * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(mx - 4.5 * sc, my + 3.5 * sc, 2.5 * sc, 0, Math.PI * 2);
+        ctx.arc(mx + 4.5 * sc, my + 3.5 * sc, 2.5 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      drawBadge25D(ctx, cx, mY - 18 * sc, 'H₂O: Cama Adezyon + Birbirine Kohezyon', 'rgba(14,116,144,0.92)', '#ffffff');
+    }
+  }
+
+  // Top glass slide
+  const topY = baseY - sh - (d.drops > 0 ? 4 * sc : 1 * sc) - d.sepGap * sc;
+  drawGlassSlide(ctx, cx, topY, sw, sh, sd, '#7dd3fc');
+
+  // Pulling force indicator arrow above top slide
+  if (d.pullN > 0) {
+    const arrLen = (24 + d.pullN * 5.2) * sc;
+    drawArrow25D(ctx, cx, topY - sh - 10 * sc, cx, topY - sh - 10 * sc - arrLen, d.separated ? '#16a34a' : '#dc2626', `F = ${d.pullN.toFixed(1)} N`);
+  }
+}
+
+function drawGlassSlide(ctx, cx, yBot, w, h, d, tint) {
+  ctx.save();
+  // Top perspective face
+  ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+  ctx.strokeStyle = 'rgba(71, 85, 105, 0.55)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cx - w / 2, yBot - h);
+  ctx.lineTo(cx - w / 2 + d * 0.55, yBot - h - d * 0.45);
+  ctx.lineTo(cx + w / 2 + d * 0.55, yBot - h - d * 0.45);
+  ctx.lineTo(cx + w / 2, yBot - h);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Front glass thickness
+  const g = ctx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
+  g.addColorStop(0, 'rgba(148, 163, 184, 0.55)');
+  g.addColorStop(0.45, 'rgba(255, 255, 255, 0.85)');
+  g.addColorStop(1, tint);
+  ctx.fillStyle = g;
+  ctx.fillRect(cx - w / 2, yBot - h, w, h);
+  ctx.strokeRect(cx - w / 2, yBot - h, w, h);
+  ctx.restore();
+}
+
+// --- STATION 2: Full Beaker + Coins + Convex Surface Tension Dome ---
+function drawStation2(ctx, cx, benchY, sc) {
+  const d = state.s2;
+  const r = 74 * sc, h = 195 * sc;
+  const yBot = benchY - 4 * sc;
+  const yTop = yBot - h;
+
+  drawShadow25D(ctx, cx, benchY + 4 * sc, r * 1.15, 18 * sc, 0.25);
+
+  // Spill puddle on oak bench if overflowed
+  if (d.puddleAlpha > 0.02) {
+    ctx.save();
+    ctx.fillStyle = `rgba(56, 189, 248, ${(d.puddleAlpha * 0.45).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.ellipse(cx, benchY + 6 * sc, r * 1.75, 22 * sc, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Liquid body up to rim
+  drawLiquidFront25D(ctx, { x: cx, yBottom: yBot, r, liqH: h - 2 * sc, ry: r * 0.19 });
+
+  // Stacked coins at bottom
+  const stacked = d.coins;
+  for (let i = 0; i < stacked; i++) {
+    const anim = d.animCoins.find(a => a.idx === i + 1);
+    const animY = anim ? anim.y * sc : 0;
+    const xOff = (((i * 23) % 36) - 18) * sc;
+    const cy = yBot - 10 * sc - Math.floor(i / 3) * 6 * sc + animY;
+    ctx.fillStyle = i % 2 === 0 ? '#eab308' : '#cbd5e1';
+    ctx.strokeStyle = '#713f12';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(cx + xOff, cy, 14 * sc, 4.5 * sc, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Convex meniscus dome above rim!
+  const domeH = (d.spilled ? 5 : Math.min(22, d.coins * 0.92)) * sc;
+  if (domeH > 0.5) {
+    ctx.save();
+    const dg = ctx.createLinearGradient(0, yTop - domeH, 0, yTop + 6);
+    dg.addColorStop(0, 'rgba(224, 242, 254, 0.92)');
+    dg.addColorStop(1, 'rgba(56, 189, 248, 0.65)');
+    ctx.fillStyle = dg;
+    ctx.beginPath();
+    ctx.moveTo(cx - r + 3, yTop);
+    ctx.quadraticCurveTo(cx, yTop - domeH * 2.1, cx + r - 3, yTop);
+    ctx.ellipse(cx, yTop, r - 3, r * 0.17, 0, 0, Math.PI, false);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - r + 4, yTop);
+    ctx.quadraticCurveTo(cx, yTop - domeH * 2.1, cx + r - 4, yTop);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Overflow trickle streams if spilled
+  if (d.spilled) {
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+    ctx.lineWidth = 4 * sc;
+    ctx.beginPath();
+    ctx.moveTo(cx + r, yTop + 4);
+    ctx.quadraticCurveTo(cx + r + 14 * sc, yTop + h * 0.5, cx + r + 8 * sc, benchY);
+    ctx.stroke();
+  }
+
+  drawGlassVesselFront25D(ctx, {
+    x: cx, yBottom: yBot, r, h, title: '200 mL',
+    ticks: [{ h: 65 * sc, label: '100', major: true }, { h: 130 * sc, label: '200', major: true }]
+  });
+
+  drawBadge25D(ctx, cx, yTop - domeH - 22 * sc,
+    d.spilled ? 'Yüzey Gerilimi Aşıldı (Taştı!)' : `Kohezyon Bombesi: +${(d.coins * 0.14).toFixed(1)} mm`,
+    d.spilled ? 'rgba(185,28,28,0.9)' : 'rgba(14,116,144,0.9)', '#ffffff');
+}
+
+// --- STATION 3: Ice Cubes Floating & Melting Without Overflow ---
+function drawStation3(ctx, cx, benchY, sc, now) {
+  const d = state.s3;
+  const r = 74 * sc, h = 195 * sc;
+  const yBot = benchY - 4 * sc;
+  const liqH = 152 * sc; // exact pinned level h0
+  const ySurf = yBot - liqH;
+
+  drawShadow25D(ctx, cx, benchY + 4 * sc, r * 1.15, 18 * sc, 0.25);
+
+  // Reference level marker line h0
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = '#dc2626';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx - r - 28 * sc, ySurf);
+  ctx.lineTo(cx + r + 28 * sc, ySurf);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+  drawBadge25D(ctx, cx + r + 62 * sc, ySurf, 'Sabit Seviye (h₀)', 'rgba(220,38,38,0.9)', '#ffffff');
+
+  drawLiquidFront25D(ctx, { x: cx, yBottom: yBot, r, liqH, ry: r * 0.19 });
+
+  // Floating Ice Cubes (91.7% submerged, shrinking smoothly as meltPct -> 100%)
+  const cubeScale = Math.max(0, 1 - d.meltPct / 100);
+  if (cubeScale > 0.03) {
+    const size = 28 * sc * Math.cbrt(cubeScale);
+    const subRatio = 0.917;
+    for (let i = 0; i < d.cubes; i++) {
+      const spread = (i - (d.cubes - 1) / 2) * (size * 1.25);
+      const bob = Math.sin(now * 0.003 + i * 1.6) * 2.5 * sc;
+      const ix = cx + spread;
+      const iyTop = ySurf - size * (1 - subRatio) + bob;
+
+      ctx.save();
+      ctx.translate(ix, iyTop + size * 0.5);
+      ctx.rotate(Math.sin(now * 0.002 + i) * 0.06);
+      const ig = ctx.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+      ig.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+      ig.addColorStop(0.5, 'rgba(224, 242, 254, 0.85)');
+      ig.addColorStop(1, 'rgba(125, 211, 252, 0.78)');
+      ctx.fillStyle = ig;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(-size / 2, -size / 2, size, size, 4 * sc);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  drawGlassVesselFront25D(ctx, {
+    x: cx, yBottom: yBot, r, h, title: 'Buz + Su',
+    ticks: [{ h: 76 * sc, label: '100', major: true }, { h: liqH, label: 'h₀', major: true }]
+  });
+
+  drawBadge25D(ctx, cx, yBot - h - 22 * sc,
+    cubeScale <= 0.03 ? 'Buz Tamamen Eridi · Taşma Olmadı (Δh = 0)' : 'Buz (%91.7 Batık · ρ = 0.917 g/cm³)',
+    'rgba(15,23,42,0.88)', '#e0f2fe');
+}
+
+// --- STATION 4: Black Pepper & Finger Surface Tension Test ---
+function drawStation4(ctx, cx, benchY, sc) {
+  const d = state.s4;
+  const r = 92 * sc, h = 148 * sc, ry = 30 * sc;
+  const yBot = benchY - 4 * sc;
+  const liqH = 118 * sc;
+  const ySurf = yBot - liqH;
+
+  drawShadow25D(ctx, cx, benchY + 4 * sc, r * 1.15, 20 * sc, 0.25);
+  drawLiquidFront25D(ctx, { x: cx, yBottom: yBot, r, liqH, ry });
+
+  // Floating pepper particles on surface ellipse
+  if (d.peppered) {
+    const push = d.detergent ? d.detergentSpread : 0;
+    d.particles.forEach(p => {
+      const rr = (p.r * (1 - push * 0.22) + push * 0.72);
+      const clampR = Math.min(0.95, rr);
+      const px = cx + Math.cos(p.a) * (r - 8 * sc) * clampR;
+      const py = ySurf + Math.sin(p.a) * (ry - 4 * sc) * clampR;
+      ctx.fillStyle = '#292524';
+      ctx.beginPath();
+      ctx.arc(px, py, p.size * sc, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  // Animated Finger dipping down to test surface tension
+  const dip = d.fingerAnim > 0 ? Math.sin(d.fingerAnim * Math.PI) : 0;
+  const fingerTipY = (ySurf - 92 * sc) + dip * 92 * sc;
+  ctx.save();
+  const fg = ctx.createLinearGradient(cx - 14 * sc, 0, cx + 14 * sc, 0);
+  fg.addColorStop(0, '#f3c6a5');
+  fg.addColorStop(0.5, '#fde0c8');
+  fg.addColorStop(1, '#dca27e');
+  ctx.fillStyle = fg;
+  ctx.strokeStyle = 'rgba(120, 53, 15, 0.35)';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.roundRect(cx - 13 * sc, fingerTipY - 90 * sc, 26 * sc, 90 * sc, [6 * sc, 6 * sc, 13 * sc, 13 * sc]);
+  ctx.fill();
+  ctx.stroke();
+
+  // Fingernail + wet droplet if detergent broke film
+  ctx.fillStyle = '#fff1f2';
+  ctx.beginPath();
+  ctx.roundRect(cx - 7 * sc, fingerTipY - 22 * sc, 14 * sc, 15 * sc, 5 * sc);
+  ctx.fill();
+  if (d.fingerTested && d.fingerWet) {
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+    ctx.beginPath();
+    ctx.arc(cx, fingerTipY + 4 * sc, 4.5 * sc, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  drawGlassVesselFront25D(ctx, { x: cx, yBottom: yBot, r, h, ry, title: 'Yüzey Gerilimi' });
+
+  if (d.fingerTested) {
+    drawBadge25D(ctx, cx, ySurf - 115 * sc,
+      d.fingerWet ? 'Parmak Islandı (Yüzey Gerilimi Bozuldu)' : 'Parmak ISLANMADI (Film Korundu)',
+      d.fingerWet ? 'rgba(185,28,28,0.9)' : 'rgba(22,163,74,0.92)', '#ffffff');
+  }
+}
+
+// --- STATION 5: 5 Glasses (Salt, Sugar, Honey, Flour, Coffee) ---
+function drawStation5(ctx, xMin, xMax, benchY, sc, now) {
+  const d = state.s5;
+  const span = xMax - xMin;
+  const r = Math.min(44 * sc, (span / 5) * 0.36);
+  const h = 132 * sc;
+  const liqH = 102 * sc;
+  const yBot = benchY - 4 * sc;
+
+  d.items.forEach((it, idx) => {
+    const gx = xMin + span * ((idx + 0.5) / 5);
+    const selected = idx === d.selected;
+
+    drawShadow25D(ctx, gx, benchY + 3 * sc, r * 1.1, 12 * sc, selected ? 0.32 : 0.20);
+
+    // Selection halo ring
+    if (selected) {
+      ctx.strokeStyle = '#0e7490';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(gx, benchY + 2 * sc, r * 1.25, 13 * sc, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Water color shifts based on added spoons & solubility
+    const active = d.spoons > 0;
+    const liqCol = active ? it.liqCol : 'rgba(186, 230, 253, 0.52)';
+    drawLiquidFront25D(ctx, {
+      x: gx, yBottom: yBot, r, liqH, ry: r * 0.22,
+      colorBodyTop: liqCol, colorBodyBot: liqCol,
+      colorSurface: active && it.key === 'un' ? 'rgba(245,245,244,0.92)' : (active && it.key === 'kahve' ? 'rgba(120,53,15,0.85)' : 'rgba(224,242,254,0.72)')
+    });
+
+    // Sediment / crystals at bottom when solute added
+    if (active) {
+      if (it.key === 'un' || it.key === 'kahve' || (d.spoons >= 3 && (it.key === 'tuz' || it.key === 'seker'))) {
+        const sedCount = it.key === 'un' ? 22 : (it.key === 'kahve' ? 18 : 7);
+        ctx.fillStyle = it.col;
+        for (let p = 0; p < sedCount; p++) {
+          const sx = gx + (((p * 17) % 50) - 25) * (r / 42);
+          const sy = yBot - 6 * sc - (p % 4) * 4 * sc - (d.stirring ? Math.abs(Math.sin(d.stirPhase + p)) * 28 * sc : 0);
+          ctx.beginPath();
+          ctx.arc(sx, sy, (it.key === 'kahve' ? 2.4 : 2.1) * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      // Animated stirring spoon inside each glass
+      if (d.stirring) {
+        const sx = gx + Math.sin(d.stirPhase + idx) * (r * 0.48);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 3 * sc;
+        ctx.beginPath();
+        ctx.moveTo(sx, yBot - 14 * sc);
+        ctx.lineTo(gx + Math.cos(d.stirPhase) * 8 * sc, yBot - h - 28 * sc);
+        ctx.stroke();
+      }
+    }
+
+    drawGlassVesselFront25D(ctx, { x: gx, yBottom: yBot, r, h, ry: r * 0.22 });
+    drawBadge25D(ctx, gx, yBot + 22 * sc, `${idx + 1}. ${it.name}`, selected ? '#0e7490' : 'rgba(15,23,42,0.86)', '#ffffff');
+  });
+}
+
+// --- STATION 6: Two Metal Pots (Water vs Oil) + Live Temp-Time Chart ---
+function drawStation6(ctx, xMin, xMax, benchY, sc, now) {
+  const d = state.s6;
+  const t = getTempsAtMinute(d.min);
+  const heating = d.min > 0 && d.min <= 10;
+
+  const potsX = xMin + (xMax - xMin) * 0.28;
+  const waterX = potsX - 88 * sc;
+  const oilX = potsX + 88 * sc;
+  const potR = 54 * sc, potH = 92 * sc;
+  const burnerH = 26 * sc;
+  const potBot = benchY - burnerH - 4 * sc;
+
+  // Draw two identical burners + stainless pots (Water vs Oil)
+  [
+    { x: waterX, label: 'SU (c = 4.18)', temp: t.tw, liqTop: 'rgba(56,189,248,0.55)', liqBot: 'rgba(2,132,199,0.75)', thermoCol: '#0284c7' },
+    { x: oilX, label: 'SIVI YAĞ (c = 2.00)', temp: t.to, liqTop: 'rgba(250,204,21,0.72)', liqBot: 'rgba(217,119,6,0.86)', thermoCol: '#dc2626' }
+  ].forEach(p => {
+    drawShadow25D(ctx, p.x, benchY + 3 * sc, potR * 1.12, 13 * sc, 0.24);
+
+    // Electric hotplate / burner base
+    ctx.fillStyle = '#27272a';
+    ctx.beginPath();
+    ctx.roundRect(p.x - potR * 0.95, benchY - burnerH, potR * 1.9, burnerH, 5 * sc);
+    ctx.fill();
+    if (heating) {
+      const pulse = 0.65 + 0.35 * Math.sin(now * 0.01);
+      ctx.fillStyle = `rgba(239, 68, 68, ${pulse.toFixed(2)})`;
+      ctx.fillRect(p.x - potR * 0.72, benchY - burnerH, potR * 1.44, 5 * sc);
+    }
+
+    // Stainless steel metal pot exterior
+    const mg = ctx.createLinearGradient(p.x - potR, 0, p.x + potR, 0);
+    mg.addColorStop(0, '#64748b');
+    mg.addColorStop(0.35, '#e2e8f0');
+    mg.addColorStop(0.75, '#94a3b8');
+    mg.addColorStop(1, '#475569');
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.roundRect(p.x - potR, potBot - potH, potR * 2, potH, [4 * sc, 4 * sc, 10 * sc, 10 * sc]);
+    ctx.fill();
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Liquid visible in top ellipse of pot
+    ctx.fillStyle = p.liqTop;
+    ctx.beginPath();
+    ctx.ellipse(p.x, potBot - potH + 10 * sc, potR - 4 * sc, potR * 0.22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Thermometer dipped into pot
+    const tx = p.x + potR * 0.42;
+    const tBot = potBot - potH + 12 * sc;
+    const tH = 82 * sc;
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.roundRect(tx - 5 * sc, tBot - tH, 10 * sc, tH, 5 * sc);
+    ctx.fill();
+    ctx.stroke();
+    const fillFrac = Math.max(0.12, Math.min(0.95, (p.temp - 10) / 100));
+    ctx.fillStyle = p.thermoCol;
+    ctx.fillRect(tx - 2.2 * sc, tBot - fillFrac * (tH - 8 * sc), 4.4 * sc, fillFrac * (tH - 8 * sc));
+
+    drawBadge25D(ctx, p.x, potBot - potH - tH - 14 * sc, `${p.temp.toFixed(1)} °C`, p.thermoCol, '#ffffff');
+    drawBadge25D(ctx, p.x, benchY + 22 * sc, p.label, 'rgba(15,23,42,0.88)', '#ffffff');
+  });
+
+  // Live Temperature-Time Chart (Right Side of Stage)
+  const chX = potsX + 168 * sc;
+  const chW = Math.max(195, xMax - chX - 10);
+  if (chW >= 180) {
+    const chH = 195 * sc;
+    const chY = potBot - chH + 18 * sc;
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(chX, chY, chW, chH, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 11px Inter, sans-serif';
+    ctx.fillText('SICAKLIK - ZAMAN GRAFİĞİ (°C / dk)', chX + 14, chY + 20);
+
+    const gx = chX + 38, gy = chY + 34, gw = chW - 54, gh = chH - 64;
+    // Heating vs Cooling split at 10 min
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+    ctx.fillRect(gx, gy, gw * 0.5, gh);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.fillRect(gx + gw * 0.5, gy, gw * 0.5, gh);
+
+    const tToY = (temp) => gy + gh - ((temp - 15) / 90) * gh;
+    const mToX = (m) => gx + (m / 20) * gw;
+
+    // Reference Y labels
+    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    [20, 60, 100].forEach(tv => {
+      const yy = tToY(tv);
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.beginPath(); ctx.moveTo(gx, yy); ctx.lineTo(gx + gw, yy); ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(`${tv}°`, chX + 8, yy + 3);
+    });
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillText('Isıtma (0-10)', gx + 4, gy + gh + 14);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText('Soğuma (10-20)', gx + gw * 0.52, gy + gh + 14);
+
+    // Oil Curve
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    const steps = Math.max(1, Math.round(d.min * 4));
+    for (let i = 0; i <= steps; i++) {
+      const m = (i / steps) * d.min;
+      const val = getTempsAtMinute(m).to;
+      if (i === 0) ctx.moveTo(mToX(m), tToY(val));
+      else ctx.lineTo(mToX(m), tToY(val));
+    }
+    ctx.stroke();
+
+    // Water Curve
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const m = (i / steps) * d.min;
+      const val = getTempsAtMinute(m).tw;
+      if (i === 0) ctx.moveTo(mToX(m), tToY(val));
+      else ctx.lineTo(mToX(m), tToY(val));
+    }
+    ctx.stroke();
+
+    // Legend
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(gx + 6, gy + 6, 12, 3);
+    ctx.fillStyle = '#e2e8f0'; ctx.fillText('Su', gx + 22, gy + 10);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(gx + 52, gy + 6, 12, 3);
+    ctx.fillStyle = '#e2e8f0'; ctx.fillText('Sıvı Yağ', gx + 68, gy + 10);
+
+    ctx.restore();
+  }
+}
+
+// ============================================================================
+// NAVIGATION, HYPOTHESIS, EVALUATION TABLE & PROGRESS
+// ============================================================================
+function go(id) {
+  const ids = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  const i = ids.indexOf(id);
+  document.querySelectorAll('#steps button').forEach((b, j) => {
+    b.classList.toggle('active', b.dataset.t === id);
+    b.classList.toggle('done', j < i);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+window.go = go;
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => go(b.dataset.t));
+
+document.querySelectorAll('#stationTabs .stab').forEach(b => b.onclick = () => selectStation(Number(b.dataset.st)));
+document.querySelectorAll('#roDots .ro-dot').forEach(d => d.onclick = () => selectStation(Number(d.dataset.st)));
+document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => selectStation(Number(b.dataset.jump)));
+$('btnRecord').onclick = recordStationFinding;
+
+const hypState = {};
+document.querySelectorAll('.opt[data-h]').forEach(o => {
+  o.onclick = () => {
+    document.querySelectorAll(`.opt[data-h="${o.dataset.h}"]`).forEach(x => x.classList.toggle('sel', x === o));
+    hypState[o.dataset.h] = o.dataset.v;
+    const hEl = $('hyp');
+    let html = '';
+    if (hypState.h1) {
+      html += hypState.h1 === 'pol'
+        ? '✓ <b>H1 doğrulandı:</b> Polar yapı adezyon, kohezyon ve yüzey gerilimini doğurur.<br>'
+        : '✕ <b>H1:</b> Su molekülleri arasındaki kohezyon taşmayı bir süre önler.<br>';
+    }
+    if (hypState.h2) {
+      html += hypState.h2 === 'iceheat'
+        ? '✓ <b>H2 doğrulandı:</b> Buz batan hacmi kadar su bırakır; suyun yüksek öz ısısı sıcaklık değişimini yavaşlatır.'
+        : '✕ <b>H2:</b> Deneylerde buzun taşma yapmadığını ve suyun yağdan yavaş ısındığını gözlemleyeceksin.';
+    }
+    hEl.style.display = html ? 'block' : 'none';
+    hEl.innerHTML = html;
+  };
+});
+
+$('btnCheckEval').onclick = () => {
+  let ok = 0;
+  const rows = document.querySelectorAll('#evalForm .eval-row');
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const res = row.querySelector('.eval-res');
+    if (sel.value === sel.dataset.ans) {
+      ok++;
+      res.style.color = '#16a34a';
+      res.textContent = '✓ Doğru eşleştirme';
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✕ İlgili deney istasyonunu tekrar kontrol et';
+    }
+  });
+  const fb = $('evalFeedback');
+  fb.style.display = 'block';
+  fb.innerHTML = ok === rows.length
+    ? '✓ Tebrikler! Sayfa 49 tablosundaki 6 özelliğin tamamını doğru belirledin.'
+    : `${ok} / ${rows.length} eşleştirme doğru. Eksik satırları inceleyip tekrar dene.`;
+};
+
+$('btnSaveFinal').onclick = () => {
+  const txt = $('finalNote').value.trim();
+  const msg = $('finalMsg');
+  if (txt.length < 18) {
+    msg.style.display = 'block';
+    msg.innerHTML = 'Lütfen günlük yaşam veya canlı vücudundan en az 1-2 cümlelik örnek yazınız.';
+    return;
+  }
+  const doneCount = Math.max(Object.keys(state.saved).length, 6);
+  localStorage.setItem('ml_prog_su', JSON.stringify({ done: doneCount, samples: Object.keys(state.saved).length }));
+  msg.style.display = 'block';
+  msg.innerHTML = '✓ <b>9. Sınıf Biyoloji — Suyun Özelliklerini Belirleme (6 Deney)</b> raporu tamamlandı ve ilerlemen kaydedildi!';
+};
+
+selectStation(1);
+</script>
+<script type="module" src="./rehber.js"></script>
+</body>
+</html>
