@@ -15,7 +15,6 @@
     rel="stylesheet">
   <style>
     :root {
-      /* Palette: Precision Optical Slate & Laboratory Silica (DESIGN.md) */
       --bg-light: #f6f8fb;
       --bg-surface: #ffffff;
       --bg-subtle: #eef2f7;
@@ -34,8 +33,6 @@
 
       --turq: #0891b2;
       --turq-bright: #22d3ee;
-      --crimson: #e11d48;
-      --gold: #d97706;
       --phys: #2563eb;
       --chem: #d97706;
       --bio: #059669;
@@ -54,7 +51,6 @@
       color-scheme: light;
     }
 
-    /* Browser surfaces themed (impeccable/craft-floor.md) */
     ::selection {
       background: #0891b2;
       color: #ffffff;
@@ -90,6 +86,9 @@
       color: var(--ink);
       font-size: 16px;
       line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -104,14 +103,15 @@
     }
 
     .wrap {
-      max-width: 1280px;
+      max-width: 1240px;
+      width: 100%;
       margin: 0 auto;
-      padding: 0 36px;
+      padding: 0 32px;
     }
 
-    /* ---------------- NAV (Clean, equal edges, no clutter) ---------------- */
+    /* ---------------- HEADER & 3-STEP FLOW BAR ---------------- */
     header.site-nav {
-      background: rgba(10, 15, 26, 0.92);
+      background: rgba(10, 15, 26, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -121,34 +121,35 @@
     }
 
     .nav-inner {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 36px;
+      padding: 0 32px;
       height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       text-decoration: none;
       color: #ffffff;
+      flex-shrink: 0;
     }
 
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: block;
     }
 
     .brand-name {
       font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -158,39 +159,87 @@
       color: #38bdf8;
     }
 
-    .nav-links {
-      display: flex;
+    .flow-steps {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 5px;
+      border-radius: 999px;
     }
 
-    .nav-links a {
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .flow-step .step-idx {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.1);
       color: #cbd5e1;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: color 0.18s ease, background 0.18s ease;
     }
 
-    .nav-links a:hover {
+    .flow-step.active {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--turq-bright);
+    }
+
+    .flow-step.active .step-idx {
+      background: var(--turq-bright);
+      color: #06121b;
+    }
+
+    .flow-step.done {
+      color: #e2e8f0;
+    }
+
+    .flow-step.done .step-idx {
+      background: #10b981;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .flow-step:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .flow-sep {
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
     }
 
     .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12.5px;
+      font-weight: 600;
       color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 7px 14px;
       border-radius: 999px;
-      font-variant-numeric: tabular-nums;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-status .pulse {
@@ -198,353 +247,630 @@
       height: 8px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
     }
 
-    /* ---------------- HERO: Live Interactive App-Frame (taste-skill + frontend-design) ---------------- */
-    section.hero-stage {
-      background:
-        radial-gradient(900px 480px at 72% 38%, rgba(8, 145, 178, 0.18), transparent 65%),
-        radial-gradient(650px 420px at 20% 80%, rgba(225, 29, 72, 0.10), transparent 65%),
-        var(--bg-dark);
-      color: var(--ink-on-dark);
-      padding: 56px 0 68px;
-      border-bottom: 1px solid var(--line-dark);
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.02fr 1.28fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    /* No eyebrow/kicker above H1 (impeccable craft-floor ban) */
-    .hero-copy h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(34px, 4vw, 50px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      color: #ffffff;
-      margin-bottom: 20px;
-      text-wrap: balance;
-    }
-
-    .hero-copy p {
-      font-size: 17px;
-      line-height: 1.62;
-      color: var(--ink-on-dark-muted);
-      max-width: 56ch;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: #0891b2;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 13px 22px;
-      border-radius: 10px;
-      border: 1px solid #22d3ee;
-      box-shadow: 0 10px 24px -8px rgba(8, 145, 178, 0.55);
-      transition: transform 0.18s var(--ease-out), background 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      background: #06b6d4;
-      transform: translateY(-2px);
-    }
-
-    .btn-primary:active {
-      transform: translateY(1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #f1f5f9;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 13px 22px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s var(--ease-out), background 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateY(-2px);
-    }
-
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .fact-item strong {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 3px;
-    }
-
-    .fact-item span {
-      font-size: 13px;
-      color: var(--ink-on-dark-muted);
-      line-height: 1.4;
-      display: block;
-    }
-
-    /* Live Interactive App-Frame in Hero */
-    .app-frame {
-      background: var(--bg-dark-elevated);
-      border: 1px solid #28364f;
-      border-radius: 18px;
-      box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
+    /* ---------------- VIEW CONTAINER & ANIMATION ---------------- */
+    main.portal-main {
+      flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .app-frame-bar {
-      height: 46px;
-      padding: 0 16px;
-      background: #0d1420;
-      border-bottom: 1px solid #1e293b;
+    .view-panel {
+      display: none;
+      flex: 1;
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+      animation: viewIn 0.34s var(--ease-out);
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------------- STEP 1: GRADE SELECTION (DARK OPTICAL STAGE) ---------------- */
+    #view-grade {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      background-image:
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(8, 145, 178, 0.16), transparent 68%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: auto, 48px 48px, 48px 48px;
+      padding: 52px 0 64px;
+      justify-content: center;
+    }
+
+    .grade-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .grade-head h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .grade-head p {
+      font-size: 16.5px;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.6;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grade-card {
+      position: relative;
+      text-align: left;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 28px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.24s var(--ease-out), border-color 0.2s, box-shadow 0.24s var(--ease-out);
+      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.7);
+    }
+
+    .grade-card.is-ready:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow: 0 28px 56px -18px rgba(8, 145, 178, 0.28);
+    }
+
+    .grade-card.is-soon {
+      background: rgba(21, 31, 48, 0.55);
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.22);
+      cursor: default;
+      opacity: 0.76;
+    }
+
+    .grade-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .app-tabs {
-      display: flex;
-      gap: 6px;
+    .grade-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffffff;
     }
 
-    .app-tab {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #94a3b8;
+    .grade-badge {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 11px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.18s ease;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--turq-bright);
+      border: 1px solid rgba(34, 211, 238, 0.32);
     }
 
-    .app-tab:hover {
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.05);
+    .grade-card.is-soon .grade-badge {
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      border-color: rgba(148, 163, 184, 0.25);
     }
 
-    .app-tab.active {
-      background: #1e293b;
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.35);
+    .grade-desc {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
     }
 
-    .app-readout {
+    .grade-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gchip {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      color: #cbd5e1;
-      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(10, 15, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
     }
 
-    .app-canvas-wrap {
-      position: relative;
-      height: 330px;
-      background: #070b12;
-    }
-
-    #heroCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
-
-    .app-frame-foot {
-      padding: 11px 16px;
-      background: #0d1420;
-      border-top: 1px solid #1e293b;
+    .grade-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 12.5px;
+    }
+
+    .grade-prog {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
       color: #94a3b8;
     }
 
-    .app-frame-foot a {
-      color: #38bdf8;
-      font-weight: 700;
-      text-decoration: none;
+    .grade-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--turq-bright);
     }
 
-    .app-frame-foot a:hover {
+    /* ---------------- SHARED SUB-VIEW TOP BAR (STEPS 2 & 3) ---------------- */
+    .sub-stage {
+      background: var(--bg-light);
+      padding: 36px 0 64px;
+    }
+
+    .sub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line-light);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: all 0.18s var(--ease-out);
+    }
+
+    .back-btn:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .crumb button {
+      border: 0;
+      background: transparent;
+      color: var(--turq);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .crumb button:hover {
       text-decoration: underline;
     }
 
-    /* ---------------- FILTER & SECTION CONTROLS ---------------- */
-    .catalog-section {
-      padding: 56px 0 80px;
+    .crumb strong {
+      color: var(--ink);
+      font-weight: 800;
     }
 
-    .catalog-head {
+    .sub-title-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: 20px;
       flex-wrap: wrap;
+      margin-bottom: 28px;
     }
 
-    .catalog-head h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(24px, 2.6vw, 32px);
+    .sub-title-row h2 {
+      font-size: clamp(26px, 3.2vw, 38px);
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 6px;
+      line-height: 1.15;
     }
 
-    .catalog-head p {
-      font-size: 15px;
+    .sub-title-row p {
       color: var(--ink-body);
-      max-width: 62ch;
+      font-size: 15.5px;
+      margin-top: 6px;
     }
 
-    .filter-rail {
+    /* ---------------- STEP 2: SUBJECT SELECTION ---------------- */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .subj-card {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--line-light);
+      border-radius: 20px;
+      padding: 28px;
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14);
+      transition: transform 0.24s var(--ease-out), border-color 0.2s, box-shadow 0.24s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subj-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--subj-accent, var(--turq));
+    }
+
+    .subj-card.phys { --subj-accent: var(--phys); }
+    .subj-card.chem { --subj-accent: var(--chem); }
+    .subj-card.bio  { --subj-accent: var(--bio); }
+
+    .subj-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--subj-accent);
+      box-shadow: 0 22px 44px -18px rgba(15, 23, 42, 0.2);
+    }
+
+    .subj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subj-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
       background: var(--bg-subtle);
-      padding: 5px;
-      border-radius: 12px;
+      color: var(--subj-accent);
       border: 1px solid var(--line-light);
     }
 
-    .fbtn {
+    .subj-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .subj-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .subj-topics {
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .subj-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--line-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .subj-prog {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .subj-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--subj-accent);
+    }
+
+    .all-subj-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line-light);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .btn-ghost-dark:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* ---------------- STEP 3: EXPERIMENTS LIST & QUICK SWITCHERS ---------------- */
+    .exp-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-rail {
+      display: inline-flex;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid var(--line-light);
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .pbtn {
       border: 0;
       background: transparent;
-      color: var(--ink-body);
-      padding: 8px 14px;
+      color: var(--ink-muted);
+      padding: 7px 13px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: background 0.18s ease, color 0.18s ease;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
-    .fbtn:hover {
+    .pbtn:hover {
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.65);
+      background: var(--bg-subtle);
     }
 
-    .fbtn.on {
-      background: var(--ink);
+    .pbtn.on {
+      background: #0f172a;
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
 
-    .fbtn .cnt {
+    .pbtn .cnt {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
-    /* ---------------- 11. SINIF SİMÜLASYON VİTRİNİ (Dark Optical Band) ---------------- */
-    .sim-showcase {
-      background: var(--bg-dark);
-      color: var(--ink-on-dark);
-      border-radius: 22px;
-      padding: 32px;
-      margin-bottom: 42px;
-      border: 1px solid var(--line-dark);
-      box-shadow: 0 24px 48px -18px rgba(10, 15, 26, 0.35);
-    }
-
-    .band-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line-dark);
-      flex-wrap: wrap;
-    }
-
-    .band-header h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
+    .grade-switch-btn {
+      border: 1px solid var(--line-light);
+      background: #ffffff;
+      color: var(--turq);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .grade-switch-btn:hover {
+      background: var(--turq);
       color: #ffffff;
+      border-color: var(--turq);
     }
 
-    .band-header span {
-      font-size: 13.5px;
-      color: var(--ink-on-dark-muted);
-    }
-
-    .sim-grid {
+    /* 9th-Grade Benchtop Cards */
+    .bench-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .sim-item {
-      background: var(--bg-dark-card);
-      border: 1px solid #26344d;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+    .bench-row {
+      display: grid;
+      grid-template-columns: 156px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--line-light);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.24s var(--ease-out), border-color 0.2s ease, box-shadow 0.24s ease;
+      box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14);
+      transition: transform 0.24s var(--ease-out), border-color 0.2s, box-shadow 0.24s var(--ease-out);
+    }
+
+    .bench-row:hover {
+      transform: translateY(-3px);
+      border-color: #94a3b8;
+      box-shadow: 0 22px 42px -18px rgba(15, 23, 42, 0.2);
+    }
+
+    .bench-visual {
+      height: 136px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      border: 1px solid #e2e8f0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .bench-body {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .bench-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .b-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .b-tag.phys { background: var(--phys); }
+    .b-tag.chem { background: var(--chem); }
+    .b-tag.bio  { background: var(--bio); }
+
+    .b-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .bench-body h4 {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .bench-body p {
+      font-size: 13.8px;
+      color: var(--ink-body);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .bench-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .prog {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-body);
+    }
+
+    .prog.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .bench-cta {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--turq);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 11th-Grade Dark Optical Simulation Cards */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .sim-grid.single-col {
+      grid-template-columns: minmax(0, 480px);
+    }
+
+    .sim-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--ink-on-dark);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 44px -20px rgba(10, 15, 26, 0.55);
+      transition: transform 0.24s var(--ease-out), border-color 0.2s, box-shadow 0.24s var(--ease-out);
     }
 
     .sim-item:hover {
-      transform: translateY(-3px);
-      border-color: #38bdf8;
-      box-shadow: 0 18px 36px -14px rgba(8, 145, 178, 0.32);
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 28px 54px -20px rgba(8, 145, 178, 0.35);
     }
 
     .sim-viewport {
-      height: 190px;
-      background: #080d16;
       position: relative;
-      border-bottom: 1px solid #233047;
+      height: 186px;
+      background: #070b12;
+      border-bottom: 1px solid var(--line-dark);
       overflow: hidden;
     }
 
@@ -570,7 +896,7 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #38bdf8;
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
@@ -591,7 +917,7 @@
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #cbd5e1;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -614,193 +940,45 @@
 
     .sim-content p {
       font-size: 13.8px;
-      color: #94a3b8;
-      line-height: 1.58;
-      margin-bottom: 18px;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
       flex: 1;
     }
 
-    .sim-Telemetry {
+    .sim-telemetry {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      color: #cbd5e1;
-      padding: 10px 12px;
-      background: rgba(10, 15, 26, 0.65);
-      border-radius: 10px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #38bdf8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(10, 15, 26, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      margin-bottom: 14px;
     }
 
     .sim-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .prog {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #94a3b8;
-      font-variant-numeric: tabular-nums;
+    .sim-item .prog {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
     }
 
-    .prog.done {
+    .sim-item .prog.done {
+      background: rgba(16, 185, 129, 0.22);
       color: #34d399;
-      font-weight: 700;
     }
 
     .action-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    /* ---------------- 9. SINIF DENEY TEZGAHI (2x2 Architectural Workbench Grid) ---------------- */
-    .bench-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .bench-header h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .bench-header span {
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .bench-row {
-      background: var(--bg-surface);
-      border: 1px solid var(--line-light);
-      border-radius: 18px;
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 22px;
-      align-items: center;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.07);
-      transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.22s ease;
-    }
-
-    .bench-row:hover {
-      transform: translateY(-2px);
-      border-color: var(--turq);
-      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.13);
-    }
-
-    .bench-visual {
-      height: 152px;
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bench-visual svg {
-      transition: transform 0.35s var(--ease-out);
-    }
-
-    .bench-row:hover .bench-visual svg {
-      transform: scale(1.06);
-    }
-
-    .bench-body {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .bench-tags {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .b-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .b-tag.phys {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .b-tag.chem {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .b-tag.bio {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .b-unit {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .bench-body h4 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .bench-body p {
-      font-size: 13.8px;
-      color: var(--ink-body);
-      line-height: 1.55;
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .bench-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-light);
-    }
-
-    .bench-cta {
       font-size: 13px;
       font-weight: 800;
-      color: var(--turq);
+      color: var(--turq-bright);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -811,42 +989,41 @@
       background: var(--bg-dark);
       color: var(--ink-on-dark-muted);
       border-top: 1px solid var(--line-dark);
-      padding: 36px 0;
-      font-size: 13.5px;
+      padding: 24px 0;
+      font-size: 13px;
     }
 
     .foot-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    /* ---------------- TABLET & PHONE OPTIMIZATION ---------------- */
-    @media (max-width: 1080px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .sim-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .bench-grid {
-        grid-template-columns: 1fr;
-      }
+    /* ---------------- RESPONSIVE (TABLET & PHONE) ---------------- */
+    @media (max-width: 980px) {
       .wrap,
       .nav-inner {
         padding: 0 20px;
       }
-      .nav-links {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+      .bench-grid {
+        grid-template-columns: 1fr;
+      }
+      .sim-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flow-steps {
         display: none;
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 720px) {
       .nav-inner {
-        height: 58px;
+        height: 60px;
         padding: 0 14px;
       }
       .brand img {
@@ -860,113 +1037,31 @@
         font-size: 11px;
         padding: 5px 10px;
       }
-      .hero-stage {
+      #view-grade {
         padding: 32px 0 44px;
       }
-      .hero-copy h1 {
-        font-size: clamp(26px, 7vw, 36px);
-        line-height: 1.12;
-        margin-bottom: 14px;
-      }
-      .hero-copy p {
-        font-size: 15px;
-        margin-bottom: 22px;
-      }
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-      .btn-primary,
-      .btn-secondary {
-        justify-content: center;
-        width: 100%;
-        padding: 14px 18px;
-      }
-      .hero-facts {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 28px;
-        padding-top: 20px;
-      }
-      .fact-item strong {
-        font-size: 18px;
-      }
-      .fact-item span {
-        font-size: 11.5px;
-      }
-      .app-frame-bar {
-        padding: 10px 12px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-      .app-tabs {
-        display: flex;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .app-tabs::-webkit-scrollbar {
-        display: none;
-      }
-      .app-tab {
-        flex: 1;
-        text-align: center;
-        white-space: nowrap;
-        padding: 7px 10px;
-        font-size: 11.5px;
-      }
-      .app-readout {
-        text-align: center;
-        font-size: 11px;
-      }
-      .app-canvas-wrap {
-        height: 250px;
-      }
-      .app-frame-foot {
-        padding: 10px 14px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-      .catalog-section {
-        padding: 40px 0 56px;
-      }
-      .catalog-head {
-        margin-bottom: 24px;
-        gap: 14px;
-      }
-      .filter-rail {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 5px;
-      }
-      .filter-rail::-webkit-scrollbar {
-        display: none;
-      }
-      .fbtn {
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 8px 13px;
-      }
-      .sim-showcase {
-        padding: 20px 16px;
-        border-radius: 18px;
-        margin-bottom: 36px;
-      }
-      .band-header,
-      .bench-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-      .sim-grid {
+      .grade-grid,
+      .sim-grid,
+      .sim-grid.single-col {
         grid-template-columns: 1fr;
-        gap: 16px;
+      }
+      .grade-card {
+        padding: 22px;
+      }
+      .sub-stage {
+        padding: 24px 0 44px;
+      }
+      .exp-controls {
+        width: 100%;
+      }
+      .pill-rail {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .pill-rail::-webkit-scrollbar {
+        display: none;
       }
       .bench-row {
         grid-template-columns: 1fr;
@@ -974,22 +1069,7 @@
         gap: 14px;
       }
       .bench-visual {
-        height: 115px;
-      }
-      .foot-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-    }
-
-    @media (max-width: 460px) {
-      .hero-facts {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .wrap {
-        padding: 0 14px;
+        height: 112px;
       }
     }
 
@@ -1005,475 +1085,188 @@
 </head>
 
 <body>
-  <!-- TOP NAVIGATION -->
   <header class="site-nav">
     <div class="nav-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#" id="brandHome">
         <img src="/logo.svg" alt="MaarifLab Logosu">
         <span class="brand-name">MAARİF<span>LAB</span></span>
       </a>
-      <nav class="nav-links" aria-label="Bölümler">
-        <a href="#simulasyonlar">11. Sınıf Simülasyonlar</a>
-        <a href="#deneyler">9. Sınıf Deneyler</a>
-        <a href="deneyler/egik-atis.html">Balistik Sahne</a>
-        <a href="deneyler/modern-atom-gazlar.html">Kuantum & Gazlar</a>
-        <a href="deneyler/sinir-impuls.html">Nöron Fizyolojisi</a>
+
+      <nav class="flow-steps" aria-label="Gezinme Adımları">
+        <button class="flow-step active" id="navStep1" type="button">
+          <span class="step-idx">1</span>
+          <span>Sınıf</span>
+        </button>
+        <span class="flow-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <button class="flow-step" id="navStep2" type="button" disabled>
+          <span class="step-idx">2</span>
+          <span id="navStep2Lbl">Ders</span>
+        </button>
+        <span class="flow-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+        <button class="flow-step" id="navStep3" type="button" disabled>
+          <span class="step-idx">3</span>
+          <span id="navStep3Lbl">Deneyler</span>
+        </button>
       </nav>
-      <div class="nav-status">
+
+      <div class="nav-status tabular">
         <span class="pulse"></span>
         <span id="totProg">Tamamlanan: 0 / 52 görev</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO: Live Interactive 2.5D Science Stage right inside the first screen -->
-    <section class="hero-stage" data-enter>
+  <main class="portal-main">
+    <!-- ==================== ADIM 1: SINIF SEÇİMİ ==================== -->
+    <section class="view-panel active" id="view-grade" aria-labelledby="gradeHeading">
       <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1>Fizik, kimya ve biyolojiyi formülden çıkarıp canlı sahnede gözlemleyin.</h1>
-            <p>
-              Türkiye Yüzyılı Maarif Modeli için geliştirilen MaarifLab; 9. sınıf laboratuvar tezgâhı deneylerini ve
-              11. sınıf gözlem simülasyonlarını spiralli ölçüm defteri ve dijital yönerge tabletiyle tek ekranda çalıştırır.
-            </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="deneyler/egik-atis.html">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                11. Sınıf Simülasyonla Başla
-              </a>
-              <a class="btn-secondary" href="deneyler/kaldirma-kuvveti.html">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
-                9. Sınıf Deney Masasını Aç
-              </a>
+        <div class="grade-head">
+          <h1 id="gradeHeading">Sınıfını seç, laboratuvara başla.</h1>
+          <p>Önce sınıf düzeyini, ardından ders branşını seçerek Türkiye Yüzyılı Maarif Modeli deney düzeneklerine ve gözlem simülasyonlarına doğrudan ulaş.</p>
+        </div>
+
+        <div class="grade-grid">
+          <button class="grade-card is-ready" type="button" data-grade="g9">
+            <div class="grade-top">
+              <span class="grade-num">9. Sınıf</span>
+              <span class="grade-badge tabular">9 Deney</span>
             </div>
-            <div class="hero-facts">
-              <div class="fact-item">
-                <strong>12 Modül</strong>
-                <span>9. ve 11. sınıf Fizik, Kimya, Biyoloji müfredatı</span>
-              </div>
-              <div class="fact-item">
-                <strong>60–120 FPS</strong>
-                <span>Sıfır gecikmeli 2.5B derinlikli fizik ve kuantum motoru</span>
-              </div>
-              <div class="fact-item">
-                <strong>5 Adım</strong>
-                <span>Bağlam, Hipotez, Gözlem, Analiz ve Mühendislik Transferi</span>
-              </div>
+            <p class="grade-desc">MEB 9. sınıf ders kitabı uygulamalı laboratuvar deneyleri, spiralli ölçüm defteri ve 5 adımlı dijital rehber tableti.</p>
+            <div class="grade-chips tabular">
+              <span class="gchip">Biyoloji: 6</span>
+              <span class="gchip">Fizik: 2</span>
+              <span class="gchip">Kimya: 1</span>
+            </div>
+            <div class="grade-foot">
+              <span class="grade-prog tabular" id="prog-g9">0 / 41 görev tamamlandı</span>
+              <span class="grade-cta">
+                9. Sınıfı Seç
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button class="grade-card is-ready" type="button" data-grade="g11">
+            <div class="grade-top">
+              <span class="grade-num">11. Sınıf</span>
+              <span class="grade-badge tabular">3 Simülasyon</span>
+            </div>
+            <p class="grade-desc">Doğrudan gözlemlenemeyen balistik yörünge, kuantum orbitalleri/gazlar ve nöron aksiyon potansiyeli gözlem simülasyonları.</p>
+            <div class="grade-chips tabular">
+              <span class="gchip">Fizik: 1</span>
+              <span class="gchip">Kimya: 1</span>
+              <span class="gchip">Biyoloji: 1</span>
+            </div>
+            <div class="grade-foot">
+              <span class="grade-prog tabular" id="prog-g11">0 / 11 görev tamamlandı</span>
+              <span class="grade-cta">
+                11. Sınıfı Seç
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <div class="grade-card is-soon" aria-disabled="true">
+            <div class="grade-top">
+              <span class="grade-num">10. Sınıf</span>
+              <span class="grade-badge">Çok Yakında</span>
+            </div>
+            <p class="grade-desc">10. sınıf Fizik, Kimya ve Biyoloji deney ve simülasyonları Maarif Modeli müfredatına göre hazırlanıyor.</p>
+            <div class="grade-chips">
+              <span class="gchip">Elektrik &amp; Optik</span>
+              <span class="gchip">Mol &amp; Karışımlar</span>
+              <span class="gchip">Hücre Bölünmesi</span>
+            </div>
+            <div class="grade-foot">
+              <span class="grade-prog">Geliştirme aşamasında</span>
             </div>
           </div>
 
-          <!-- LIVE INTERACTIVE PREVIEW STAGE -->
-          <div class="app-frame">
-            <div class="app-frame-bar">
-              <div class="app-tabs" role="tablist" aria-label="Canlı Önizleme Modu">
-                <button class="app-tab active" data-mode="ballistic" role="tab">Fizik: Eğik Atış</button>
-                <button class="app-tab" data-mode="quantum" role="tab">Kimya: 2p Orbitali</button>
-                <button class="app-tab" data-mode="neuron" role="tab">Biyoloji: Aksiyon Potansiyeli</button>
-              </div>
-              <div class="app-readout" id="heroReadout">v₀ = 32 m/s · θ = 45° · g = 9.8 m/s²</div>
+          <div class="grade-card is-soon" aria-disabled="true">
+            <div class="grade-top">
+              <span class="grade-num">12. Sınıf</span>
+              <span class="grade-badge">Çok Yakında</span>
             </div>
-            <div class="app-canvas-wrap">
-              <canvas id="heroCanvas" aria-label="Canlı etkileşimli fen simülasyonu önizlemesi"></canvas>
+            <p class="grade-desc">12. sınıf Fizik, Kimya ve Biyoloji deney ve simülasyonları Maarif Modeli müfredatına göre hazırlanıyor.</p>
+            <div class="grade-chips">
+              <span class="gchip">Çembersel &amp; Dalga</span>
+              <span class="gchip">Elektrokimya</span>
+              <span class="gchip">Genden Proteine</span>
             </div>
-            <div class="app-frame-foot">
-              <span id="heroHint">Sahneye tıklayarak yeni bir yörünge veya uyarı tetikleyebilirsiniz.</span>
-              <a id="heroDirectLink" href="deneyler/egik-atis.html">Tam Ekran Simülasyonu Aç</a>
+            <div class="grade-foot">
+              <span class="grade-prog">Geliştirme aşamasında</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CATALOG SECTION -->
-    <section class="catalog-section" id="katalog">
+    <!-- ==================== ADIM 2: DERS SEÇİMİ ==================== -->
+    <section class="view-panel sub-stage" id="view-subject" aria-labelledby="subjHeading">
       <div class="wrap">
-        <div class="catalog-head">
+        <div class="sub-topbar">
+          <button class="back-btn" id="btnBackToGrade" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Sınıf Seçimine Dön
+          </button>
+          <div class="crumb">
+            <button type="button" id="crumbGrade1">Sınıf Seçimi</button>
+            <span aria-hidden="true">›</span>
+            <strong id="crumbGradeLbl">9. Sınıf</strong>
+          </div>
+        </div>
+
+        <div class="sub-title-row">
           <div>
-            <h2>Deney Düzeneği ve Gözlem Simülasyonları</h2>
-            <p>Sınıf düzeyine veya ders branşına göre filtreleyerek doğrudan laboratuvar sahnesine geçin.</p>
-          </div>
-          <div class="filter-rail" id="filters" role="group" aria-label="Modül filtreleri">
-            <button class="fbtn on" data-f="all">Tümü <span class="cnt">12</span></button>
-            <button class="fbtn" data-f="g11">11. Sınıf Simülasyon <span class="cnt">3</span></button>
-            <button class="fbtn" data-f="g9">9. Sınıf Deney <span class="cnt">9</span></button>
-            <button class="fbtn" data-f="phys">Fizik <span class="cnt">3</span></button>
-            <button class="fbtn" data-f="chem">Kimya <span class="cnt">2</span></button>
-            <button class="fbtn" data-f="bio">Biyoloji <span class="cnt">7</span></button>
+            <h2 id="subjHeading">9. Sınıf — Dersini Seç</h2>
+            <p id="subjSub">İncelemek istediğin ders branşını seçerek ilgili deney masalarını veya gözlem simülasyonlarını listele.</p>
           </div>
         </div>
 
-        <!-- 11. SINIF OBSERVATION SIMULATIONS (DARK OPTICAL SHOWCASE) -->
-        <div class="sim-showcase" id="simulasyonlar">
-          <div class="band-header">
-            <h3>11. Sınıf Gözlem Simülasyonları (1. Ünite)</h3>
-            <span>Doğrudan gözlemlenemeyen balistik, kuantum ve elektrofizyoloji süreçlerinin canlı modelleri</span>
-          </div>
+        <div class="subject-grid" id="subjectGrid"></div>
 
-          <div class="sim-grid">
-            <!-- 11th Physics -->
-            <a class="sim-item mod-card" data-s="phys" data-g="g11" href="deneyler/egik-atis.html">
-              <div class="sim-viewport">
-                <canvas class="mini-sim" data-sim="egik"></canvas>
-                <div class="sim-pill-bar">
-                  <span class="subj-chip">FİZİK</span>
-                  <span class="unit-chip">11. Sınıf · 1. Ünite</span>
-                </div>
-              </div>
-              <div class="sim-content">
-                <h4>İki Boyutta Hareket: Eğik Atış ve Balistik</h4>
-                <p>Dünya, Mars ve Ay çekiminde ilk hız (v₀) ve atış açısını (θ) değiştirerek yatay (vₓ) ve düşey (vᵧ) hız bileşenlerini, stroboskopik konum izlerini ve tümler açıların (30° ve 60°) menzil eşitliğini inceleyin.</p>
-                <div class="sim-Telemetry">X_max = v₀²·sin(2θ) / g &nbsp;|&nbsp; h_max = v₀²·sin²θ / 2g</div>
-                <div class="sim-foot">
-                  <span class="prog" id="pr-egik">0 / 3 görev</span>
-                  <span class="action-label">
-                    Simülasyonu Başlat
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
+        <div class="all-subj-wrap">
+          <button class="btn-ghost-dark" id="btnViewAllGrade" type="button">
+            <span>Bu sınıftaki tüm modülleri gör</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
 
-            <!-- 11th Chemistry -->
-            <a class="sim-item mod-card" data-s="chem" data-g="g11" href="deneyler/modern-atom-gazlar.html">
-              <div class="sim-viewport">
-                <canvas class="mini-sim" data-sim="atomgaz"></canvas>
-                <div class="sim-pill-bar">
-                  <span class="subj-chip chem">KİMYA</span>
-                  <span class="unit-chip">11. Sınıf · 1–2. Ünite</span>
-                </div>
-              </div>
-              <div class="sim-content">
-                <h4>Kuantum Orbitalleri (s, p, d) ve Kinetik Gazlar</h4>
-                <p>Kuantum sayıları (n, ℓ, mℓ) ile 1s, 2s, 2p ve 3d elektron bulutu olasılık yoğunluğunu (|Ψ|²) 3 boyutlu döndürerek inceleyin; hareketli gaz pistonunda P·V = n·R·T çarpışmalarını gözlemleyin.</p>
-                <div class="sim-Telemetry">|Ψ(r,θ,φ)|² Elektron Bulutu &nbsp;|&nbsp; P·V = n·R·T</div>
-                <div class="sim-foot">
-                  <span class="prog" id="pr-atomgaz">0 / 3 görev</span>
-                  <span class="action-label">
-                    Simülasyonu Başlat
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 11th Biology -->
-            <a class="sim-item mod-card" data-s="bio" data-g="g11" href="deneyler/sinir-impuls.html">
-              <div class="sim-viewport">
-                <canvas class="mini-sim" data-sim="sinir"></canvas>
-                <div class="sim-pill-bar">
-                  <span class="subj-chip bio">BİYOLOJİ</span>
-                  <span class="unit-chip">11. Sınıf · 1. Ünite</span>
-                </div>
-              </div>
-              <div class="sim-content">
-                <h4>Sinir Sistemi: İmpuls İletimi ve Aksiyon Potansiyeli</h4>
-                <p>Miyelinli (Ranvier boğumlarında atlamalı iletim) ve miyelinsiz nöronda eşik altı ve eşik üstü uyarıları test edin; Na⁺/K⁺ kanallarını, osiloskopta -70 mV → +40 mV eğrisini ve sinapsı gözlemleyin.</p>
-                <div class="sim-Telemetry">Dinlenme: -70 mV &nbsp;|&nbsp; Eşik: -55 mV &nbsp;|&nbsp; Zirve: +40 mV</div>
-                <div class="sim-foot">
-                  <span class="prog" id="pr-sinir">0 / 5 görev</span>
-                  <span class="action-label">
-                    Simülasyonu Başlat
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
+    <!-- ==================== ADIM 3: DENEYLER / SİMÜLASYONLAR ==================== -->
+    <section class="view-panel sub-stage" id="view-experiments" aria-labelledby="expHeading">
+      <div class="wrap">
+        <div class="sub-topbar">
+          <button class="back-btn" id="btnBackToSubject" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Ders Seçimine Dön
+          </button>
+          <div class="crumb">
+            <button type="button" id="crumbExpRoot">Sınıf Seçimi</button>
+            <span aria-hidden="true">›</span>
+            <button type="button" id="crumbExpGrade">9. Sınıf</button>
+            <span aria-hidden="true">›</span>
+            <strong id="crumbExpSubj">Biyoloji</strong>
           </div>
         </div>
 
-        <!-- 9. SINIF BENCHTOP LAB EXPERIMENTS -->
-        <div id="deneyler">
-          <div class="bench-header">
-            <h3>9. Sınıf Laboratuvar Deneyleri</h3>
-            <span>MEB 9. sınıf Biyoloji ders kitabı tüm laboratuvar etkinlikleri, taşırma kabı, Bunsen spektrometresi ve Venturi manometresi</span>
+        <div class="sub-title-row">
+          <div>
+            <h2 id="expHeading">9. Sınıf Biyoloji Deneyleri</h2>
+            <p id="expSub">Doğrudan bir deney kartına tıklayarak sanal laboratuvar masasını açabilirsiniz.</p>
           </div>
-
-          <div class="bench-grid">
-            <!-- 9th Biology: Properties of Water (6 Stations, MEB p.47-49) -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/suyun-ozellikleri.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34" />
-                  <path d="M36 42 Q60 28 84 42 L84 110 Q60 115 36 110 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#334155" stroke-width="1.6" />
-                  <path d="M37 42 Q60 32 83 42" stroke="#ffffff" stroke-width="2.2" />
-                  <rect x="48" y="38" width="16" height="16" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" transform="rotate(-6 56 46)" />
-                  <rect x="96" y="72" width="24" height="38" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
-                  <rect x="105" y="34" width="6" height="44" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.4" />
-                  <rect x="107" y="52" width="2" height="24" fill="#ef4444" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 1: Yaşam (Sayfa 47–49)</span>
-                </div>
-                <h4>Suyun Özelliklerini Belirleme (6 Deney İstasyonu)</h4>
-                <p>İki lam (adezyon/kohezyon), madenî para bombesi, buz erimesi, karabiber yüzey gerilimi, 5 bardak çözücülük ve su–sıvı yağ öz ısı deneylerini tek masada uygulayın.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-su">0 / 6 deney</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Biology: Organic Molecule Detection (MEB p.74-78) -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/organik-tayin.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34" />
-                  <rect x="26" y="76" width="98" height="5" rx="2" fill="#a16207" />
-                  <rect x="34" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="36" y="68" width="12" height="40" rx="6" fill="#312e81" fill-opacity="0.85" />
-                  <rect x="57" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="59" y="66" width="12" height="42" rx="6" fill="#c2410c" fill-opacity="0.88" />
-                  <rect x="80" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="82" y="68" width="12" height="40" rx="6" fill="#7c3aed" fill-opacity="0.85" />
-                  <rect x="103" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="105" y="74" width="12" height="34" rx="6" fill="#fef08a" fill-opacity="0.7" />
-                  <rect x="105" y="68" width="12" height="8" rx="3" fill="#dc2626" />
-                  <path d="M62 12 L68 12 L66 26 L64 26 Z" fill="#475569" />
-                  <circle cx="65" cy="31" r="2.6" fill="#ea580c" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 1: Yaşam (Sayfa 74–78)</span>
-                </div>
-                <h4>Organik Moleküllerin Tayini (Besin Testleri)</h4>
-                <p>Lugol (nişasta), Benedict/Fehling + 92 °C su banyosu (glikoz), Biüret (protein) ve Sudan III / yağ kâğıdı ayıraçlarıyla 7 besini ve Bilinmeyen Besin X'i teşhis edin.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-organik">0 / 6 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Biology: Catalase Enzyme Activity (MEB p.79-83) -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/enzim-katalaz.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34" />
-                  <rect x="26" y="64" width="38" height="48" rx="4" fill="#fb923c" fill-opacity="0.22" stroke="#334155" stroke-width="1.5" />
-                  <rect x="37" y="42" width="16" height="62" rx="8" fill="#fef08a" fill-opacity="0.7" stroke="#334155" stroke-width="1.5" />
-                  <path d="M45 42 C45 18, 98 18, 98 96" stroke="#475569" stroke-width="2.4" fill="none" />
-                  <rect x="76" y="72" width="48" height="40" rx="4" fill="#38bdf8" fill-opacity="0.26" stroke="#334155" stroke-width="1.5" />
-                  <rect x="90" y="32" width="20" height="72" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="92" y="64" width="16" height="38" fill="#38bdf8" fill-opacity="0.45" />
-                  <circle cx="98" cy="84" r="2.3" fill="#ffffff" />
-                  <circle cx="102" cy="74" r="2" fill="#ffffff" />
-                  <circle cx="97" cy="68" r="2.2" fill="#ffffff" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 1: Yaşam (Sayfa 79–83)</span>
-                </div>
-                <h4>Katalaz Enzim Aktivitesi, Sıcaklık ve pH</h4>
-                <p>Maya/katalaz + H₂O₂ tepkimesinden çıkan O₂ kabarcıklarını ters mezürde ölçün; 0–80 °C denatürasyon ve pH 2–12 eğrisini çıkarıp Sayfa 83 8 balonlu düzeneği test edin.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-katalaz">0 / 6 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Biology: Light Microscopy Prokaryote & Eukaryote Cells (MEB p.99) -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/mikroskop-hucre.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34" />
-                  <rect x="34" y="102" width="44" height="10" rx="4" fill="#1e293b" />
-                  <path d="M46 102 C36 80, 38 52, 54 38" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none" />
-                  <rect x="52" y="20" width="12" height="32" rx="3" fill="#475569" transform="rotate(-14 58 36)" />
-                  <rect x="44" y="76" width="34" height="5" rx="2" fill="#0f172a" />
-                  <circle cx="104" cy="60" r="28" fill="#ecfdf5" stroke="#0f172a" stroke-width="3.5" />
-                  <rect x="86" y="48" width="36" height="24" rx="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8" />
-                  <circle cx="101" cy="60" r="5.5" fill="#7c3aed" />
-                  <ellipse cx="114" cy="54" rx="3.5" ry="2" fill="#16a34a" />
-                  <ellipse cx="92" cy="66" rx="3.5" ry="2" fill="#16a34a" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 2: Organizasyon (Sayfa 99)</span>
-                </div>
-                <h4>Işık Mikroskobu: Prokaryot ve Ökaryot Hücreler</h4>
-                <p>4×–100× objektifler ve makro/mikro odak vidalarıyla Bakteri, Soğan Zarı (Bitki), Epitel (Hayvan) ve Protista preparatlarını netleştirip hücre yapılarını karşılaştırın.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-mikroskop">0 / 4 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Biology: Diffusion & Osmosis Potato + Membrane Funnel (MEB p.120-123) -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/patates-osmoz.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34" />
-                  <rect x="24" y="54" width="44" height="56" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#334155" stroke-width="1.6" />
-                  <rect x="33" y="86" width="26" height="14" rx="4" fill="#eab308" stroke="#a16207" stroke-width="1.5" />
-                  <rect x="76" y="84" width="52" height="26" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.5" />
-                  <rect x="84" y="92" width="36" height="12" rx="3" fill="#0f172a" />
-                  <rect x="88" y="96" width="22" height="4" rx="1.5" fill="#34d399" />
-                  <path d="M98 24 V54 L84 72 H120 L106 54 V24" fill="#f59e0b" fill-opacity="0.45" stroke="#334155" stroke-width="1.6" />
-                  <line x1="84" y1="72" x2="120" y2="72" stroke="#dc2626" stroke-width="2.5" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 2: Organizasyon (Sayfa 120–123)</span>
-                </div>
-                <h4>Difüzyon ve Ozmoz: Patates &amp; Seçici Zar</h4>
-                <p>Saf su, izotonik ve tuzlu su kaplarındaki patatesleri dijital hassas terazide tartarak turgor–plazmoliz ve hücre kesitini gözlemleyin; Sayfa 123 Beher–Huni düzeneğini deneyin.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-patates">0 / 4 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Physics: Buoyancy -->
-            <a class="bench-row mod-card" data-s="phys" data-g="g9" href="deneyler/kaldirma-kuvveti.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34" />
-                  <line x1="34" y1="14" x2="34" y2="114" stroke="#475569" stroke-width="4" />
-                  <line x1="34" y1="18" x2="72" y2="18" stroke="#475569" stroke-width="3" />
-                  <rect x="66" y="20" width="12" height="28" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
-                  <line x1="72" y1="48" x2="72" y2="62" stroke="#0f172a" stroke-width="1.5" />
-                  <rect x="52" y="54" width="40" height="58" rx="3" fill="#38bdf8" fill-opacity="0.32" stroke="#334155" stroke-width="1.6" />
-                  <rect x="62" y="60" width="20" height="20" rx="2" fill="#b07d4b" stroke="#78350f" stroke-width="1.5" />
-                  <line x1="92" y1="70" x2="110" y2="78" stroke="#334155" stroke-width="2" />
-                  <rect x="108" y="76" width="16" height="36" rx="2" fill="#38bdf8" fill-opacity="0.35" stroke="#334155" stroke-width="1.5" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag phys">FİZİK</span>
-                  <span class="b-unit">9. Sınıf · Ünite 3: Akışkanlar</span>
-                </div>
-                <h4>Kaldırma Kuvveti ve Arşimet İlkesi</h4>
-                <p>Tüp dinamometre, taşırma kabı ve mezür ile Demir, Alüminyum, PVC ve Meşe küplerin farklı sıvılardaki batan hacim ve taşan sıvı ağırlığı ilişkisini ölçün.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-kaldirma">0 / 5 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Chemistry: Flame Test -->
-            <a class="bench-row mod-card" data-s="chem" data-g="g9" href="deneyler/alev-testi.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34" />
-                  <rect x="44" y="106" width="32" height="8" rx="3" fill="#1e293b" />
-                  <rect x="56" y="68" width="8" height="38" fill="#64748b" />
-                  <path d="M60 20 C45 44, 47 64, 60 68 C73 64, 75 44, 60 20 Z" fill="#10b981" fill-opacity="0.55" />
-                  <path d="M60 39 C54 52, 55 64, 60 68 C65 64, 66 52, 60 39 Z" fill="#38bdf8" fill-opacity="0.88" />
-                  <line x1="60" y1="50" x2="108" y2="50" stroke="#334155" stroke-width="2.5" />
-                  <circle cx="60" cy="50" r="4" fill="#f59e0b" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag chem">KİMYA</span>
-                  <span class="b-unit">9. Sınıf · Tema 1: Etkileşim</span>
-                </div>
-                <h4>Alev Testi ve Atom Emisyon Spektrumu</h4>
-                <p>Platin teli HCl çözeltisiyle temizleyin; Li⁺, Na⁺, K⁺, Ca²⁺ ve Cu²⁺ tuzlarını Bunsen alevine tutarak emisyon çizgilerini kaydedin ve Bilinmeyen Numune X'i teşhis edin.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-alev">0 / 4 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Biology: Osmosis -->
-            <a class="bench-row mod-card" data-s="bio" data-g="g9" href="deneyler/osmoz.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34" />
-                  <path d="M48 28 V82 A27 27 0 0 0 102 82 V28" stroke="#475569" stroke-width="16" stroke-linecap="round" />
-                  <path d="M48 54 V82 A27 27 0 0 0 102 82 V36" stroke="#7dd3fc" stroke-width="12" />
-                  <line x1="75" y1="98" x2="75" y2="116" stroke="#f59e0b" stroke-width="4" />
-                  <circle cx="98" cy="52" r="2.8" fill="#d97706" />
-                  <circle cx="104" cy="66" r="2.8" fill="#d97706" />
-                  <circle cx="96" cy="78" r="2.8" fill="#d97706" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag bio">BİYOLOJİ</span>
-                  <span class="b-unit">9. Sınıf · Tema 2: Organizasyon</span>
-                </div>
-                <h4>Seçici Geçirgen Zarda Osmoz</h4>
-                <p>Yarı geçirgen zarla ayrılmış U-borusunda kolların sükroz derişimlerini değiştirerek hipotonik, izotonik ve hipertonik ortamlarda su geçişini ve Δh basınç farkını ölçün.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-osmoz">0 / 3 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9th Physics: Bernoulli -->
-            <a class="bench-row mod-card" data-s="phys" data-g="g9" href="deneyler/bernoulli.html">
-              <div class="bench-visual">
-                <svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true">
-                  <rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34" />
-                  <path d="M24 72 H55 L75 80 L95 72 H126 V98 H95 L75 90 L55 98 H24 Z" fill="#7dd3fc" stroke="#334155" stroke-width="1.5" />
-                  <rect x="36" y="34" width="10" height="38" fill="#38bdf8" stroke="#334155" stroke-width="1.5" />
-                  <rect x="70" y="54" width="10" height="26" fill="#0284c7" stroke="#334155" stroke-width="1.5" />
-                  <rect x="104" y="38" width="10" height="34" fill="#38bdf8" stroke="#334155" stroke-width="1.5" />
-                </svg>
-              </div>
-              <div class="bench-body">
-                <div class="bench-tags">
-                  <span class="b-tag phys">FİZİK</span>
-                  <span class="b-unit">9. Sınıf · Ünite 3: Akışkanlar</span>
-                </div>
-                <h4>Bernoulli İlkesi ve Venturi Manometresi</h4>
-                <p>Kesiti daralan Venturi borusunda akışkan hızı (v₁, v₂) ile statik basınç sütunları (h₁, h₂) arasındaki ters orantıyı akış çizgileriyle birlikte inceleyin.</p>
-                <div class="bench-foot">
-                  <span class="prog" id="pr-bernoulli">0 / 3 görev</span>
-                  <span class="bench-cta">
-                    Deney Masasını Aç
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </span>
-                </div>
-              </div>
-            </a>
+          <div class="exp-controls">
+            <div class="pill-rail" id="quickSubjPills" role="group" aria-label="Hızlı ders filtresi"></div>
+            <button class="grade-switch-btn" id="btnSwitchGrade" type="button">11. Sınıfa Geç</button>
           </div>
         </div>
+
+        <div id="expGrid"></div>
       </div>
     </section>
   </main>
@@ -1486,227 +1279,398 @@
   </footer>
 
   <script>
-    // 1. Live Interactive Hero Canvas (Ballistic / Quantum Orbital / Action Potential)
-    (function initHeroStage() {
-      const cv = document.getElementById('heroCanvas');
-      if (!cv) return;
-      const ctx = cv.getContext('2d');
-      let mode = 'ballistic';
-      let t0 = performance.now();
+    const GRADES = {
+      g9: { label: '9. Sınıf', unitLabel: 'Laboratuvar Deneyleri' },
+      g11: { label: '11. Sınıf', unitLabel: 'Gözlem Simülasyonları' }
+    };
 
-      const readoutEl = document.getElementById('heroReadout');
-      const linkEl = document.getElementById('heroDirectLink');
-
-      const modesMeta = {
-        ballistic: {
-          readout: 'v₀ = 32.0 m/s · θ = 45° · X_max = 104.5 m',
-          href: 'deneyler/egik-atis.html',
-          label: 'Eğik Atış Simülasyonunu Aç'
-        },
-        quantum: {
-          readout: 'Orbital: 2p_z (n=2, ℓ=1, mℓ=0) · |Ψ|² Yoğunluğu',
-          href: 'deneyler/modern-atom-gazlar.html',
-          label: 'Kuantum & Gaz Simülasyonunu Aç'
-        },
-        neuron: {
-          readout: 'Miyelinli Akson · V_m: -70 mV → +40 mV (120 m/s)',
-          href: 'deneyler/sinir-impuls.html',
-          label: 'Nöron İmpuls Simülasyonunu Aç'
+    const SUBJECTS = {
+      phys: {
+        name: 'Fizik',
+        cls: 'phys',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/></svg>',
+        desc: {
+          g9: 'Kaldırma kuvveti, Arşimet ilkesi ve Venturi borusunda Bernoulli akışkanlar mekaniği.',
+          g11: 'Dünya, Mars ve Ay çekiminde iki boyutta hareket, eğik atış ve hız vektörleri.'
         }
-      };
-
-      document.querySelectorAll('.app-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.app-tab').forEach(b => b.classList.toggle('active', b === btn));
-          mode = btn.dataset.mode;
-          t0 = performance.now();
-          const m = modesMeta[mode];
-          readoutEl.textContent = m.readout;
-          linkEl.href = m.href;
-          linkEl.textContent = m.label;
-        });
-      });
-
-      cv.addEventListener('click', () => { t0 = performance.now(); });
-
-      // Pre-generate quantum cloud points
-      const qPts = Array.from({ length: 220 }, (_, i) => {
-        const sign = i % 2 === 0 ? 1 : -1;
-        const r = 18 + Math.pow(Math.random(), 0.7) * 78;
-        const th = (Math.random() - 0.5) * 0.95;
-        return { r, th, sign, ph: Math.random() * Math.PI * 2 };
-      });
-
-      function draw(now) {
-        const rect = cv.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (cv.width !== Math.round(rect.width * dpr) || cv.height !== Math.round(rect.height * dpr)) {
-          cv.width = Math.round(rect.width * dpr);
-          cv.height = Math.round(rect.height * dpr);
+      },
+      chem: {
+        name: 'Kimya',
+        cls: 'chem',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>',
+        desc: {
+          g9: 'Bunsen beki alev renkleri, metal tuzlarının atom emisyon spektrumu ve bilinmeyen numune analizi.',
+          g11: 'Modern atom teorisi (s, p, d kuantum orbitalleri) ve hareketli pistonda kinetik gaz yasası.'
         }
-        const W = rect.width, H = rect.height;
-        ctx.save();
-        ctx.scale(dpr, dpr);
-
-        // Background + grid
-        ctx.fillStyle = '#070b12';
-        ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-        for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-        const elapsed = ((now - t0) / 1000) % 3.6;
-        const u = Math.min(1, elapsed / 2.8);
-
-        if (mode === 'ballistic') {
-          const gy = H - 46;
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(0, gy, W, 46);
-          ctx.strokeStyle = '#1e293b';
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-
-          const x0 = 56, x1 = W - 64;
-          const span = x1 - x0;
-          const peakH = H * 0.54;
-
-          // Complementary angle 30 deg ghost arc
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
-          ctx.setLineDash([4, 4]);
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          for (let k = 0; k <= 40; k++) {
-            const s = k / 40;
-            const px = x0 + s * span * 0.86;
-            const py = gy - Math.sin(s * Math.PI) * (peakH * 0.55);
-            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-
-          // Main 45 deg trajectory
-          ctx.strokeStyle = 'rgba(249, 115, 22, 0.75)';
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          for (let k = 0; k <= 50; k++) {
-            const s = k / 50;
-            const px = x0 + s * span;
-            const py = gy - 4 * s * (1 - s) * peakH;
-            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Stroboscopic dots
-          for (let k = 0; k <= 8; k++) {
-            const s = k / 8;
-            if (s <= u) {
-              const px = x0 + s * span;
-              const py = gy - 4 * s * (1 - s) * peakH;
-              ctx.fillStyle = '#fdba74';
-              ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-
-          // Active projectile + velocity vectors vx, vy
-          const cx = x0 + u * span;
-          const cy = gy - 4 * u * (1 - u) * peakH;
-          const vy = (1 - 2 * u) * 44;
-
-          // vx arrow
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 38, cy); ctx.stroke();
-          ctx.fillStyle = '#38bdf8';
-          ctx.font = '700 11px JetBrains Mono, monospace';
-          ctx.fillText('vₓ', cx + 42, cy + 4);
-
-          // vy arrow
-          ctx.strokeStyle = '#f43f5e';
-          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - vy); ctx.stroke();
-          ctx.fillStyle = '#f43f5e';
-          ctx.fillText('vᵧ', cx + 6, cy - vy);
-
-          // Ball
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
-        } else if (mode === 'quantum') {
-          const cx = W * 0.5, cy = H * 0.5;
-          // Axes
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-          ctx.beginPath();
-          ctx.moveTo(cx - 130, cy); ctx.lineTo(cx + 130, cy);
-          ctx.moveTo(cx, cy - 125); ctx.lineTo(cx, cy + 125);
-          ctx.stroke();
-
-          // Rotating 2p_z probability cloud
-          const rot = now * 0.0012;
-          qPts.forEach(p => {
-            const a = p.th + Math.sin(rot + p.ph) * 0.12;
-            const px = cx + Math.sin(a) * p.r * 0.65 * Math.cos(rot * 0.5 + p.ph);
-            const py = cy + p.sign * Math.cos(a) * p.r;
-            ctx.fillStyle = p.sign > 0 ? 'rgba(56, 189, 248, 0.78)' : 'rgba(192, 132, 252, 0.78)';
-            ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
-          });
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
-        } else if (mode === 'neuron') {
-          const ny = H * 0.36;
-          const sx = 72, ex = W - 64;
-          // Axon
-          ctx.fillStyle = '#0d9488';
-          ctx.fillRect(sx, ny - 6, ex - sx, 12);
-          // Myelin sheaths
-          const segs = 4;
-          const span = (ex - sx - 20) / segs;
-          for (let i = 0; i < segs; i++) {
-            ctx.fillStyle = '#eab308';
-            ctx.beginPath();
-            ctx.roundRect(sx + 12 + i * span, ny - 14, span - 16, 28, 7);
-            ctx.fill();
-          }
-          // Saltatory impulse glow
-          const ix = sx + u * (ex - sx);
-          const g = ctx.createRadialGradient(ix, ny, 2, ix, ny, 30);
-          g.addColorStop(0, '#ffffff');
-          g.addColorStop(0.4, 'rgba(56, 189, 248, 0.9)');
-          g.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(ix, ny, 30, 0, Math.PI * 2); ctx.fill();
-
-          // Oscilloscope trace at bottom
-          const oy = H * 0.78;
-          ctx.strokeStyle = '#22c55e';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          for (let i = 0; i <= 90; i++) {
-            const s = i / 90;
-            const px = sx + s * (ex - sx);
-            const d = s - u;
-            let dy = 0;
-            if (d > -0.18 && d < 0.08) {
-              dy = -Math.cos((d / 0.14) * Math.PI * 0.5) * 58;
-            } else if (d <= -0.18 && d > -0.32) {
-              dy = 14 * Math.sin(((d + 0.18) / -0.14) * Math.PI);
-            }
-            if (i === 0) ctx.moveTo(px, oy + dy);
-            else ctx.lineTo(px, oy + dy);
-          }
-          ctx.stroke();
+      },
+      bio: {
+        name: 'Biyoloji',
+        cls: 'bio',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>',
+        desc: {
+          g9: 'Suyun özellikleri, organik besin tayini, katalaz enzimi, ışık mikroskobu ve patates/zar ozmozu.',
+          g11: 'Miyelinli/miyelinsiz nöronda atlamalı iletim, aksiyon potansiyeli ve sinaptik aktarım.'
         }
-
-        ctx.restore();
-        requestAnimationFrame(draw);
       }
-      requestAnimationFrame(draw);
-    })();
+    };
 
-    // 2. Live Mini-Sim Canvases inside the 3 11th-Grade Showcase Cards
+    const SVGS = {
+      su: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34"/><path d="M36 42 Q60 28 84 42 L84 110 Q60 115 36 110 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#334155" stroke-width="1.6"/><path d="M37 42 Q60 32 83 42" stroke="#ffffff" stroke-width="2.2"/><rect x="48" y="38" width="16" height="16" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" transform="rotate(-6 56 46)"/><rect x="96" y="72" width="24" height="38" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/><rect x="105" y="34" width="6" height="44" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/><rect x="107" y="52" width="2" height="24" fill="#ef4444"/></svg>`,
+      organik: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34"/><rect x="26" y="76" width="98" height="5" rx="2" fill="#a16207"/><rect x="34" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><rect x="36" y="68" width="12" height="40" rx="6" fill="#312e81" fill-opacity="0.85"/><rect x="57" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><rect x="59" y="66" width="12" height="42" rx="6" fill="#c2410c" fill-opacity="0.88"/><rect x="80" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><rect x="82" y="68" width="12" height="40" rx="6" fill="#7c3aed" fill-opacity="0.85"/><rect x="103" y="36" width="16" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><rect x="105" y="74" width="12" height="34" rx="6" fill="#fef08a" fill-opacity="0.7"/><rect x="105" y="68" width="12" height="8" rx="3" fill="#dc2626"/><path d="M62 12 L68 12 L66 26 L64 26 Z" fill="#475569"/><circle cx="65" cy="31" r="2.6" fill="#ea580c"/></svg>`,
+      katalaz: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34"/><rect x="26" y="64" width="38" height="48" rx="4" fill="#fb923c" fill-opacity="0.22" stroke="#334155" stroke-width="1.5"/><rect x="37" y="42" width="16" height="62" rx="8" fill="#fef08a" fill-opacity="0.7" stroke="#334155" stroke-width="1.5"/><path d="M45 42 C45 18, 98 18, 98 96" stroke="#475569" stroke-width="2.4" fill="none"/><rect x="76" y="72" width="48" height="40" rx="4" fill="#38bdf8" fill-opacity="0.26" stroke="#334155" stroke-width="1.5"/><rect x="90" y="32" width="20" height="72" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><rect x="92" y="64" width="16" height="38" fill="#38bdf8" fill-opacity="0.45"/><circle cx="98" cy="84" r="2.3" fill="#ffffff"/><circle cx="102" cy="74" r="2" fill="#ffffff"/><circle cx="97" cy="68" r="2.2" fill="#ffffff"/></svg>`,
+      mikroskop: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34"/><rect x="34" y="102" width="44" height="10" rx="4" fill="#1e293b"/><path d="M46 102 C36 80, 38 52, 54 38" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="52" y="20" width="12" height="32" rx="3" fill="#475569" transform="rotate(-14 58 36)"/><rect x="44" y="76" width="34" height="5" rx="2" fill="#0f172a"/><circle cx="104" cy="60" r="28" fill="#ecfdf5" stroke="#0f172a" stroke-width="3.5"/><rect x="86" y="48" width="36" height="24" rx="5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/><circle cx="101" cy="60" r="5.5" fill="#7c3aed"/><ellipse cx="114" cy="54" rx="3.5" ry="2" fill="#16a34a"/><ellipse cx="92" cy="66" rx="3.5" ry="2" fill="#16a34a"/></svg>`,
+      patates: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="18" y="112" width="114" height="7" rx="3" fill="#8b5e34"/><rect x="24" y="54" width="44" height="56" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#334155" stroke-width="1.6"/><rect x="33" y="86" width="26" height="14" rx="4" fill="#eab308" stroke="#a16207" stroke-width="1.5"/><rect x="76" y="84" width="52" height="26" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><rect x="84" y="92" width="36" height="12" rx="3" fill="#0f172a"/><rect x="88" y="96" width="22" height="4" rx="1.5" fill="#34d399"/><path d="M98 24 V54 L84 72 H120 L106 54 V24" fill="#f59e0b" fill-opacity="0.45" stroke="#334155" stroke-width="1.6"/><line x1="84" y1="72" x2="120" y2="72" stroke="#dc2626" stroke-width="2.5"/></svg>`,
+      kaldirma: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34"/><line x1="34" y1="14" x2="34" y2="114" stroke="#475569" stroke-width="4"/><line x1="34" y1="18" x2="72" y2="18" stroke="#475569" stroke-width="3"/><rect x="66" y="20" width="12" height="28" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><line x1="72" y1="48" x2="72" y2="62" stroke="#0f172a" stroke-width="1.5"/><rect x="52" y="54" width="40" height="58" rx="3" fill="#38bdf8" fill-opacity="0.32" stroke="#334155" stroke-width="1.6"/><rect x="62" y="60" width="20" height="20" rx="2" fill="#b07d4b" stroke="#78350f" stroke-width="1.5"/><line x1="92" y1="70" x2="110" y2="78" stroke="#334155" stroke-width="2"/><rect x="108" y="76" width="16" height="36" rx="2" fill="#38bdf8" fill-opacity="0.35" stroke="#334155" stroke-width="1.5"/></svg>`,
+      alev: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34"/><rect x="44" y="106" width="32" height="8" rx="3" fill="#1e293b"/><rect x="56" y="68" width="8" height="38" fill="#64748b"/><path d="M60 20 C45 44, 47 64, 60 68 C73 64, 75 44, 60 20 Z" fill="#10b981" fill-opacity="0.55"/><path d="M60 39 C54 52, 55 64, 60 68 C65 64, 66 52, 60 39 Z" fill="#38bdf8" fill-opacity="0.88"/><line x1="60" y1="50" x2="108" y2="50" stroke="#334155" stroke-width="2.5"/><circle cx="60" cy="50" r="4" fill="#f59e0b"/></svg>`,
+      osmoz: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34"/><path d="M48 28 V82 A27 27 0 0 0 102 82 V28" stroke="#475569" stroke-width="16" stroke-linecap="round"/><path d="M48 54 V82 A27 27 0 0 0 102 82 V36" stroke="#7dd3fc" stroke-width="12"/><line x1="75" y1="98" x2="75" y2="116" stroke="#f59e0b" stroke-width="4"/><circle cx="98" cy="52" r="2.8" fill="#d97706"/><circle cx="104" cy="66" r="2.8" fill="#d97706"/><circle cx="96" cy="78" r="2.8" fill="#d97706"/></svg>`,
+      bernoulli: `<svg width="136" height="122" viewBox="0 0 150 130" fill="none" aria-hidden="true"><rect x="20" y="114" width="110" height="6" rx="3" fill="#8b5e34"/><path d="M24 72 H55 L75 80 L95 72 H126 V98 H95 L75 90 L55 98 H24 Z" fill="#7dd3fc" stroke="#334155" stroke-width="1.5"/><rect x="36" y="34" width="10" height="38" fill="#38bdf8" stroke="#334155" stroke-width="1.5"/><rect x="70" y="54" width="10" height="26" fill="#0284c7" stroke="#334155" stroke-width="1.5"/><rect x="104" y="38" width="10" height="34" fill="#38bdf8" stroke="#334155" stroke-width="1.5"/></svg>`
+    };
+
+    const MODULES = [
+      // 9. Sınıf Biyoloji (6)
+      {
+        id: 'su', max: 6, unitWord: 'deney', grade: 'g9', subject: 'bio',
+        href: 'deneyler/suyun-ozellikleri.html',
+        unit: '9. Sınıf · Tema 1: Yaşam (Sayfa 47–49)',
+        title: 'Suyun Özelliklerini Belirleme (6 Deney İstasyonu)',
+        desc: 'İki lam (adezyon/kohezyon), madenî para bombesi, buz erimesi, karabiber yüzey gerilimi, 5 bardak çözücülük ve su–sıvı yağ öz ısı deneylerini tek masada uygulayın.'
+      },
+      {
+        id: 'organik', max: 6, unitWord: 'görev', grade: 'g9', subject: 'bio',
+        href: 'deneyler/organik-tayin.html',
+        unit: '9. Sınıf · Tema 1: Yaşam (Sayfa 74–78)',
+        title: 'Organik Moleküllerin Tayini (Besin Testleri)',
+        desc: 'Lugol (nişasta), Benedict/Fehling + 92 °C su banyosu (glikoz), Biüret (protein) ve Sudan III / yağ kâğıdı ayıraçlarıyla 7 besini ve Bilinmeyen Besin X\'i teşhis edin.'
+      },
+      {
+        id: 'katalaz', max: 6, unitWord: 'görev', grade: 'g9', subject: 'bio',
+        href: 'deneyler/enzim-katalaz.html',
+        unit: '9. Sınıf · Tema 1: Yaşam (Sayfa 79–83)',
+        title: 'Katalaz Enzim Aktivitesi, Sıcaklık ve pH',
+        desc: 'Maya/katalaz + H₂O₂ tepkimesinden çıkan O₂ kabarcıklarını ters mezürde ölçün; 0–80 °C denatürasyon ve pH 2–12 eğrisini çıkarıp Sayfa 83 8 balonlu düzeneği test edin.'
+      },
+      {
+        id: 'mikroskop', max: 4, unitWord: 'görev', grade: 'g9', subject: 'bio',
+        href: 'deneyler/mikroskop-hucre.html',
+        unit: '9. Sınıf · Tema 2: Organizasyon (Sayfa 99)',
+        title: 'Işık Mikroskobu: Prokaryot ve Ökaryot Hücreler',
+        desc: '4×–100× objektifler ve makro/mikro odak vidalarıyla Bakteri, Soğan Zarı (Bitki), Epitel (Hayvan) ve Protista preparatlarını netleştirip hücre yapılarını karşılaştırın.'
+      },
+      {
+        id: 'patates', max: 4, unitWord: 'görev', grade: 'g9', subject: 'bio',
+        href: 'deneyler/patates-osmoz.html',
+        unit: '9. Sınıf · Tema 2: Organizasyon (Sayfa 120–123)',
+        title: 'Difüzyon ve Ozmoz: Patates & Seçici Zar',
+        desc: 'Saf su, izotonik ve tuzlu su kaplarındaki patatesleri dijital hassas terazide tartarak turgor–plazmoliz ve hücre kesitini gözlemleyin; Sayfa 123 Beher–Huni düzeneğini deneyin.'
+      },
+      {
+        id: 'osmoz', max: 3, unitWord: 'görev', grade: 'g9', subject: 'bio',
+        href: 'deneyler/osmoz.html',
+        unit: '9. Sınıf · Tema 2: Organizasyon',
+        title: 'Seçici Geçirgen Zarda Osmoz (U-Borusu)',
+        desc: 'Yarı geçirgen zarla ayrılmış U-borusunda kolların sükroz derişimlerini değiştirerek hipotonik, izotonik ve hipertonik ortamlarda su geçişini ve Δh basınç farkını ölçün.'
+      },
+      // 9. Sınıf Fizik (2)
+      {
+        id: 'kaldirma', max: 5, unitWord: 'görev', grade: 'g9', subject: 'phys',
+        href: 'deneyler/kaldirma-kuvveti.html',
+        unit: '9. Sınıf · Ünite 3: Akışkanlar',
+        title: 'Kaldırma Kuvveti ve Arşimet İlkesi',
+        desc: 'Tüp dinamometre, taşırma kabı ve mezür ile Demir, Alüminyum, PVC ve Meşe küplerin farklı sıvılardaki batan hacim ve taşan sıvı ağırlığı ilişkisini ölçün.'
+      },
+      {
+        id: 'bernoulli', max: 3, unitWord: 'görev', grade: 'g9', subject: 'phys',
+        href: 'deneyler/bernoulli.html',
+        unit: '9. Sınıf · Ünite 3: Akışkanlar',
+        title: 'Bernoulli İlkesi ve Venturi Manometresi',
+        desc: 'Kesiti daralan Venturi borusunda akışkan hızı (v₁, v₂) ile statik basınç sütunları (h₁, h₂) arasındaki ters orantıyı akış çizgileriyle birlikte inceleyin.'
+      },
+      // 9. Sınıf Kimya (1)
+      {
+        id: 'alev', max: 4, unitWord: 'görev', grade: 'g9', subject: 'chem',
+        href: 'deneyler/alev-testi.html',
+        unit: '9. Sınıf · Tema 1: Etkileşim',
+        title: 'Alev Testi ve Atom Emisyon Spektrumu',
+        desc: 'Platin teli HCl çözeltisiyle temizleyin; Li⁺, Na⁺, K⁺, Ca²⁺ ve Cu²⁺ tuzlarını Bunsen alevine tutarak emisyon çizgilerini kaydedin ve Bilinmeyen Numune X\'i teşhis edin.'
+      },
+      // 11. Sınıf Simülasyonları (3)
+      {
+        id: 'egik', max: 3, unitWord: 'görev', grade: 'g11', subject: 'phys', isSim: true,
+        href: 'deneyler/egik-atis.html',
+        unit: '11. Sınıf · 1. Ünite',
+        title: 'İki Boyutta Hareket: Eğik Atış ve Balistik',
+        desc: 'Dünya, Mars ve Ay çekiminde ilk hız (v₀) ve atış açısını (θ) değiştirerek yatay (vₓ) ve düşey (vᵧ) hız bileşenlerini, stroboskopik konum izlerini ve tümler açıların menzil eşitliğini inceleyin.',
+        telemetry: 'X_max = v₀²·sin(2θ) / g  |  h_max = v₀²·sin²θ / 2g'
+      },
+      {
+        id: 'atomgaz', max: 3, unitWord: 'görev', grade: 'g11', subject: 'chem', isSim: true,
+        href: 'deneyler/modern-atom-gazlar.html',
+        unit: '11. Sınıf · 1–2. Ünite',
+        title: 'Kuantum Orbitalleri (s, p, d) ve Kinetik Gazlar',
+        desc: 'Kuantum sayıları (n, ℓ, mℓ) ile 1s, 2s, 2p ve 3d elektron bulutu olasılık yoğunluğunu (|Ψ|²) 3 boyutlu döndürerek inceleyin; hareketli gaz pistonunda P·V = n·R·T çarpışmalarını gözlemleyin.',
+        telemetry: '|Ψ(r,θ,φ)|² Elektron Bulutu  |  P·V = n·R·T'
+      },
+      {
+        id: 'sinir', max: 5, unitWord: 'görev', grade: 'g11', subject: 'bio', isSim: true,
+        href: 'deneyler/sinir-impuls.html',
+        unit: '11. Sınıf · 1. Ünite',
+        title: 'Sinir Sistemi: İmpuls İletimi ve Aksiyon Potansiyeli',
+        desc: 'Miyelinli (Ranvier boğumlarında atlamalı iletim) ve miyelinsiz nöronda eşik altı ve eşik üstü uyarıları test edin; Na⁺/K⁺ kanallarını, osiloskopta -70 mV → +40 mV eğrisini ve sinapsı gözlemleyin.',
+        telemetry: 'Dinlenme: -70 mV  |  Eşik: -55 mV  |  Zirve: +40 mV'
+      }
+    ];
+
+    function readModuleProgress(id) {
+      try {
+        const raw = localStorage.getItem('ml_prog_' + id);
+        if (!raw) return { done: 0, samples: 0 };
+        if (raw.startsWith('{')) {
+          const p = JSON.parse(raw);
+          return { done: Number(p.done) || 0, samples: Number(p.samples) || 0 };
+        }
+        return { done: Number(raw) || 0, samples: 0 };
+      } catch (_) {
+        return { done: 0, samples: 0 };
+      }
+    }
+
+    function sumProgress(items) {
+      let done = 0, max = 0;
+      items.forEach(m => {
+        done += Math.min(m.max, readModuleProgress(m.id).done);
+        max += m.max;
+      });
+      return { done, max };
+    }
+
+    function updateGlobalCounters() {
+      const all = sumProgress(MODULES);
+      const g9 = sumProgress(MODULES.filter(m => m.grade === 'g9'));
+      const g11 = sumProgress(MODULES.filter(m => m.grade === 'g11'));
+      document.getElementById('totProg').textContent = `Tamamlanan: ${all.done} / ${all.max} görev`;
+      document.getElementById('prog-g9').textContent = `${g9.done} / ${g9.max} görev tamamlandı`;
+      document.getElementById('prog-g11').textContent = `${g11.done} / ${g11.max} görev tamamlandı`;
+    }
+
+    const navState = { step: 1, grade: null, subject: null };
+
+    function setHash(grade, subject) {
+      const target = grade ? (subject ? `#${grade}/${subject}` : `#${grade}`) : '#';
+      if (location.hash !== target && !(target === '#' && location.hash === '')) {
+        history.pushState(null, '', target);
+      }
+    }
+
+    function updateHeaderSteps() {
+      const s1 = document.getElementById('navStep1');
+      const s2 = document.getElementById('navStep2');
+      const s3 = document.getElementById('navStep3');
+      const s2Lbl = document.getElementById('navStep2Lbl');
+      const s3Lbl = document.getElementById('navStep3Lbl');
+
+      s2Lbl.textContent = navState.grade ? GRADES[navState.grade].label : 'Ders';
+      s3Lbl.textContent = navState.subject
+        ? (navState.subject === 'all' ? 'Tümü' : SUBJECTS[navState.subject].name)
+        : 'Deneyler';
+
+      s1.className = 'flow-step' + (navState.step === 1 ? ' active' : ' done');
+      s2.disabled = !navState.grade;
+      s2.className = 'flow-step' + (navState.step === 2 ? ' active' : (navState.step > 2 ? ' done' : ''));
+      s3.disabled = !(navState.grade && navState.subject);
+      s3.className = 'flow-step' + (navState.step === 3 ? ' active' : '');
+    }
+
+    function showView(stepNum) {
+      navState.step = stepNum;
+      document.getElementById('view-grade').classList.toggle('active', stepNum === 1);
+      document.getElementById('view-subject').classList.toggle('active', stepNum === 2);
+      document.getElementById('view-experiments').classList.toggle('active', stepNum === 3);
+      updateHeaderSteps();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openGrade(grade, push = true) {
+      if (!GRADES[grade]) {
+        navState.grade = null;
+        navState.subject = null;
+        if (push) setHash(null, null);
+        showView(1);
+        return;
+      }
+      navState.grade = grade;
+      navState.subject = null;
+      if (push) setHash(grade, null);
+
+      const gInfo = GRADES[grade];
+      document.getElementById('crumbGradeLbl').textContent = gInfo.label;
+      document.getElementById('subjHeading').textContent = `${gInfo.label} — Dersini Seç`;
+      document.getElementById('subjSub').textContent = grade === 'g9'
+        ? 'İncelemek istediğin ders branşını seçerek 9. sınıf uygulamalı laboratuvar deneylerine geç.'
+        : 'İncelemek istediğin ders branşını seçerek 11. sınıf etkileşimli gözlem simülasyonlarına geç.';
+
+      const grid = document.getElementById('subjectGrid');
+      const unitTerm = grade === 'g9' ? 'Deney' : 'Simülasyon';
+      grid.innerHTML = ['phys', 'chem', 'bio'].map(key => {
+        const s = SUBJECTS[key];
+        const items = MODULES.filter(m => m.grade === grade && m.subject === key);
+        const prog = sumProgress(items);
+        return `
+          <button class="subj-card ${s.cls}" type="button" data-subj="${key}">
+            <div class="subj-head">
+              <div class="subj-icon">${s.icon}</div>
+              <span class="subj-count tabular">${items.length} ${unitTerm}</span>
+            </div>
+            <h3>${s.name}</h3>
+            <p class="subj-topics">${s.desc[grade]}</p>
+            <div class="subj-foot">
+              <span class="subj-prog tabular">${prog.done} / ${prog.max} görev</span>
+              <span class="subj-cta">
+                ${unitTerm}leri Aç
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>`;
+      }).join('');
+
+      grid.querySelectorAll('.subj-card').forEach(btn => {
+        btn.onclick = () => openExperiments(grade, btn.dataset.subj);
+      });
+
+      showView(2);
+    }
+
+    function openExperiments(grade, subject = 'all', push = true) {
+      if (!GRADES[grade]) return openGrade(null, push);
+      const validSubj = (subject === 'all' || SUBJECTS[subject]) ? subject : 'all';
+      navState.grade = grade;
+      navState.subject = validSubj;
+      if (push) setHash(grade, validSubj);
+
+      const gInfo = GRADES[grade];
+      const sName = validSubj === 'all' ? 'Tüm Dersler' : SUBJECTS[validSubj].name;
+      document.getElementById('crumbExpGrade').textContent = gInfo.label;
+      document.getElementById('crumbExpSubj').textContent = sName;
+      document.getElementById('expHeading').textContent = `${gInfo.label} ${sName} — ${gInfo.unitLabel}`;
+      document.getElementById('expSub').textContent = grade === 'g9'
+        ? 'Açmak istediğin deney kartına tıklayarak sanal laboratuvar masasına geçebilirsin.'
+        : 'Açmak istediğin simülasyon kartına tıklayarak canlı gözlem sahnesine geçebilirsin.';
+
+      const otherGrade = grade === 'g9' ? 'g11' : 'g9';
+      const switchBtn = document.getElementById('btnSwitchGrade');
+      switchBtn.textContent = `${GRADES[otherGrade].label}a Geç`;
+      switchBtn.onclick = () => openExperiments(otherGrade, validSubj);
+
+      const gradeItems = MODULES.filter(m => m.grade === grade);
+      const pillsHost = document.getElementById('quickSubjPills');
+      const pillDefs = [
+        { k: 'all', lbl: 'Tümü', cnt: gradeItems.length },
+        { k: 'bio', lbl: 'Biyoloji', cnt: gradeItems.filter(m => m.subject === 'bio').length },
+        { k: 'phys', lbl: 'Fizik', cnt: gradeItems.filter(m => m.subject === 'phys').length },
+        { k: 'chem', lbl: 'Kimya', cnt: gradeItems.filter(m => m.subject === 'chem').length }
+      ];
+      pillsHost.innerHTML = pillDefs.map(p =>
+        `<button class="pbtn ${p.k === validSubj ? 'on' : ''}" type="button" data-qsubj="${p.k}">${p.lbl} <span class="cnt tabular">${p.cnt}</span></button>`
+      ).join('');
+      pillsHost.querySelectorAll('.pbtn').forEach(b => {
+        b.onclick = () => openExperiments(grade, b.dataset.qsubj);
+      });
+
+      const list = validSubj === 'all' ? gradeItems : gradeItems.filter(m => m.subject === validSubj);
+      const grid = document.getElementById('expGrid');
+
+      if (grade === 'g11') {
+        grid.className = 'sim-grid' + (list.length === 1 ? ' single-col' : '');
+        grid.innerHTML = list.map(m => {
+          const p = readModuleProgress(m.id);
+          const doneClass = p.done >= m.max ? 'done' : '';
+          const chipCls = m.subject === 'phys' ? '' : m.subject;
+          const subjLbl = SUBJECTS[m.subject].name.toLocaleUpperCase('tr-TR');
+          return `
+            <a class="sim-item" href="${m.href}">
+              <div class="sim-viewport">
+                <canvas class="mini-sim" data-sim="${m.id}"></canvas>
+                <div class="sim-pill-bar">
+                  <span class="subj-chip ${chipCls}">${subjLbl}</span>
+                  <span class="unit-chip">${m.unit}</span>
+                </div>
+              </div>
+              <div class="sim-content">
+                <h4>${m.title}</h4>
+                <p>${m.desc}</p>
+                <div class="sim-telemetry">${m.telemetry}</div>
+                <div class="sim-foot">
+                  <span class="prog tabular ${doneClass}">${p.done} / ${m.max} ${m.unitWord}${p.samples ? ` · ${p.samples} kayıt` : ''}</span>
+                  <span class="action-label">
+                    Simülasyonu Başlat
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>`;
+        }).join('');
+      } else {
+        grid.className = 'bench-grid';
+        grid.innerHTML = list.map(m => {
+          const p = readModuleProgress(m.id);
+          const doneClass = p.done >= m.max ? 'done' : '';
+          const subjLbl = SUBJECTS[m.subject].name.toLocaleUpperCase('tr-TR');
+          return `
+            <a class="bench-row" href="${m.href}">
+              <div class="bench-visual">${SVGS[m.id] || ''}</div>
+              <div class="bench-body">
+                <div class="bench-tags">
+                  <span class="b-tag ${m.subject}">${subjLbl}</span>
+                  <span class="b-unit">${m.unit}</span>
+                </div>
+                <h4>${m.title}</h4>
+                <p>${m.desc}</p>
+                <div class="bench-foot">
+                  <span class="prog tabular ${doneClass}">${p.done} / ${m.max} ${m.unitWord}${p.samples ? ` · ${p.samples} kayıt` : ''}</span>
+                  <span class="bench-cta">
+                    Deney Masasını Aç
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>`;
+        }).join('');
+      }
+
+      showView(3);
+    }
+
+    // Wire Grade Cards & Navigation Controls
+    document.querySelectorAll('.grade-card.is-ready').forEach(btn => {
+      btn.onclick = () => openGrade(btn.dataset.grade);
+    });
+    document.getElementById('brandHome').onclick = (e) => { e.preventDefault(); openGrade(null); };
+    document.getElementById('navStep1').onclick = () => openGrade(null);
+    document.getElementById('navStep2').onclick = () => { if (navState.grade) openGrade(navState.grade); };
+    document.getElementById('navStep3').onclick = () => { if (navState.grade && navState.subject) openExperiments(navState.grade, navState.subject); };
+    document.getElementById('btnBackToGrade').onclick = () => openGrade(null);
+    document.getElementById('crumbGrade1').onclick = () => openGrade(null);
+    document.getElementById('btnViewAllGrade').onclick = () => openExperiments(navState.grade, 'all');
+    document.getElementById('btnBackToSubject').onclick = () => openGrade(navState.grade);
+    document.getElementById('crumbExpRoot').onclick = () => openGrade(null);
+    document.getElementById('crumbExpGrade').onclick = () => openGrade(navState.grade);
+
+    function applyHashRoute() {
+      const h = location.hash.replace(/^#/, '');
+      if (!h) return openGrade(null, false);
+      const [g, s] = h.split('/');
+      if (!GRADES[g]) return openGrade(null, false);
+      if (s) openExperiments(g, s, false);
+      else openGrade(g, false);
+    }
+    window.addEventListener('hashchange', applyHashRoute);
+
+    // Live 60 FPS Mini-Sim Canvases when viewing 11th-grade simulation cards
     (function initMiniSims() {
-      const canvases = document.querySelectorAll('canvas.mini-sim');
       function loop(now) {
+        const canvases = document.querySelectorAll('canvas.mini-sim');
         canvases.forEach(cv => {
           const rect = cv.getBoundingClientRect();
-          if (!rect.width) return;
+          if (!rect.width || !rect.height) return;
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           if (cv.width !== Math.round(rect.width * dpr) || cv.height !== Math.round(rect.height * dpr)) {
             cv.width = Math.round(rect.width * dpr);
@@ -1752,7 +1716,6 @@
               ctx.fillStyle = s > 0 ? '#38bdf8' : '#c084fc';
               ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
             }
-            // Gas cylinder on right
             const gx = W * 0.62, gy = 48, gw = 72, gh = H - 66;
             ctx.strokeStyle = '#64748b';
             ctx.lineWidth = 2;
@@ -1778,7 +1741,6 @@
             const ix = 54 + u * (W - 86);
             ctx.fillStyle = '#38bdf8';
             ctx.beginPath(); ctx.arc(ix, ny, 9, 0, Math.PI * 2); ctx.fill();
-            // Action potential wave
             ctx.strokeStyle = '#22c55e';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -1798,62 +1760,8 @@
       requestAnimationFrame(loop);
     })();
 
-    // 3. Filter Rail Logic
-    document.querySelectorAll('#filters .fbtn').forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll('#filters .fbtn').forEach(x => x.classList.toggle('on', x === b));
-        const f = b.dataset.f;
-        document.querySelectorAll('.mod-card').forEach(c => {
-          const match = f === 'all' || c.dataset.s === f || c.dataset.g === f;
-          c.style.display = match ? '' : 'none';
-        });
-        const simSec = document.getElementById('simulasyonlar');
-        const expSec = document.getElementById('deneyler');
-        if (simSec) simSec.style.display = (f === 'g9') ? 'none' : '';
-        if (expSec) expSec.style.display = (f === 'g11') ? 'none' : '';
-      };
-    });
-
-    // 4. Saved Progress Reader
-    let totDone = 0;
-    const tasksMeta = [
-      ['su', 6],
-      ['organik', 6],
-      ['katalaz', 6],
-      ['mikroskop', 4],
-      ['patates', 4],
-      ['kaldirma', 5],
-      ['alev', 4],
-      ['osmoz', 3],
-      ['bernoulli', 3],
-      ['egik', 3],
-      ['atomgaz', 3],
-      ['sinir', 5]
-    ];
-    const totMax = tasksMeta.reduce((s, x) => s + x[1], 0);
-    tasksMeta.forEach(([k, max]) => {
-      try {
-        const raw = localStorage.getItem('ml_prog_' + k);
-        if (raw) {
-          let doneCount = 0;
-          let samples = 0;
-          if (raw.startsWith('{')) {
-            const p = JSON.parse(raw);
-            doneCount = p.done || 0;
-            samples = p.samples || 0;
-          } else {
-            doneCount = Number(raw) || 0;
-          }
-          totDone += doneCount;
-          const el = document.getElementById('pr-' + k);
-          if (el) {
-            el.textContent = `${doneCount} / ${max} görev` + (samples ? ` · ${samples} kayıt` : '');
-            if (doneCount >= max) el.classList.add('done');
-          }
-        }
-      } catch (e) { }
-    });
-    document.getElementById('totProg').textContent = `Tamamlanan: ${totDone} / ${totMax} görev`;
+    updateGlobalCounters();
+    applyHashRoute();
   </script>
 </body>
 
